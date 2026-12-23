@@ -3,8 +3,8 @@
 import { z } from "zod";
 
 const Owner = z
-  .enum(["agent", "you", "shared"])
-  .describe("agent = an AI agent can do this without your accounts; you = needs your login, legal entity, payment or judgment; shared = agent prepares, you submit");
+  .enum(["agent", "you", "shared", "provider"])
+  .describe("agent = an AI agent can do this without your accounts; you = needs your login, legal entity, payment or judgment; shared = agent prepares, you submit; provider = the provider decides/acts (review, verification, approval) and you wait");
 
 const EvidenceRefs = z
   .array(z.string())
@@ -50,11 +50,13 @@ const Blocker = z.object({
 const Evidence = z.object({
   id: z.string().describe("short id like e1, e2"),
   kind: z
-    .enum(["tested", "docs", "community", "inferred"])
-    .describe("tested = we ran a live check (probe) ourselves; docs = official provider documentation; community = forum/blog/third party; inferred = reasoning without a direct source"),
+    .enum(["tested", "docs", "community", "inferred", "unknown"])
+    .describe("tested = we ran a live check (probe) ourselves; docs = official provider documentation; community = forum/blog/third party; inferred = reasoning without a direct source; unknown = we looked and found no published answer"),
   title: z.string(),
   url: z.string(),
   finding: z.string().describe("What this source shows, in one or two sentences"),
+  quote: z.string().default("").describe("Exact sentence copied from the source page that supports the finding, or empty"),
+  quote_check: z.enum(["", "found", "not_found", "unreadable"]).default("").describe("Set by code, not the model: whether the quote was found on the fetched page"),
   checked_at: z.string().describe("YYYY-MM-DD"),
 });
 
@@ -62,6 +64,24 @@ const Artifact = z.object({
   name: z.string().describe("e.g. 'Slack app manifest', 'Values to paste into Composio'"),
   language: z.string().describe("yaml | json | text | bash"),
   content: z.string(),
+});
+
+const UseCase = z.object({
+  id: z.string().describe("kebab-case, e.g. 'send-only-external'"),
+  label: z.string().describe("Short, e.g. 'Send email only'"),
+  capability: z.string().describe("What the agent does, in plain words, e.g. 'Send emails on the user's behalf'"),
+  audience: z.enum(["own_org", "external"]).describe("own_org = only your own workspace/org/tenant; external = other companies' or the public's accounts"),
+  scopes: z.array(z.string()).describe("The scopes this use case needs"),
+  verdict: z.object({
+    difficulty: z.enum(["easy", "moderate", "hard", "very_hard"]),
+    time_to_first_connection: z.string(),
+    time_to_production: z.string(),
+    approval_wait: z.string(),
+    cost: z.string(),
+    biggest_blocker: z.string(),
+  }),
+  what_changes: z.string().describe("One or two sentences: how this differs from the default path (e.g. 'No CASA assessment; sensitive review only')"),
+  evidence: z.array(z.string()),
 });
 
 export const GuideSchema = z.object({
@@ -80,6 +100,7 @@ export const GuideSchema = z.object({
     approval_wait: z.string().describe("SHORT (lead with <8 words; detail after '; '). e.g. 'None', '3-5 business days', 'Several weeks; depends on security assessment'"),
     cost: z.string().describe("SHORT (lead with <8 words; detail after '; '). e.g. 'Free', 'Free; lab fee for CASA assessment'"),
     decided_by: z.string().describe("The single factor that most changes the difficulty, e.g. 'Whether you need restricted Gmail scopes'"),
+    biggest_blocker: z.string().default("").describe("The one thing most likely to stop or delay launch, in one line"),
   }),
   own_app: z.object({
     managed_option: z.string().describe("Can the developer start on a platform-managed OAuth app (e.g. Composio managed auth) instead? Say what is known, or 'Unknown'"),
@@ -113,6 +134,17 @@ export const GuideSchema = z.object({
   evidence: z.array(Evidence),
   uncertainties: z.array(z.string()).describe("What is not verified, conflicting or likely to change"),
   confidence: z.enum(["high", "medium", "low"]),
+  use_cases: z.array(UseCase).default([]).describe("2-4 common agent use cases (capability x audience) whose verdict differs"),
+  callback: z
+    .object({
+      localhost: z.string().describe("Can you register http://localhost redirect URIs for development? Rules and caveats"),
+      hosted: z.string().describe("Rules for a hosted production callback (https, exact match, limits, domain verification)"),
+    })
+    .default({ localhost: "", hosted: "" }),
+  provider_questions: z
+    .array(z.object({ question: z.string().describe("The exact question to email the provider"), why: z.string(), contact: z.string().describe("Where to send it: support URL or address, or empty") }))
+    .default([])
+    .describe("For things no public source answers: the exact question to ask the provider"),
   meta: z.object({
     generated_by: z.enum(["library", "live-agent"]),
     generated_at: z.string(),

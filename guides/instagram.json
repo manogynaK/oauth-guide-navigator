@@ -13,19 +13,38 @@
     "hands_on_effort": "4-8 hours (app setup, working demo with one successful call per permission, screencasts, review forms, verification documents)",
     "approval_wait": "Business Verification: 'a few days' per Meta, several weeks in some reports. App Review: up to several weeks",
     "cost": "Free (needs a registered business with verifiable documents)",
-    "decided_by": "Whether you'll connect Instagram accounts you don't own or manage (Advanced Access) or only your own accounts (Standard Access)"
+    "decided_by": "Whether you'll connect Instagram accounts you don't own or manage (Advanced Access) or only your own accounts (Standard Access)",
+    "biggest_blocker": "Business Verification plus App Review; weeks, no SLA"
   },
   "own_app": {
     "managed_option": "Yes. Composio's Instagram toolkit lists Composio-managed OAuth. It only supports Instagram Business and Creator accounts. Some features (e.g. replying to comments) can fail on the managed app if it lacks that approved permission, and Composio's docs then point you to your own Meta app.",
-    "when_you_need_your_own": "When you need permissions the managed app doesn't have approved, webhooks (the Meta app must be Live with Advanced Access and Business Verification), your own brand in the login dialog, or your own rate limits. Check first that your Composio auth config can work with a new Meta app, since new apps only get Unified Login (see uncertainties)."
+    "when_you_need_your_own": "When you need permissions the managed app doesn't have approved, webhooks (the Meta app must be Live with Advanced Access and Business Verification), your own brand in the login dialog, or your own rate limits. Check first that your Composio auth config can work with a new Meta app, since new apps only get Unified Login (see uncertainties). Option: ship now on Composio's managed app while your Meta app is in App Review and Business Verification. Costs: you share Meta's per-app rate limits with other Composio customers, you only get the permissions Composio has approved (comment replies may be missing), and when you switch, existing users must reconnect once because tokens are tied to the client ID (Composio's migration guide)."
   },
   "prerequisites": [
-    { "item": "An Instagram professional account (Business or Creator) for testing", "why": "The Instagram Platform APIs only serve professional accounts. Personal accounts can't connect since Basic Display API shut down on 2024-12-04." },
-    { "item": "A Facebook account with Meta developer access", "why": "You create and administer the app at developers.facebook.com." },
-    { "item": "A Meta business portfolio for your company", "why": "Unified Login requires the app to be owned by a business portfolio. Business Verification of that portfolio is needed to publish with Advanced Access." },
-    { "item": "Business documents (registration, address, phone, domain or email on your domain)", "why": "Business Verification checks them; poor documents are the main cause of delay." },
-    { "item": "A publicly reachable web app with HTTPS redirect and webhook URLs, privacy policy and data deletion URL", "why": "Reviewers must be able to load and test your app, and the review form asks for these." },
-    { "item": "A 1024x1024 app icon and an app category", "why": "Required App Review settings." }
+    {
+      "item": "An Instagram professional account (Business or Creator) for testing",
+      "why": "The Instagram Platform APIs only serve professional accounts. Personal accounts can't connect since Basic Display API shut down on 2024-12-04."
+    },
+    {
+      "item": "A Facebook account with Meta developer access",
+      "why": "You create and administer the app at developers.facebook.com."
+    },
+    {
+      "item": "A Meta business portfolio for your company",
+      "why": "Unified Login requires the app to be owned by a business portfolio. Business Verification of that portfolio is needed to publish with Advanced Access."
+    },
+    {
+      "item": "Business documents (registration, address, phone, domain or email on your domain)",
+      "why": "Business Verification checks them; poor documents are the main cause of delay."
+    },
+    {
+      "item": "A publicly reachable web app with HTTPS redirect and webhook URLs, privacy policy and data deletion URL",
+      "why": "Reviewers must be able to load and test your app, and the review form asks for these."
+    },
+    {
+      "item": "A 1024x1024 app icon and an app category",
+      "why": "Required App Review settings."
+    }
   ],
   "phases": [
     {
@@ -38,21 +57,32 @@
           "detail": "If Composio-managed auth already has the permissions you need, start there; it skips the setup below. Your own app is needed for extra approved permissions, webhooks or branding. All connecting accounts must be Business or Creator accounts either way.",
           "owner": "agent",
           "link": "https://docs.composio.dev/toolkits/instagram",
-          "evidence": ["e14", "e16"]
+          "evidence": [
+            "e14",
+            "e16"
+          ]
         },
         {
           "title": "Create a Business-type app with the Instagram use case",
           "detail": "At developers.facebook.com/apps > Create App: connect your business portfolio, pick the 'Manage messaging & content on Instagram' use case (or Other > Business, then add Instagram), and enter the app name and contact email. You can hold a developer/admin role on at most 15 apps not connected to a verified business.",
           "owner": "you",
           "link": "https://developers.facebook.com/apps/",
-          "evidence": ["e10", "e6", "e3"]
+          "evidence": [
+            "e10",
+            "e6",
+            "e3"
+          ]
         },
         {
           "title": "Check which Instagram setup your app gets",
           "detail": "Newly created apps can't set up 'API setup with Instagram login'; they get 'API setup with Unified login' (Facebook Login for Business with a config_id, on graph.facebook.com). Before investing further, confirm that your client or Composio auth config supports that flow.",
           "owner": "shared",
           "link": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide",
-          "evidence": ["e5", "e17", "e18"]
+          "evidence": [
+            "e5",
+            "e17",
+            "e18"
+          ]
         }
       ]
     },
@@ -66,28 +96,40 @@
           "detail": "Use cases > Manage messaging & content on Instagram > Customize > API setup with Unified login > Create new configuration. Keep only the permissions you need (instagram_basic and instagram_manage_messages are in the default set), save, and copy the config_id. Saving grants Standard Access.",
           "owner": "you",
           "link": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started",
-          "evidence": ["e6", "e7"]
+          "evidence": [
+            "e6",
+            "e7"
+          ]
         },
         {
           "title": "Register the redirect URL",
           "detail": "Enter the HTTPS redirect URL (for Composio: https://backend.composio.dev/api/v3/toolkits/auth/callback) and save. The redirect_uri in the login link must match it exactly; the dashboard may add a trailing slash, so compare the saved value.",
           "owner": "you",
           "link": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started",
-          "evidence": ["e6", "e8", "e15"]
+          "evidence": [
+            "e6",
+            "e8",
+            "e15"
+          ]
         },
         {
           "title": "Add your accounts as Instagram testers",
           "detail": "App Roles > Roles: add each test Instagram professional account as an Instagram Tester. The account owner accepts on instagram.com (web) under Tester Invites. Meta's test users aren't supported for this flow.",
           "owner": "you",
           "link": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started",
-          "evidence": ["e6"]
+          "evidence": [
+            "e6"
+          ]
         },
         {
           "title": "Connect and make one real call per permission",
           "detail": "Connect a tester account through your client, then call each feature you'll request (e.g. read media, publish a post, reply to a comment). App Review requires at least one successful API call per permission requested for Advanced Access.",
           "owner": "shared",
           "link": "https://developers.facebook.com/documentation/instagram-platform/app-review",
-          "evidence": ["e9", "e2"]
+          "evidence": [
+            "e9",
+            "e2"
+          ]
         }
       ]
     },
@@ -97,32 +139,54 @@
       "gate": "A complete review submission",
       "steps": [
         {
-          "title": "Start Business Verification",
+          "title": "Submit Business Verification",
           "detail": "In your business portfolio's Security Center, verify the business with legal name, address, phone and supporting documents. Advanced Access needs it, and it often takes longer than the review itself.",
           "owner": "you",
           "link": "https://business.facebook.com/settings/security",
-          "evidence": ["e4", "e11", "e12"]
+          "evidence": [
+            "e4",
+            "e11",
+            "e12"
+          ]
+        },
+        {
+          "title": "Meta verifies your business",
+          "detail": "Meta checks the legal name, address, phone and documents for your business portfolio. Meta says this \"should take a few days\" depending on document quality; forum reports describe 3-4+ weeks. If asked for more documents, reply quickly: the clock restarts.",
+          "owner": "provider",
+          "link": "https://business.facebook.com/settings/security",
+          "evidence": [
+            "e11",
+            "e12",
+            "e23"
+          ]
         },
         {
           "title": "Fill in the app settings reviewers check",
           "detail": "App settings > Basic: 1024x1024 icon, privacy policy URL, category, business email, and the Data deletion request URL. Make sure the app loads for a logged-out reviewer.",
           "owner": "you",
           "link": "https://developers.facebook.com/documentation/instagram-platform/app-review",
-          "evidence": ["e9", "e10"]
+          "evidence": [
+            "e9",
+            "e10"
+          ]
         },
         {
           "title": "Draft permission descriptions and reviewer instructions",
           "detail": "For each permission, write what the user does and why the permission is needed, with step-by-step test instructions and credentials. Request only what you use; extra permissions are a common rejection reason.",
           "owner": "agent",
           "link": "https://developers.facebook.com/documentation/instagram-platform/app-review",
-          "evidence": ["e9"]
+          "evidence": [
+            "e9"
+          ]
         },
         {
           "title": "Record one screencast per permission",
           "detail": "Show the full flow in English, from login and the consent screen to the feature that uses the permission, with captions explaining buttons. Use a tester account.",
           "owner": "you",
           "link": "https://developers.facebook.com/documentation/instagram-platform/app-review",
-          "evidence": ["e9"]
+          "evidence": [
+            "e9"
+          ]
         }
       ]
     },
@@ -136,26 +200,79 @@
           "detail": "Use cases > Complete app review (or App Review > Requests) > Edit, attach descriptions and screencasts per permission, and submit. If a rejection says the use isn't approvable, don't resubmit unchanged; fix the use case or drop the permission.",
           "owner": "shared",
           "link": "https://developers.facebook.com/documentation/resp-plat-initiatives/appreview/FAQs",
-          "evidence": ["e9", "e11", "e12"]
+          "evidence": [
+            "e9",
+            "e11",
+            "e12"
+          ]
+        },
+        {
+          "title": "Meta reviews each permission",
+          "detail": "Reviewers load your app with the test credentials, follow your instructions and compare each screencast and API call to the permission's allowed use. Meta says review \"may take up to several weeks\". Rejections come per permission with a reason; fix and resubmit only the rejected ones.",
+          "owner": "provider",
+          "link": "https://developers.facebook.com/documentation/resp-plat-initiatives/appreview/FAQs",
+          "evidence": [
+            "e9",
+            "e11",
+            "e23"
+          ]
         },
         {
           "title": "Switch to Live and test with a non-role account",
           "detail": "After approval and Business Verification, switch the app to Live mode, then connect an Instagram professional account that has no role on the app to confirm that Advanced Access is active.",
           "owner": "you",
           "link": "https://developers.facebook.com/apps/",
-          "evidence": ["e6", "e4"]
+          "evidence": [
+            "e6",
+            "e4"
+          ]
         }
       ]
     }
   ],
   "scopes": [
-    { "scope": "instagram_basic", "purpose": "Read the professional account's profile and media (Unified/Facebook Login)", "tier": "sensitive", "note": "Standard Access for role users right away; Advanced Access needs App Review + Business Verification. Required in the Unified Login default configuration." },
-    { "scope": "instagram_content_publish", "purpose": "Publish posts, reels and carousels", "tier": "sensitive", "note": "100 API-published posts per account per rolling 24 h. Media must be at a public URL." },
-    { "scope": "instagram_manage_comments", "purpose": "Read, reply to, hide and delete comments", "tier": "sensitive", "note": "Composio says the managed app may lack this; if so, use your own approved app." },
-    { "scope": "instagram_manage_messages", "purpose": "Read and send Instagram DMs", "tier": "sensitive", "note": "Adds the Human Agent feature when requested. Messaging has its own per-second limits." },
-    { "scope": "instagram_manage_insights", "purpose": "Account and media insights", "tier": "sensitive", "note": "Advanced Access via App Review." },
-    { "scope": "business_management", "purpose": "Manage Business Integration System User tokens (Unified Login)", "tier": "sensitive", "note": "Needed to use the token management API for BISU tokens." },
-    { "scope": "instagram_business_basic / _content_publish / _manage_comments / _manage_messages", "purpose": "Same features on the older Instagram Login setup", "tier": "sensitive", "note": "Only for apps that already had Instagram Login set up. The old business_* names stopped working on 2025-01-27." }
+    {
+      "scope": "instagram_basic",
+      "purpose": "Read the professional account's profile and media (Unified/Facebook Login)",
+      "tier": "sensitive",
+      "note": "Standard Access for role users right away; Advanced Access needs App Review + Business Verification. Required in the Unified Login default configuration."
+    },
+    {
+      "scope": "instagram_content_publish",
+      "purpose": "Publish posts, reels and carousels",
+      "tier": "sensitive",
+      "note": "100 API-published posts per account per rolling 24 h. Media must be at a public URL."
+    },
+    {
+      "scope": "instagram_manage_comments",
+      "purpose": "Read, reply to, hide and delete comments",
+      "tier": "sensitive",
+      "note": "Composio says the managed app may lack this; if so, use your own approved app."
+    },
+    {
+      "scope": "instagram_manage_messages",
+      "purpose": "Read and send Instagram DMs",
+      "tier": "sensitive",
+      "note": "Adds the Human Agent feature when requested. Messaging has its own per-second limits."
+    },
+    {
+      "scope": "instagram_manage_insights",
+      "purpose": "Account and media insights",
+      "tier": "sensitive",
+      "note": "Advanced Access via App Review."
+    },
+    {
+      "scope": "business_management",
+      "purpose": "Manage Business Integration System User tokens (Unified Login)",
+      "tier": "sensitive",
+      "note": "Needed to use the token management API for BISU tokens."
+    },
+    {
+      "scope": "instagram_business_basic / _content_publish / _manage_comments / _manage_messages",
+      "purpose": "Same features on the older Instagram Login setup",
+      "tier": "sensitive",
+      "note": "Only for apps that already had Instagram Login set up. The old business_* names stopped working on 2025-01-27."
+    }
   ],
   "review": {
     "required": "Not needed for Standard Access, which covers accounts with a role on your app or on the business portfolio that claimed it. Required (App Review + Business Verification + Live mode) to serve any Instagram account you don't own or manage.",
@@ -190,37 +307,56 @@
       "title": "New apps can't use 'Instagram API with Instagram Login'",
       "detail": "Meta's migration guide (updated November 2026) says newly created apps can't set it up; they must use Unified Login (Facebook Login for Business with config_id, graph.facebook.com, BISU tokens). Most tutorials and Composio's toolkit page describe Instagram Login, so a brand-new own app may not plug into an integration built for it.",
       "severity": "blocker",
-      "evidence": ["e5", "e17", "e14", "e18"]
+      "evidence": [
+        "e5",
+        "e17",
+        "e14",
+        "e18"
+      ]
     },
     {
       "title": "Business Verification is often the long pole",
       "detail": "Advanced Access needs both App Review and Business Verification. Meta estimates days, but forum reports show 3-4+ weeks in review. Start it the day you create the app.",
       "severity": "warning",
-      "evidence": ["e4", "e11", "e12"]
+      "evidence": [
+        "e4",
+        "e11",
+        "e12"
+      ]
     },
     {
       "title": "Personal Instagram accounts can't connect",
       "detail": "Basic Display API (personal accounts) shut down on 2024-12-04. Users must switch to a Business or Creator account first, and Unified Login can't switch them during login.",
       "severity": "warning",
-      "evidence": ["e19", "e5", "e14"]
+      "evidence": [
+        "e19",
+        "e5",
+        "e14"
+      ]
     },
     {
       "title": "You must prove every permission with a real call",
       "detail": "Review needs at least one successful API call per permission, plus a screencast. Build and test the feature with tester accounts before submitting; you can't request permissions 'for later'.",
       "severity": "warning",
-      "evidence": ["e9"]
+      "evidence": [
+        "e9"
+      ]
     },
     {
       "title": "Old scope names fail",
       "detail": "business_basic, business_content_publish and the other old names stopped working on 2025-01-27. Use instagram_business_* (legacy Instagram Login) or instagram_* (Unified Login).",
       "severity": "info",
-      "evidence": ["e8"]
+      "evidence": [
+        "e8"
+      ]
     },
     {
       "title": "Publishing needs a public media URL",
       "detail": "Meta fetches the image or video from a URL you supply, so files in private storage fail. Each account can publish at most 100 posts via the API per rolling 24 h.",
       "severity": "info",
-      "evidence": ["e13"]
+      "evidence": [
+        "e13"
+      ]
     }
   ],
   "troubleshooting": [
@@ -281,28 +417,247 @@
       "name": "Screencast script (one per permission)",
       "language": "text",
       "content": "Set the UI and browser to English. Record at 1080p, add captions, and record only the app window.\n1. Caption: 'Permission: <name>. Use: <one line>.'\n2. Start logged out of your app. Log in as the reviewer test user.\n3. Click 'Connect Instagram'. Show the full Meta/Instagram login and the permission screen. Approve.\n4. Back in the app, show the screen that uses this permission:\n   - basic: profile and media list appear\n   - content_publish: compose, preview, click Publish; then open instagram.com and show the post live\n   - manage_comments: reply to a comment; show the reply on instagram.com\n   - manage_messages: receive a DM, reply from the inbox; show it in Instagram\n5. Caption where the data is stored, and show 'Disconnect Instagram'.\nKeep each video under about 3 minutes; reviewers reject videos that don't show the permission being used."
+    },
+    {
+      "name": "Support email draft",
+      "language": "text",
+      "content": "To: Meta for Developers support (https://developers.facebook.com/support/)\nSubject: App <App ID>: Business Verification status and Instagram Login availability\n\nHello,\n\nWe are <Company legal name> (<website>), building <Product>, which lets businesses use an AI assistant to publish posts and reply to comments on their own Instagram professional accounts. Our app ID is <App ID>, owned by business portfolio <Portfolio ID>.\n\n1. Business Verification for portfolio <Portfolio ID> has been in review since <date>. Is any document missing, and can it be expedited? We are waiting on it to request Advanced Access for instagram_basic, instagram_content_publish, instagram_manage_comments and instagram_manage_insights.\n2. Our app was created after Instagram API with Instagram Login closed to new apps. Is there an exception process, or should we build only on Unified Login? Is there an end date for existing Instagram Login integrations?\n\nThank you,\n<Name>, <Title>\n<business email>"
     }
   ],
   "evidence": [
-    { "id": "e1", "kind": "tested", "title": "Facebook OIDC discovery probe", "url": "https://www.facebook.com/.well-known/openid-configuration", "finding": "Returned 200 with issuer https://www.facebook.com and authorization_endpoint https://facebook.com/dialog/oauth/, no registration_endpoint and no PKCE methods. /.well-known/oauth-authorization-server returned 404.", "checked_at": "2026-12-22" },
-    { "id": "e2", "kind": "tested", "title": "Facebook Login dialog probe with a fake client_id", "url": "https://www.facebook.com/v21.0/dialog/oauth", "finding": "With scope instagram_basic and a fake client_id, the endpoint returned HTTP 200 with a page titled 'Facebook' (a login screen) before validating the client, so the probe could not confirm client validation. We did not probe https://www.instagram.com/oauth/authorize.", "checked_at": "2026-12-22" },
-    { "id": "e3", "kind": "tested", "title": "Meta developer console reachability", "url": "https://developers.facebook.com/apps/", "finding": "A logged-out fetch got HTTP 200 with the title 'Page Not Found - Meta for Developers', meaning the console needs a login. /docs/app-review redirected to the new documentation path.", "checked_at": "2026-12-22" },
-    { "id": "e4", "kind": "docs", "title": "Instagram Platform overview", "url": "https://developers.facebook.com/documentation/instagram-platform/overview", "finding": "Three setups: Unified Login (recommended for new integrations), Instagram Login (existing), Facebook Login (existing, Page required). Standard Access covers role users; Advanced Access requires App Review and Business Verification. Rate limit is 4800 x impressions per 24 h. Long-lived tokens last 60 days.", "checked_at": "2026-12-22" },
-    { "id": "e5", "kind": "docs", "title": "Migrate to the Instagram API with Unified Login", "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide", "finding": "'Newly created apps can't set up the Instagram API with Instagram Login.' Unified Login uses BISU tokens whose expiry depends on configuration, and graph.facebook.com. At launch it lacks the Handover Protocol, switching to a professional account during login, and login via the Instagram app. No end date for Instagram Login yet.", "checked_at": "2026-12-22" },
-    { "id": "e6", "kind": "docs", "title": "Unified Login: Get started", "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started", "finding": "Requires the 'Manage messaging & content on Instagram' use case and a business-portfolio-owned app. Create a configuration for a config_id and set an HTTPS redirect URL that must match exactly. Exchange the code at graph.facebook.com. Testers accept under Tester Invites on Instagram web. Test users aren't supported. Other clients need Advanced Access and Live mode.", "checked_at": "2026-12-22" },
-    { "id": "e7", "kind": "docs", "title": "Unified Login: Permissions", "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/permissions", "finding": "Uses the instagram_* Facebook Login for Business permissions (instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, instagram_manage_insights, business_management...). Standard Access is granted on saving the configuration.", "checked_at": "2026-12-22" },
-    { "id": "e8", "kind": "docs", "title": "Business Login for Instagram (legacy Instagram Login)", "url": "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/business-login", "finding": "Authorize at www.instagram.com/oauth/authorize and exchange the code at api.instagram.com. Long-lived tokens last 60 days and can be refreshed after 24 h. Redirect must match exactly (watch for an added trailing slash). Old business_* scope names stopped working on 2025-01-27.", "checked_at": "2026-12-22" },
-    { "id": "e9", "kind": "docs", "title": "Instagram Platform: App Review", "url": "https://developers.facebook.com/documentation/instagram-platform/app-review", "finding": "Advanced Access needs App Review. Submit a 1024x1024 icon, privacy policy URL, category, business email, reviewer instructions, a per-permission description and screencast, and at least one successful API call per permission.", "checked_at": "2026-12-22" },
-    { "id": "e10", "kind": "docs", "title": "Create an Instagram app", "url": "https://developers.facebook.com/documentation/instagram-platform/create-an-instagram-app", "finding": "Max 15 apps per developer that aren't connected to a verified business. The connected business must complete Business Verification before publishing. Business app type, Instagram product, data deletion and deauthorize URLs.", "checked_at": "2026-12-22" },
-    { "id": "e11", "kind": "docs", "title": "Meta App Review FAQs", "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/appreview/FAQs", "finding": "App Review 'may take up to several weeks' because of volume. Business verification 'should take a few days' depending on documentation. Don't resubmit if told a use isn't approvable.", "checked_at": "2026-12-22" },
-    { "id": "e12", "kind": "community", "title": "Meta community forum: Business Verification and App Review delays (2026)", "url": "https://communityforums.atmeta.com/questions-and-discussions-26/business-verification-in-review-since-oct-1-2026-22-business-days-blocking-advanced-access-for-an-instagram-publishing-app-181550", "finding": "A developer reports Business Verification 'in review' for 22 business days, blocking Advanced Access for an Instagram publishing app. Other threads report about 4 weeks, and App Review stuck at 13 days. These are anecdotes, read via search results.", "checked_at": "2026-12-22" },
-    { "id": "e13", "kind": "docs", "title": "Instagram Platform: Content publishing", "url": "https://developers.facebook.com/docs/instagram-platform/content-publishing", "finding": "100 API-published posts per account per rolling 24 h (a carousel counts as one). Media must be on a publicly accessible server.", "checked_at": "2026-12-22" },
-    { "id": "e14", "kind": "docs", "title": "Composio Instagram toolkit", "url": "https://docs.composio.dev/toolkits/instagram", "finding": "Composio-managed OAuth is available, for Business/Creator accounts only. Describes itself as an 'Instagram Login toolkit'. Comment permissions must be approved on the Meta app, and you may need your own app. Webhook actions need a Live app with Advanced Access and Business Verification. No redirect URL listed.", "checked_at": "2026-12-22" },
-    { "id": "e15", "kind": "docs", "title": "Composio: Custom auth configs", "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs", "finding": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback with the provider. Legacy /api/v1/auth-apps/add remains supported. The provider redirect must exactly match oauth_redirect_uri.", "checked_at": "2026-12-22" },
-    { "id": "e16", "kind": "docs", "title": "Composio: Managed vs custom auth", "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app", "finding": "Managed apps work in production but share quota with other customers, show Composio's identity and limit scopes to Composio's approved set.", "checked_at": "2026-12-22" },
-    { "id": "e17", "kind": "community", "title": "bir.ch API change tracker: Instagram Login closes to new apps", "url": "https://bir.ch/ad-api-changes/changes/meta-ads-instagram-login-new-apps-unified-login/", "finding": "Summarizes Meta's migration guide (updated 2026-11-11): new apps can't set up Instagram Login, existing integrations keep working, and Meta has announced no end date. Last verified 2026-12-16.", "checked_at": "2026-12-22" },
-    { "id": "e18", "kind": "inferred", "title": "Compatibility of Composio's Instagram toolkit with brand-new Meta apps", "url": "", "finding": "Composio documents an Instagram Login toolkit, and Meta now gives new apps only Unified Login. We found no Composio doc on config_id/Unified Login support, so a custom auth config on a new app may not work until verified.", "checked_at": "2026-12-22" },
-    { "id": "e19", "kind": "docs", "title": "Meta blog: Update on Instagram Basic Display API (2024-09-04)", "url": "https://developers.facebook.com/blog/post/2024/09/04/update-on-instagram-basic-display-api", "finding": "From 2024-12-04, Instagram Basic Display API is no longer available and all requests fail.", "checked_at": "2026-12-22" }
+    {
+      "id": "e1",
+      "kind": "tested",
+      "title": "Facebook OIDC discovery probe",
+      "url": "https://www.facebook.com/.well-known/openid-configuration",
+      "finding": "Returned 200 with issuer https://www.facebook.com and authorization_endpoint https://facebook.com/dialog/oauth/, no registration_endpoint and no PKCE methods. /.well-known/oauth-authorization-server returned 404.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e2",
+      "kind": "tested",
+      "title": "Facebook Login dialog probe with a fake client_id",
+      "url": "https://www.facebook.com/v21.0/dialog/oauth",
+      "finding": "With scope instagram_basic and a fake client_id, the endpoint returned HTTP 200 with a page titled 'Facebook' (a login screen) before validating the client, so the probe could not confirm client validation. We did not probe https://www.instagram.com/oauth/authorize.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e3",
+      "kind": "tested",
+      "title": "Meta developer console reachability",
+      "url": "https://developers.facebook.com/apps/",
+      "finding": "A logged-out fetch got HTTP 200 with the title 'Page Not Found - Meta for Developers', meaning the console needs a login. /docs/app-review redirected to the new documentation path.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e4",
+      "kind": "docs",
+      "title": "Instagram Platform overview",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/overview",
+      "finding": "Three setups: Unified Login (recommended for new integrations), Instagram Login (existing), Facebook Login (existing, Page required). Standard Access covers role users; Advanced Access requires App Review and Business Verification. Rate limit is 4800 x impressions per 24 h. Long-lived tokens last 60 days.",
+      "checked_at": "2026-12-22",
+      "quote": "If your app only serves your Instagram professional account or an account you manage, Standard Access is all your app needs.",
+      "quote_check": "found"
+    },
+    {
+      "id": "e5",
+      "kind": "docs",
+      "title": "Migrate to the Instagram API with Unified Login",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide",
+      "finding": "'Newly created apps can't set up the Instagram API with Instagram Login.' Unified Login uses BISU tokens whose expiry depends on configuration, and graph.facebook.com. At launch it lacks the Handover Protocol, switching to a professional account during login, and login via the Instagram app. No end date for Instagram Login yet.",
+      "checked_at": "2026-12-22",
+      "quote": "Newly created apps can’t set up the Instagram API with Instagram Login.",
+      "quote_check": "found"
+    },
+    {
+      "id": "e6",
+      "kind": "docs",
+      "title": "Unified Login: Get started",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started",
+      "finding": "Requires the 'Manage messaging & content on Instagram' use case and a business-portfolio-owned app. Create a configuration for a config_id and set an HTTPS redirect URL that must match exactly. Exchange the code at graph.facebook.com. Testers accept under Tester Invites on Instagram web. Test users aren't supported. Other clients need Advanced Access and Live mode.",
+      "checked_at": "2026-12-22",
+      "quote": "To connect other clients, your app needs Advanced Access to each permission in your configuration, and it must be in Live mode.",
+      "quote_check": "found"
+    },
+    {
+      "id": "e7",
+      "kind": "docs",
+      "title": "Unified Login: Permissions",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/permissions",
+      "finding": "Uses the instagram_* Facebook Login for Business permissions (instagram_basic, instagram_content_publish, instagram_manage_comments, instagram_manage_messages, instagram_manage_insights, business_management...). Standard Access is granted on saving the configuration.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e8",
+      "kind": "docs",
+      "title": "Business Login for Instagram (legacy Instagram Login)",
+      "url": "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/business-login",
+      "finding": "Authorize at www.instagram.com/oauth/authorize and exchange the code at api.instagram.com. Long-lived tokens last 60 days and can be refreshed after 24 h. Redirect must match exactly (watch for an added trailing slash). Old business_* scope names stopped working on 2025-01-27.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e9",
+      "kind": "docs",
+      "title": "Instagram Platform: App Review",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/app-review",
+      "finding": "Advanced Access needs App Review. Submit a 1024x1024 icon, privacy policy URL, category, business email, reviewer instructions, a per-permission description and screencast, and at least one successful API call per permission. Its access table: 'My app is only for a business I own or manage' needs Standard Access and no App Review; 'I am a Tech Provider and my app serves multiple businesses' needs Advanced Access.",
+      "checked_at": "2026-12-22",
+      "quote": "Your app must complete App Review before it can request permissions with Advanced Access from any app user and features with Advanced Access are active for all app users.",
+      "quote_check": "found"
+    },
+    {
+      "id": "e10",
+      "kind": "docs",
+      "title": "Create an Instagram app",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/create-an-instagram-app",
+      "finding": "Max 15 apps per developer that aren't connected to a verified business. The connected business must complete Business Verification before publishing. Business app type, Instagram product, data deletion and deauthorize URLs.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e11",
+      "kind": "docs",
+      "title": "Meta App Review FAQs",
+      "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/appreview/FAQs",
+      "finding": "App Review 'may take up to several weeks' because of volume. Business verification 'should take a few days' depending on documentation. Don't resubmit if told a use isn't approvable.",
+      "checked_at": "2026-12-22",
+      "quote": "Business verification should take a few days, however it will depend on the quality of documentation.",
+      "quote_check": "found"
+    },
+    {
+      "id": "e12",
+      "kind": "community",
+      "title": "Meta community forum: Business Verification and App Review delays (2026)",
+      "url": "https://communityforums.atmeta.com/questions-and-discussions-26/business-verification-in-review-since-oct-1-2026-22-business-days-blocking-advanced-access-for-an-instagram-publishing-app-181550",
+      "finding": "A developer reports Business Verification 'in review' for 22 business days, blocking Advanced Access for an Instagram publishing app. Other threads report about 4 weeks, and App Review stuck at 13 days. These are anecdotes, read via search results.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e13",
+      "kind": "docs",
+      "title": "Instagram Platform: Content publishing",
+      "url": "https://developers.facebook.com/docs/instagram-platform/content-publishing",
+      "finding": "100 API-published posts per account per rolling 24 h (a carousel counts as one). Media must be on a publicly accessible server.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e14",
+      "kind": "docs",
+      "title": "Composio Instagram toolkit",
+      "url": "https://docs.composio.dev/toolkits/instagram",
+      "finding": "Composio-managed OAuth is available, for Business/Creator accounts only. Describes itself as an 'Instagram Login toolkit'. Comment permissions must be approved on the Meta app, and you may need your own app. Webhook actions need a Live app with Advanced Access and Business Verification. No redirect URL listed.",
+      "checked_at": "2026-12-22",
+      "quote": "Only supports Instagram Business and Creator accounts, not Instagram Personal accounts.",
+      "quote_check": "found"
+    },
+    {
+      "id": "e15",
+      "kind": "docs",
+      "title": "Composio: Custom auth configs",
+      "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+      "finding": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback with the provider. Legacy /api/v1/auth-apps/add remains supported. The provider redirect must exactly match oauth_redirect_uri.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e16",
+      "kind": "docs",
+      "title": "Composio: Managed vs custom auth",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "finding": "Managed apps work in production but share quota with other customers, show Composio's identity and limit scopes to Composio's approved set.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e17",
+      "kind": "community",
+      "title": "bir.ch API change tracker: Instagram Login closes to new apps",
+      "url": "https://bir.ch/ad-api-changes/changes/meta-ads-instagram-login-new-apps-unified-login/",
+      "finding": "Summarizes Meta's migration guide (updated 2026-11-11): new apps can't set up Instagram Login, existing integrations keep working, and Meta has announced no end date. Last verified 2026-12-16.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e18",
+      "kind": "inferred",
+      "title": "Compatibility of Composio's Instagram toolkit with brand-new Meta apps",
+      "url": "",
+      "finding": "Composio documents an Instagram Login toolkit, and Meta now gives new apps only Unified Login. We found no Composio doc on config_id/Unified Login support, so a custom auth config on a new app may not work until verified.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e19",
+      "kind": "docs",
+      "title": "Meta blog: Update on Instagram Basic Display API (2024-09-04)",
+      "url": "https://developers.facebook.com/blog/post/2024/09/04/update-on-instagram-basic-display-api",
+      "finding": "From 2024-12-04, Instagram Basic Display API is no longer available and all requests fail.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e20",
+      "kind": "docs",
+      "title": "Composio: Move to your own OAuth app",
+      "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app",
+      "finding": "Managed connections keep working while you switch, but existing users must reconnect to your app: tokens are tied to the client ID and cannot be exported or imported. Triggers must be recreated per reconnected user.",
+      "quote": "Existing users must reconnect.",
+      "checked_at": "2026-12-22",
+      "quote_check": "found"
+    },
+    {
+      "id": "e21",
+      "kind": "docs",
+      "title": "Facebook Login security checklist (Strict Mode)",
+      "url": "https://developers.facebook.com/docs/facebook-login/security",
+      "finding": "Strict Mode is required for all apps and requires an exact match against the Valid OAuth redirect URIs list; a listed domain does not authorize paths under it.",
+      "quote": "Enabling Strict Mode is required for all apps.",
+      "checked_at": "2026-12-22",
+      "quote_check": "found"
+    },
+    {
+      "id": "e22",
+      "kind": "community",
+      "title": "Auth0 community: Facebook Login localhost redirect",
+      "url": "https://community.auth0.com/t/problems-with-facebook-login-when-testing-connection/64718",
+      "finding": "A developer reports the Facebook Login settings page saying localhost redirects are allowed automatically while the app is in development mode. Nothing equivalent is documented for the Unified Login configuration, which asks for an HTTPS redirect URL.",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e23",
+      "kind": "unknown",
+      "title": "App Review and Business Verification SLA",
+      "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/appreview/FAQs",
+      "finding": "Meta publishes no SLA: only \"may take up to several weeks\" for review and \"a few days\" for verification. No escalation path for stuck verifications is documented.",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e24",
+      "kind": "unknown",
+      "title": "Composio support for Unified Login apps",
+      "url": "https://docs.composio.dev/toolkits/instagram",
+      "finding": "Composio's Instagram toolkit docs mention Facebook Login and Instagram Business Login permissions but nothing on Unified Login (config_id, BISU tokens), the only setup new Meta apps get.",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e25",
+      "kind": "unknown",
+      "title": "Instagram Login end date and exceptions for new apps",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide",
+      "finding": "Meta says new apps cannot set up Instagram Login but gives no end date for existing integrations and no exception process.",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    }
   ],
   "uncertainties": [
     "Whether Composio's Instagram toolkit supports Unified Login (config_id, graph.facebook.com, BISU tokens) for custom auth configs; if not, a newly created Meta app may not be usable with it. Test with a tester account before committing.",
@@ -310,12 +665,118 @@
     "BISU token lifetime under Unified Login: Meta says it depends on the configuration and we could not see a dashboard.",
     "Review and verification times are Meta's vague estimates plus forum anecdotes; there is no SLA.",
     "Our live probe only reached Facebook's login dialog (it showed a login page before validating the client); we did not probe the Instagram authorize endpoint or create an app.",
-    "Unified Login was introduced in late 2026 and Meta is still changing it (launch gaps such as the Handover Protocol), so details may shift."
+    "Unified Login was introduced in late 2026 and Meta is still changing it (launch gaps such as the Handover Protocol), so details may shift.",
+    "Whether localhost redirects work with a Unified Login configuration: undocumented; the dev-mode localhost allowance is reported only for Facebook Login settings (e22).",
+    "The DMs use case's Human Agent and messaging-window details were not re-read in Meta's messaging docs for this pass."
   ],
   "confidence": "medium",
   "meta": {
     "generated_by": "library",
     "generated_at": "2026-12-22",
     "verification": "Probed Facebook's OIDC discovery and Login dialog (login page shown, client not validated) and read Meta's current Instagram Platform docs (overview, Unified Login get-started, migration guide, App Review, content publishing) plus Composio's Instagram toolkit docs. Review-time figures combine Meta's FAQ with community reports."
-  }
+  },
+  "use_cases": [
+    {
+      "id": "own-accounts",
+      "label": "Your own / testers' accounts",
+      "capability": "Publish, read insights and moderate comments on Instagram accounts your business owns or manages",
+      "audience": "own_org",
+      "scopes": [
+        "instagram_basic",
+        "instagram_content_publish",
+        "instagram_manage_comments",
+        "instagram_manage_insights"
+      ],
+      "verdict": {
+        "difficulty": "moderate",
+        "time_to_first_connection": "30-60 min",
+        "time_to_production": "Same day; Standard Access only",
+        "approval_wait": "None; no App Review",
+        "cost": "Free; needs a business portfolio",
+        "biggest_blocker": "Each account needs a role on your app"
+      },
+      "what_changes": "Standard Access is granted when you save the login configuration; add each account as a tester (or a role on the business portfolio). No App Review or Business Verification.",
+      "evidence": [
+        "e4",
+        "e6",
+        "e9"
+      ]
+    },
+    {
+      "id": "clients-publish-insights",
+      "label": "Any business account: publish + insights",
+      "capability": "Publish posts, read insights and reply to comments on your users' Instagram professional accounts",
+      "audience": "external",
+      "scopes": [
+        "instagram_basic",
+        "instagram_content_publish",
+        "instagram_manage_comments",
+        "instagram_manage_insights",
+        "business_management"
+      ],
+      "verdict": {
+        "difficulty": "hard",
+        "time_to_first_connection": "30-60 min; with tester accounts",
+        "time_to_production": "2-8 weeks; verification plus App Review",
+        "approval_wait": "Several weeks; Meta gives no SLA",
+        "cost": "Free; needs a verifiable registered business",
+        "biggest_blocker": "Business Verification plus per-permission App Review"
+      },
+      "what_changes": "Needs Advanced Access for each permission: App Review (screencast and a successful call per permission), Business Verification and Live mode. Publishing also needs media on a public URL and is capped at 100 posts per account per 24 h.",
+      "evidence": [
+        "e4",
+        "e6",
+        "e9",
+        "e11",
+        "e13"
+      ]
+    },
+    {
+      "id": "clients-dms",
+      "label": "Any business account: reply to DMs",
+      "capability": "Read and answer Instagram Direct messages for your users' business accounts",
+      "audience": "external",
+      "scopes": [
+        "instagram_basic",
+        "instagram_manage_messages",
+        "business_management"
+      ],
+      "verdict": {
+        "difficulty": "hard",
+        "time_to_first_connection": "1-2 hours; webhooks plus tester accounts",
+        "time_to_production": "3-8 weeks; review plus webhook setup",
+        "approval_wait": "Several weeks; Meta gives no SLA",
+        "cost": "Free; needs a verifiable registered business",
+        "biggest_blocker": "Webhooks only fire for Live, verified apps"
+      },
+      "what_changes": "Adds instagram_manage_messages and a webhook endpoint for incoming messages; Composio notes webhook-based triggers need a Live app with Advanced Access and Business Verification. Replying later than the standard window needs the Human Agent feature, reviewed separately.",
+      "evidence": [
+        "e9",
+        "e14",
+        "e7",
+        "e5"
+      ]
+    }
+  ],
+  "callback": {
+    "localhost": "Not for new apps, as far as documented. The Unified Login configuration asks for an HTTPS redirect URL. Facebook Login settings reportedly auto-allow localhost in development mode (community report, e22), but that is not documented for Unified Login. Use an HTTPS tunnel, or simply register Composio's HTTPS callback.",
+    "hosted": "HTTPS, saved in the login configuration (legacy Instagram Login: Business login settings > OAuth redirect URIs). Strict Mode is required and needs an exact match, including path and trailing slash. For Composio: https://backend.composio.dev/api/v3/toolkits/auth/callback (legacy /api/v1/auth-apps/add still supported), identical to oauth_redirect_uri."
+  },
+  "provider_questions": [
+    {
+      "question": "Our Business Verification for portfolio <ID> has been in review since <date>. Is anything missing, and is there a way to expedite it for an app awaiting Advanced Access for Instagram permissions?",
+      "why": "Meta publishes no SLA, and verification blocks Advanced Access; forum reports show multi-week waits.",
+      "contact": "https://developers.facebook.com/support/"
+    },
+    {
+      "question": "Our app was created after Instagram API with Instagram Login closed to new apps. Is there any exception process, and is there a planned end date for existing Instagram Login integrations?",
+      "why": "Decides whether a new app can ever use the instagram_business_* flow Composio documents, and how long existing apps keep it.",
+      "contact": "https://developers.facebook.com/support/"
+    },
+    {
+      "question": "(To Composio) Does a custom Instagram auth config support Meta's Unified Login (config_id on facebook.com/dialog/oauth, token exchange at graph.facebook.com, BISU tokens) for a newly created Meta app?",
+      "why": "New Meta apps only get Unified Login; if Composio only supports Instagram Login, your own app cannot be used yet.",
+      "contact": ""
+    }
+  ]
 }

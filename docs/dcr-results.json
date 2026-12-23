@@ -1,0 +1,170 @@
+{
+  "tested_at": "2026-12-22T17:54:08.679Z",
+  "callback": "https://oauth-guide-navigator.vercel.app/callback",
+  "results": [
+    {
+      "app": "Notion MCP",
+      "host": "https://mcp.notion.com/mcp",
+      "metadata_found": [
+        "https://mcp.notion.com/.well-known/oauth-protected-resource/mcp",
+        "https://mcp.notion.com/.well-known/oauth-authorization-server"
+      ],
+      "registration_endpoint": "https://mcp.notion.com/register",
+      "pkce": [
+        "S256"
+      ],
+      "registration": {
+        "status": 201,
+        "accepted": true,
+        "client_id_issued": true,
+        "redirect_uris_echoed": [
+          "https://oauth-guide-navigator.vercel.app/callback"
+        ],
+        "token_endpoint_auth_method": "none",
+        "error": null,
+        "error_description": null
+      }
+    },
+    {
+      "app": "Linear MCP",
+      "host": "https://mcp.linear.app/mcp",
+      "metadata_found": [
+        "https://mcp.linear.app/mcp/.well-known/openid-configuration",
+        "https://mcp.linear.app/.well-known/oauth-authorization-server/mcp",
+        "https://mcp.linear.app/.well-known/oauth-protected-resource/mcp",
+        "https://mcp.linear.app/.well-known/openid-configuration",
+        "https://mcp.linear.app/.well-known/oauth-authorization-server"
+      ],
+      "registration_endpoint": "https://mcp.linear.app/register",
+      "pkce": [
+        "S256"
+      ],
+      "registration": {
+        "status": 201,
+        "accepted": true,
+        "client_id_issued": true,
+        "redirect_uris_echoed": [
+          "https://oauth-guide-navigator.vercel.app/callback"
+        ],
+        "token_endpoint_auth_method": "none",
+        "error": null,
+        "error_description": null
+      }
+    },
+    {
+      "app": "Vercel MCP",
+      "host": "https://mcp.vercel.com",
+      "metadata_found": [
+        "https://mcp.vercel.com/.well-known/oauth-authorization-server",
+        "https://mcp.vercel.com/.well-known/oauth-protected-resource"
+      ],
+      "registration_endpoint": "https://vercel.com/api/login/oauth/register",
+      "pkce": [
+        "S256"
+      ],
+      "registration": {
+        "status": 400,
+        "accepted": false,
+        "client_id_issued": false,
+        "redirect_uris_echoed": null,
+        "token_endpoint_auth_method": null,
+        "error": "invalid_redirect_uri",
+        "error_description": "The provided redirect URIs are not approved for use by this authorization server."
+      }
+    },
+    {
+      "app": "Intercom MCP",
+      "host": "https://mcp.intercom.com/mcp",
+      "metadata_found": [
+        "https://mcp.intercom.com/.well-known/oauth-protected-resource/mcp",
+        "https://mcp.intercom.com/.well-known/oauth-authorization-server"
+      ],
+      "registration_endpoint": "https://mcp.intercom.com/register",
+      "pkce": [
+        "S256"
+      ],
+      "registration": {
+        "status": 400,
+        "accepted": false,
+        "client_id_issued": false,
+        "redirect_uris_echoed": null,
+        "token_endpoint_auth_method": null,
+        "error": "invalid_redirect_uri",
+        "error_description": "Redirect URI https://oauth-guide-navigator.vercel.app/callback is not in the allowlist, reach out to Intercom Customer Support if you believe we should support it"
+      }
+    },
+    {
+      "app": "Atlassian MCP",
+      "host": "https://mcp.atlassian.com/v1/sse",
+      "metadata_found": [
+        "https://mcp.atlassian.com/.well-known/oauth-authorization-server"
+      ],
+      "registration_endpoint": "https://mcp.atlassian.com/v1/register",
+      "pkce": [
+        "plain",
+        "S256"
+      ],
+      "registration": {
+        "status": 201,
+        "accepted": true,
+        "client_id_issued": true,
+        "redirect_uris_echoed": [
+          "https://oauth-guide-navigator.vercel.app/callback"
+        ],
+        "token_endpoint_auth_method": "none",
+        "error": null,
+        "error_description": null
+      }
+    },
+    {
+      "app": "Sentry MCP",
+      "host": "https://mcp.sentry.dev/mcp",
+      "metadata_found": [
+        "https://mcp.sentry.dev/.well-known/oauth-authorization-server/mcp",
+        "https://mcp.sentry.dev/.well-known/oauth-protected-resource/mcp",
+        "https://mcp.sentry.dev/.well-known/oauth-authorization-server"
+      ],
+      "registration_endpoint": "https://mcp.sentry.dev/oauth/register",
+      "pkce": [
+        "S256"
+      ],
+      "registration": {
+        "status": 201,
+        "accepted": true,
+        "client_id_issued": true,
+        "redirect_uris_echoed": [
+          "https://oauth-guide-navigator.vercel.app/callback"
+        ],
+        "token_endpoint_auth_method": "none",
+        "error": null,
+        "error_description": null
+      }
+    },
+    {
+      "app": "Asana MCP",
+      "host": "https://mcp.asana.com/sse",
+      "metadata_found": [],
+      "registration_endpoint": null,
+      "pkce": []
+    }
+  ],
+  "localhost_followup": {
+    "tested_at": "2026-12-22",
+    "note": "Same registration request with a localhost / 127.0.0.1 redirect URI (port 8787), for the two servers that rejected the hosted callback.",
+    "results": [
+      {
+        "app": "Vercel MCP",
+        "endpoint": "https://vercel.com/api/login/oauth/register",
+        "http://localhost:8787/callback": "201 client issued",
+        "http://127.0.0.1:8787/callback": "201 client issued"
+      },
+      {
+        "app": "Intercom MCP",
+        "endpoint": "https://mcp.intercom.com/register",
+        "http://localhost:8787/callback": "201 client issued",
+        "http://127.0.0.1:8787/callback": "201 client issued"
+      }
+    ]
+  },
+  "summary": "Hosted callback accepted by Notion, Linear, Atlassian and Sentry MCP. Rejected by Vercel MCP (invalid_redirect_uri: 'not approved for use by this authorization server') and Intercom MCP ('not in the allowlist, reach out to Intercom Customer Support'), which both accept localhost. Asana MCP published no metadata at the paths we checked."
+}

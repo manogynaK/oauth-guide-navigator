@@ -13,11 +13,12 @@
     "hands_on_effort": "2-4 hours for a working unlisted app; plus 1-2 days for listing, setup docs and review fixes",
     "approval_wait": "None up to 25 installs; Marketplace: initial review within 10 business days, up to 60 days from first feedback",
     "cost": "Free; some scopes only work on the installing customer's paid HubSpot tier",
-    "decided_by": "Whether you will have more than 25 customer accounts connected (the unlisted install cap)"
+    "decided_by": "Whether you will have more than 25 customer accounts connected (the unlisted install cap)",
+    "biggest_blocker": "25-install cap until your Marketplace listing is approved"
   },
   "own_app": {
     "managed_option": "Yes. Composio's HubSpot toolkit lists Composio-managed OAuth. Its page notes the default Composio HubSpot app is still awaiting HubSpot approval, so users may see HubSpot's unverified-app warning, and with managed auth you can remove optional scopes but not add new ones.",
-    "when_you_need_your_own": "When you need scopes the managed app does not include, your own name on the consent screen, no shared unverified-app warning, or control over the app's install count and listing. Your own app is subject to the same 25-install cap until listed."
+    "when_you_need_your_own": "When you need scopes the managed app does not include, your own name on the consent screen, or control over the app's install count and listing. Ship-now option: launch on Composio's managed HubSpot app while your own app collects its 3 active installs and goes through listing review. Costs: the managed app is itself unverified (users accept a warning), its limits are shared with other Composio customers, and every user must reconnect once when you switch (tokens are bound to the app's client ID). Your own app is capped at 25 installs until listed."
   },
   "prerequisites": [
     {
@@ -181,13 +182,23 @@
           ]
         },
         {
-          "title": "Submit and respond to review",
-          "detail": "Submit the listing from your developer account. HubSpot's Ecosystem Quality team does an initial review within 10 business days; the full feedback process should take no more than 60 days from when feedback is shared. The 25-install cap lifts automatically on approval.",
+          "title": "Submit the listing",
+          "detail": "As a Super Admin, submit the listing from your developer account (one app at a time). The 25-install cap lifts automatically on approval.",
           "owner": "you",
           "link": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
           "evidence": [
             "e9",
             "e2"
+          ]
+        },
+        {
+          "title": "HubSpot reviews the listing",
+          "detail": "HubSpot's Ecosystem Quality team does an initial review within 10 business days and emails feedback if anything is incorrect or incomplete; the full review should finish within 60 days of feedback. Respond quickly to keep it moving.",
+          "owner": "provider",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+          "evidence": [
+            "e9",
+            "e20"
           ]
         }
       ]
@@ -306,6 +317,15 @@
       "evidence": [
         "e5"
       ]
+    },
+    {
+      "title": "Legacy private apps can no longer be created",
+      "detail": "Since October 26, 2026 you cannot create a legacy private app for your own account; use a developer-platform app with static auth (single account) instead. Existing private apps keep working.",
+      "severity": "info",
+      "evidence": [
+        "e15",
+        "e16"
+      ]
     }
   ],
   "troubleshooting": [
@@ -366,6 +386,16 @@
       "name": "Values for your Composio auth config",
       "language": "text",
       "content": "Toolkit: hubspot (auth scheme OAUTH2)\nOption A - Composio managed: create a HubSpot auth config, choose Composio Managed. Users may see HubSpot's unverified-app warning; you can remove optional scopes but not add new ones.\nOption B - your own app:\n  Client ID:     <hs project open > app > Auth tab>\n  Client Secret: <same place>\n  oauth_redirect_uri: https://backend.composio.dev/api/v1/auth-apps/add\n    (shown on Composio's HubSpot page; Composio's custom-auth doc lists https://backend.composio.dev/api/v3/toolkits/auth/callback as the current callback. Put exactly what your auth config shows into redirectUrls and re-upload.)\n  scopes:          oauth            (must be Required/Conditionally required in HubSpot)\n  optional_scopes: crm.objects.contacts.read, crm.objects.contacts.write, ...  (must be Optional in HubSpot)\n  After any scope change: reconnect existing accounts.\n"
+    },
+    {
+      "name": "Scope justifications (listing review)",
+      "language": "text",
+      "content": "HubSpot requires every requested scope to be used. Keep one line per scope for the listing and your setup docs:\n\noauth - Required base scope for OAuth apps.\ncrm.objects.contacts.read - The agent looks up contacts to answer questions and draft follow-ups.\ncrm.objects.contacts.write - The agent creates or updates contacts when the user asks (e.g. log a new lead).\ncrm.objects.companies.read / crm.objects.deals.read - Optional: only if the agent summarizes accounts or pipeline.\ncrm.objects.custom.read - Optional scope (Enterprise-only objects); keep optional so lower tiers can install.\nautomation.sequences.read - Remove unless the agent reports on sequences."
+    },
+    {
+      "name": "Support email draft",
+      "language": "text",
+      "content": "To: HubSpot developer community / Technology Partner Program contact\nSubject: 25-install cap and listing review timing for app <app ID>\n\nHi HubSpot team,\n\nWe are building <product>, an AI agent that connects to customers' HubSpot accounts (app ID <id>, marketplace distribution, platform 2026.03, currently unlisted). Two questions before we plan our rollout:\n\n1. Does uninstalling the app from an account free a slot under the 25-install cap, or does the cap count lifetime installs?\n2. What is the typical current time from listing submission to approval, and is there any exception or pilot program for the cap before approval?\n\nThanks,\n<name>, <company>, <email>"
     }
   ],
   "evidence": [
@@ -375,7 +405,8 @@
       "title": "Probe: HubSpot OAuth authorization-server metadata",
       "url": "https://app.hubspot.com/.well-known/oauth-authorization-server",
       "finding": "Returned 200 with issuer https://app.hubspot.com, authorization_endpoint /oauth/authorize, token_endpoint https://api.hubapi.com/oauth/v1/token, PKCE S256 and no registration_endpoint. openid-configuration and oauth-protected-resource returned 404.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e2",
@@ -383,7 +414,9 @@
       "title": "Changelog: New marketplace distribution app install limits",
       "url": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits",
       "finding": "From September 22, 2025, apps created on or migrated to platform 2025.2 are capped at 25 installs until listed; private OAuth apps reach 10 customers (100 for Solution Partners); cap removed when listing is approved.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "Alternatively, app partners can distribute apps privately via OAuth to up to 10 customers or 100 for Solution Partners.",
+      "quote_check": "found"
     },
     {
       "id": "e3",
@@ -391,7 +424,8 @@
       "title": "Probe: authorize endpoint with a fake client_id",
       "url": "https://app.hubspot.com/oauth/authorize",
       "finding": "Returned a 200 page titled 'HubSpot OAuth' with no redirect or error parameters for scope crm.objects.contacts.read, so the page loads before validating the client; client validation was not observed.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e4",
@@ -399,7 +433,8 @@
       "title": "OAuth quickstart guide",
       "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/oauth-quickstart-guide",
       "finding": "Authorize at app.hubspot.com/oauth/authorize with scope/optional_scope; exchange at api.hubapi.com/oauth/v3/token; access tokens expire after 1800 seconds; refresh returns a new refresh token; installer must have access to all requested scopes; tokens see all records allowed by the scopes; HTTPS required for production redirects.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e5",
@@ -407,7 +442,8 @@
       "title": "Create a new app using the CLI",
       "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
       "finding": "Apps on platform versions 2025.2 and 2026.03 are created with HubSpot CLI v7.6.0+: hs account auth, hs project create, edit app-hsmeta.json, hs project upload, hs project open for client credentials; changing uids after upload creates a new component.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e6",
@@ -415,7 +451,9 @@
       "title": "App configuration reference",
       "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/app-configuration",
       "finding": "distribution is 'marketplace' or 'private'; redirectUrls 1-20, HTTPS only except http://localhost for testing; requiredScopes, optionalScopes and conditionallyRequiredScopes; support URLs must be HTTPS.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "The only exception is that http://localhost is allowed for testing.",
+      "quote_check": "found"
     },
     {
       "id": "e7",
@@ -423,7 +461,8 @@
       "title": "Scopes reference",
       "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/scopes",
       "finding": "Defines required, conditionally required and optional scopes; suggests optional scopes for tier-limited features such as Enterprise-only custom objects; many scopes are limited to Professional/Enterprise tiers.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e8",
@@ -431,7 +470,9 @@
       "title": "Manage apps in HubSpot",
       "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
       "finding": "Install limits: static 1 account (+10 test), private OAuth 10, marketplace before listing 25, after listing unlimited; must sign the AUP via Begin publishing before non-test installs; unverified apps show a warning requiring 'I accept the risk'; installers need Super Admin or Marketplace access plus scope permissions.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "Until your app is reviewed by the HubSpot Ecosystem Quality team and listed on the Marketplace, you’ll be limited to 25 installs.",
+      "quote_check": "found"
     },
     {
       "id": "e9",
@@ -439,7 +480,9 @@
       "title": "App Marketplace listing requirements",
       "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
       "finding": "At least three active unique installs from unaffiliated production accounts in the past 30 days; live Terms and Privacy Policy; support contact; public setup docs; all requested scopes used; OAuth only; initial review within 10 business days and up to 60 days from feedback.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "Once you submit your listing, the HubSpot Ecosystem Quality team will complete an initial review within 10 business days.",
+      "quote_check": "found"
     },
     {
       "id": "e10",
@@ -447,7 +490,9 @@
       "title": "Composio HubSpot toolkit",
       "url": "https://docs.composio.dev/toolkits/hubspot",
       "finding": "OAuth2 and API key; Composio-managed OAuth available but its app awaits HubSpot approval (unverified warning); own-app redirect https://backend.composio.dev/api/v1/auth-apps/add must match oauth_redirect_uri; recommended required scope 'oauth' with tool scopes as optional; reconnect after scope changes.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "HubSpot shows this warning because the default Composio-managed HubSpot OAuth app is still awaiting HubSpot approval.",
+      "quote_check": "found"
     },
     {
       "id": "e11",
@@ -455,7 +500,8 @@
       "title": "HubSpot Community: New Marketplace Distribution App Install Limits",
       "url": "https://community.hubspot.com/t/new-marketplace-distribution-app-install-limits/139886",
       "finding": "Community discussion of the 25-install cap; HubSpot staff indicate the limit is removed only when the listing is approved and there is no exception process.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e12",
@@ -463,7 +509,8 @@
       "title": "Legacy public apps overview",
       "url": "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview",
       "finding": "As of June 23, 2026, legacy public apps can no longer be created; existing ones remain supported without the latest features.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e13",
@@ -471,7 +518,8 @@
       "title": "Probe: HubSpot remote MCP server OAuth metadata",
       "url": "https://mcp.hubspot.com/.well-known/oauth-authorization-server",
       "finding": "Returned 200 with issuer https://mcp.hubspot.com, PKCE S256, grant types including authorization_code, refresh_token and client_credentials, and no registration_endpoint (no dynamic client registration).",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e14",
@@ -479,7 +527,66 @@
       "title": "Composio custom auth configs",
       "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
       "finding": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback; older v1 auth-apps/add remains supported; must exactly match oauth_redirect_uri.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "quote": "As of October 26, 2026, legacy private apps can no longer be created.",
+      "checked_at": "2026-12-22",
+      "id": "e15",
+      "kind": "docs",
+      "title": "HubSpot: Legacy private apps",
+      "url": "https://developers.hubspot.com/docs/apps/legacy-apps/private-apps/overview",
+      "finding": "Legacy private apps can no longer be created as of October 26, 2026; existing ones remain supported.",
+      "quote_check": "found"
+    },
+    {
+      "quote": "If you want to limit distribution of your app to a single authorized account, you’ll use a static auth access token.",
+      "checked_at": "2026-12-22",
+      "id": "e16",
+      "kind": "docs",
+      "title": "HubSpot: App authentication overview",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview",
+      "finding": "OAuth is required for multiple accounts; static auth access tokens are for installing in a single account at a time.",
+      "quote_check": "found"
+    },
+    {
+      "quote": "Existing users must reconnect.",
+      "checked_at": "2026-12-22",
+      "id": "e17",
+      "kind": "docs",
+      "title": "Composio: Move to your own OAuth app",
+      "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app",
+      "finding": "Managed connections keep working while you switch; tokens are bound to the managed app's client ID, so existing users must reconnect once on your own app.",
+      "quote_check": "found"
+    },
+    {
+      "quote": "Its OAuth app is shared with other Composio customers, so you may run into shared provider rate limits as your usage grows.",
+      "checked_at": "2026-12-22",
+      "id": "e18",
+      "kind": "docs",
+      "title": "Composio: Managed vs custom auth",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "finding": "A managed OAuth app is shared with other Composio customers, so per-app provider rate limits are shared; your own app gets dedicated limits, your name on consent and your own scopes.",
+      "quote_check": "found"
+    },
+    {
+      "quote": "",
+      "checked_at": "2026-12-22",
+      "id": "e19",
+      "kind": "unknown",
+      "title": "Do uninstalls free slots under the 25-install cap?",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+      "finding": "HubSpot's install-limit docs and changelog do not say whether the cap counts current or lifetime installs."
+    },
+    {
+      "quote": "",
+      "checked_at": "2026-12-22",
+      "id": "e20",
+      "kind": "unknown",
+      "title": "Real HubSpot Marketplace review times",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+      "finding": "Only targets are published (initial review within 10 business days, up to 60 days from first feedback); no typical wait or first-pass approval rate."
     }
   ],
   "uncertainties": [
@@ -490,12 +597,128 @@
     "Which Composio callback your auth config shows (v1 vs v3); both are documented as supported.",
     "Sensitive-data scopes and their extra requirements were not researched.",
     "We did not create a developer account or app; live checks were OAuth metadata discovery (app and MCP hosts), an unauthenticated authorize request and the docs page.",
-    "Token endpoint version: HubSpot's quickstart uses /oauth/v3/token, but the live OAuth metadata we probed on 2026-12-22 still advertises /oauth/v1/token. Both may work; we did not test a token exchange."
+    "Whether Composio's HubSpot API key auth accepts a developer-platform static auth token now that legacy private apps are retired (inferred, not tested)."
   ],
   "confidence": "high",
   "meta": {
     "generated_by": "library",
     "generated_at": "2026-12-22",
-    "verification": "Probed HubSpot's OAuth metadata (app and MCP hosts) and authorize endpoint on 2026-12-22, and checked app creation, configuration, install limits, listing requirements and the legacy-app sunset against developers.hubspot.com, plus Composio's HubSpot toolkit page. Independent fact-check on 2026-12-22 (5 high-stakes claims re-checked against primary sources): 4 confirmed, 1 partly correct. Corrected: token lifetime should be read from expires_in rather than assumed to be 30 minutes."
-  }
+    "verification": "Probed HubSpot's OAuth metadata (app and MCP hosts) and authorize endpoint on 2026-12-22, and checked app creation, configuration, install limits, listing requirements and the legacy-app sunset against developers.hubspot.com, plus Composio's HubSpot toolkit page. Independent fact-check on 2026-12-22 (5 high-stakes claims re-checked against primary sources): 4 confirmed, 1 partly correct. Corrected: token lifetime should be read from expires_in rather than assumed to be 30 minutes. Enrichment pass 2026-12-22: added use cases (25-install unlisted, listed, private 10, own account), callback rules, provider questions, submission pack and exact quotes; corrected own-account path (legacy private apps retired Oct 26, 2026) and removed a duplicate uncertainty."
+  },
+  "use_cases": [
+    {
+      "id": "unlisted-under-25",
+      "label": "Up to 25 customer accounts",
+      "capability": "Read and update CRM records for your first customers through an unlisted marketplace-distribution app",
+      "audience": "external",
+      "scopes": [
+        "oauth",
+        "crm.objects.contacts.read",
+        "crm.objects.contacts.write"
+      ],
+      "verdict": {
+        "difficulty": "moderate",
+        "time_to_first_connection": "30-60 min",
+        "time_to_production": "Same day; up to 25 installs",
+        "approval_wait": "None",
+        "cost": "Free",
+        "biggest_blocker": "Unverified-app warning; installers type 'I accept the risk'"
+      },
+      "what_changes": "Sign the AUP via Begin publishing and share the install URL; no review, but every installer sees the unverified warning and slot 26 is refused.",
+      "evidence": [
+        "e8",
+        "e2"
+      ]
+    },
+    {
+      "id": "listed-scale",
+      "label": "Scale past 25 accounts (listed)",
+      "capability": "Same CRM agent, available to any HubSpot customer",
+      "audience": "external",
+      "scopes": [
+        "oauth",
+        "crm.objects.contacts.read",
+        "crm.objects.contacts.write"
+      ],
+      "verdict": {
+        "difficulty": "hard",
+        "time_to_first_connection": "30-60 min",
+        "time_to_production": "1-3 months; 3 active installs, then review",
+        "approval_wait": "Initial review 10 business days; up to 60 days",
+        "cost": "Free; 1-2 days listing and docs work",
+        "biggest_blocker": "Need 3 active unaffiliated installs before submitting"
+      },
+      "what_changes": "Adds the listing requirements (public setup docs, Terms/Privacy, support contact, every scope used, OAuth only) and HubSpot's review; approval removes the warning and the cap.",
+      "evidence": [
+        "e9",
+        "e2",
+        "e20"
+      ]
+    },
+    {
+      "id": "private-10-customers",
+      "label": "Private app for up to 10 named customers",
+      "capability": "Serve a few known customer accounts without ever listing",
+      "audience": "external",
+      "scopes": [
+        "oauth",
+        "crm.objects.contacts.read"
+      ],
+      "verdict": {
+        "difficulty": "moderate",
+        "time_to_first_connection": "30-60 min",
+        "time_to_production": "Same day; up to 10 allowlisted accounts",
+        "approval_wait": "None",
+        "cost": "Free",
+        "biggest_blocker": "Hard cap of 10 accounts (100 for Solution Partners)"
+      },
+      "what_changes": "Use distribution 'private' and allowlist each customer account; it can never be listed, so pick 'marketplace' if you may need more than 10.",
+      "evidence": [
+        "e2",
+        "e8",
+        "e6"
+      ]
+    },
+    {
+      "id": "own-account-static",
+      "label": "Your own HubSpot account only",
+      "capability": "Run the agent on your company's own CRM",
+      "audience": "own_org",
+      "scopes": [
+        "crm.objects.contacts.read",
+        "crm.objects.contacts.write"
+      ],
+      "verdict": {
+        "difficulty": "easy",
+        "time_to_first_connection": "20-40 min",
+        "time_to_production": "Same day; one account",
+        "approval_wait": "None",
+        "cost": "Free",
+        "biggest_blocker": "One account at a time; legacy private apps retired"
+      },
+      "what_changes": "No OAuth: a developer-platform app with static auth gives a token for one account. Legacy private apps can no longer be created; Composio's HubSpot API key auth may take that token (not verified).",
+      "evidence": [
+        "e16",
+        "e15",
+        "e8",
+        "e10"
+      ]
+    }
+  ],
+  "callback": {
+    "localhost": "Yes, for testing: redirectUrls must use HTTPS except http://localhost (HubSpot's own example uses http://localhost:3000/oauth-callback). Remove it or keep a separate test app before customers install.",
+    "hosted": "HTTPS; 1-20 redirectUrls in app-hsmeta.json, and the redirect_uri you send must be one of them. Change them in the project and re-upload (hs project upload). For Composio, add the exact callback your auth config shows (v3 toolkits/auth/callback or v1 auth-apps/add)."
+  },
+  "provider_questions": [
+    {
+      "question": "For an unlisted marketplace-distribution app on platform 2025.2+, does uninstalling the app from an account free a slot under the 25-install cap, i.e. is the cap on current or lifetime installs?",
+      "why": "Not stated in the docs or changelog; it decides whether churned pilots block new customers.",
+      "contact": "https://community.hubspot.com/t5/HubSpot-Developers/ct-p/developers (or your Technology Partner Program contact)"
+    },
+    {
+      "question": "What is the current typical time from listing submission to approval for a new app, and is there any exception or pilot program that lifts the 25-install cap before approval?",
+      "why": "Only targets are published; a 2025 community thread says there is no exception, which may have changed.",
+      "contact": "https://community.hubspot.com/t5/HubSpot-Developers/ct-p/developers (or your Technology Partner Program contact)"
+    }
+  ]
 }

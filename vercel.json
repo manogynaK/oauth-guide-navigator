@@ -2,8 +2,24 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": ".",
-  "functions": { "api/generate.js": { "maxDuration": 300 } },
+  "functions": {
+    "api/generate.js": {
+      "maxDuration": 300
+    },
+    "api/blocker.js": {
+      "maxDuration": 60,
+      "includeFiles": "guides/**"
+    }
+  },
   "headers": [
-    { "source": "/guides/(.*)", "headers": [{ "key": "cache-control", "value": "public, max-age=300" }] }
+    {
+      "source": "/guides/(.*)",
+      "headers": [
+        {
+          "key": "cache-control",
+          "value": "public, max-age=300"
+        }
+      ]
+    }
   ]
 }

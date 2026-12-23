@@ -15,6 +15,7 @@ for (const f of [".env.local", ".env"]) {
   }
 }
 const { default: generate } = await import("./api/generate.js");
+const { default: blocker } = await import("./api/blocker.js");
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".md": "text/markdown; charset=utf-8" };
 const PORT = Number(process.env.PORT || 3000);
@@ -22,6 +23,7 @@ const PORT = Number(process.env.PORT || 3000);
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   if (url.pathname === "/api/generate") return generate(req, res);
+  if (url.pathname === "/api/blocker") return blocker(req, res);
   let file = path.normalize(path.join(root, decodeURIComponent(url.pathname)));
   if (!file.startsWith(root) || /node_modules|\.env|\.git/.test(file)) { res.statusCode = 403; return res.end(); }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");

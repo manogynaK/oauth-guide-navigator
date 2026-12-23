@@ -49,9 +49,9 @@
     "provider": "Microsoft Entra ID (Microsoft identity platform)",
     "category": "Email & Calendar",
     "difficulty": "moderate",
-    "headline": "Self-serve in 20 minutes with no Microsoft review; enterprise customers' consent policies are the real gate",
+    "headline": "Self-serve in 20 minutes with no Microsoft review; customer admins must consent to mail-reading permissions in many tenants",
     "time_to_first_connection": "15-30 min",
-    "time_to_production": "Same day to days; same day for personal accounts and permissive tenants. Publisher verification takes minutes with a verified Microsoft partner account, otherwise days. Each customer's admin consent varies from minutes to weeks",
+    "time_to_production": "Same day for send-only; mail reading needs each customer's admin consent (minutes to weeks). Publisher verification: minutes with a verified partner account, otherwise days",
     "website": "https://outlook.office.com"
   },
   {
@@ -95,7 +95,7 @@
     "difficulty": "very_hard",
     "headline": "Testing works in 30 minutes; reading mail for public users means restricted-scope review plus an annual paid security assessment",
     "time_to_first_connection": "20-40 min",
-    "time_to_production": "6-12 weeks to read mail; restricted scopes need review + a CASA security assessment, longer if it finds issues. Send-only (gmail.send, sensitive): about 1-2 weeks",
+    "time_to_production": "6-12 weeks to read mail; restricted review + CASA assessment, longer if it finds issues. Send-only (gmail.send): about 1-3 weeks; Google's own estimates for the sensitive review conflict (3-5 vs 10 business days)",
     "website": "https://mail.google.com"
   }
 ]

@@ -1,0 +1,917 @@
+{
+  "checked_at": "2026-12-22T17:57:09.840Z",
+  "pages": {
+    "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app": {
+      "hash": "df21995afe12386f",
+      "status": 200,
+      "guides": [
+        "github"
+      ]
+    },
+    "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions": {
+      "hash": "92fa33218e5fcc9a",
+      "status": 200,
+      "guides": [
+        "github"
+      ]
+    },
+    "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps": {
+      "hash": "3b7bc7e2df6a34cf",
+      "status": 200,
+      "guides": [
+        "github"
+      ]
+    },
+    "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps": {
+      "hash": "099b7663bd5f3eb1",
+      "status": 200,
+      "guides": [
+        "github"
+      ]
+    },
+    "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs": {
+      "hash": "f0bf60fc49a9b756",
+      "status": 200,
+      "guides": [
+        "github",
+        "gmail",
+        "hubspot",
+        "instagram",
+        "linkedin",
+        "microsoft-outlook",
+        "notion",
+        "salesforce",
+        "slack"
+      ]
+    },
+    "https://docs.composio.dev/toolkits/github": {
+      "hash": "53aec315454b46b0",
+      "status": 200,
+      "guides": [
+        "github"
+      ]
+    },
+    "https://docs.github.com/en/apps/using-github-apps/requesting-a-github-app-from-your-organization-owner": {
+      "hash": "f21e61a699ce398f",
+      "status": 200,
+      "guides": [
+        "github"
+      ]
+    },
+    "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps": {
+      "hash": "479356366610ccc7",
+      "status": 200,
+      "guides": [
+        "github"
+      ]
+    },
+    "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-your-membership-in-organizations/requesting-organization-approval-for-oauth-apps": {
+      "hash": "c494a0d44107c98b",
+      "status": 200,
+      "guides": [
+        "github"
+      ]
+    },
+    "https://docs.composio.dev/docs/migration-guide/managed-to-own-app": {
+      "hash": "36ad9b8d7c5e9009",
+      "status": 200,
+      "guides": [
+        "github",
+        "gmail",
+        "hubspot",
+        "instagram",
+        "linkedin",
+        "microsoft-outlook",
+        "notion",
+        "salesforce",
+        "slack"
+      ]
+    },
+    "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app": {
+      "hash": "d33348c359c1a09b",
+      "status": 200,
+      "guides": [
+        "github",
+        "gmail",
+        "hubspot",
+        "instagram",
+        "linkedin",
+        "microsoft-outlook",
+        "notion",
+        "salesforce",
+        "slack"
+      ]
+    },
+    "https://developers.google.com/workspace/gmail/api/auth/scopes": {
+      "hash": "0c91c0ae0a233c74",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification": {
+      "hash": "546877168792d18e",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://support.google.com/cloud/answer/13465431?hl=en": {
+      "hash": "313d6d4f7fdeeef5",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://support.google.com/cloud/answer/15549945": {
+      "hash": "09b848f4903d19d5",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification": {
+      "hash": "1ec909326a50fb41",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://support.google.com/cloud/answer/13464321": {
+      "hash": "87a1020c63254162",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://support.google.com/cloud/answer/13464323": {
+      "hash": "75c36cb797794c91",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://www.stingrai.io/blog/google-casa-assessment-2026": {
+      "hash": "84fcb00dbb7c7804",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://docs.composio.dev/toolkits/gmail": {
+      "hash": "67af1144d2572822",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data": {
+      "hash": "90115e56dc36eb7c",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://docs.composio.dev/docs/white-labeling-authentication": {
+      "hash": "017b1873dc4d63db",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://developers.google.com/identity/protocols/oauth2": {
+      "hash": "75e75b60d7bc665e",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://developers.google.com/identity/protocols/oauth2/web-server": {
+      "hash": "75f556349f07c02e",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://support.google.com/cloud/answer/13463817": {
+      "hash": "65ef948874eddbbe",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits": {
+      "hash": "85458048791914a7",
+      "status": 200,
+      "guides": [
+        "hubspot"
+      ]
+    },
+    "https://support.google.com/cloud/answer/13465431": {
+      "hash": "313d6d4f7fdeeef5",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://developers.googleblog.com/en/get-smart-about-preparing-your-app-for-oauth-verification/": {
+      "hash": "08f472e108ead6a2",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://support.google.com/a/answer/7281227": {
+      "hash": "90115e56dc36eb7c",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://developers.google.com/identity/protocols/oauth2/policies": {
+      "hash": "4a091b54cc5c0213",
+      "status": 200,
+      "guides": [
+        "gmail"
+      ]
+    },
+    "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/oauth-quickstart-guide": {
+      "hash": "92b5786b8cc49ca5",
+      "status": 200,
+      "guides": [
+        "hubspot"
+      ]
+    },
+    "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements": {
+      "hash": "4b3f6448a5ec1d6e",
+      "status": 200,
+      "guides": [
+        "hubspot"
+      ]
+    },
+    "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot": {
+      "hash": "73111ef99afbc00e",
+      "status": 200,
+      "guides": [
+        "hubspot"
+      ]
+    },
+    "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/app-configuration": {
+      "hash": "e489dda3ac641bab",
+      "status": 200,
+      "guides": [
+        "hubspot"
+      ]
+    },
+    "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/scopes": {
+      "hash": "cf178020dd5ef0e1",
+      "status": 200,
+      "guides": [
+        "hubspot"
+      ]
+    },
+    "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app": {
+      "hash": "5532b39b9f980421",
+      "status": 200,
+      "guides": [
+        "hubspot"
+      ]
+    },
+    "https://community.hubspot.com/t/new-marketplace-distribution-app-install-limits/139886": {
+      "hash": null,
+      "status": 403,
+      "guides": [
+        "hubspot"
+      ]
+    },
+    "https://developers.hubspot.com/docs/apps/legacy-apps/private-apps/overview": {
+      "hash": "f7ef5db7a4342d1f",
+      "status": 200,
+      "guides": [
+        "hubspot"
+      ]
+    },
+    "https://developers.facebook.com/documentation/instagram-platform/overview": {
+      "hash": "c82f1c5d63c9b7fb",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview": {
+      "hash": "e8cae69b91ad15b8",
+      "status": 200,
+      "guides": [
+        "hubspot"
+      ]
+    },
+    "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview": {
+      "hash": "2c2aff1bc3b05ec1",
+      "status": 200,
+      "guides": [
+        "hubspot"
+      ]
+    },
+    "https://docs.composio.dev/toolkits/hubspot": {
+      "hash": "a4869203cb093eb6",
+      "status": 200,
+      "guides": [
+        "hubspot"
+      ]
+    },
+    "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/migration-guide": {
+      "hash": "d005cf1d6bf4552c",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://developers.facebook.com/documentation/instagram-platform/create-an-instagram-app": {
+      "hash": "6a955f40e31b75d8",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/permissions": {
+      "hash": "ab208dd148369ffb",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://developers.facebook.com/documentation/instagram-platform/app-review": {
+      "hash": "f4134542df3840d9",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started": {
+      "hash": "77a0970fba5ef733",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/business-login": {
+      "hash": "3f5798bd85e93817",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://communityforums.atmeta.com/questions-and-discussions-26/business-verification-in-review-since-oct-1-2026-22-business-days-blocking-advanced-access-for-an-instagram-publishing-app-181550": {
+      "hash": "489e47222a377f29",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://developers.facebook.com/documentation/resp-plat-initiatives/appreview/FAQs": {
+      "hash": "78d144c850161e1e",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://docs.composio.dev/toolkits/instagram": {
+      "hash": "bbb1c939647f71a9",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://developers.facebook.com/docs/instagram-platform/content-publishing": {
+      "hash": "68fc8a0a342b3a23",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://bir.ch/ad-api-changes/changes/meta-ads-instagram-login-new-apps-unified-login/": {
+      "hash": "dd190ed51fdd6349",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://developers.facebook.com/blog/post/2024/09/04/update-on-instagram-basic-display-api": {
+      "hash": "c51f0f1484754601",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access": {
+      "hash": "3caa2f3d7e9129fb",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow": {
+      "hash": "ef0f9fc33d828216",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens": {
+      "hash": "186838e258ef905f",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://developers.facebook.com/docs/facebook-login/security": {
+      "hash": "d2513301c1fbf892",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://www.linkedin.com/help/learning/answer/a1667239": {
+      "hash": "95fad9b2058e621a",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://community.auth0.com/t/problems-with-facebook-login-when-testing-connection/64718": {
+      "hash": "7570e6c53a22e001",
+      "status": 200,
+      "guides": [
+        "instagram"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review": {
+      "hash": "7ee0f61241537952",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/linkedin/marketing/quick-start": {
+      "hash": "c3368742ffa3a7be",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2": {
+      "hash": "d65d5457a0f4e9e8",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin": {
+      "hash": "8435d863b97828fc",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://docs.composio.dev/toolkits/linkedin": {
+      "hash": "806b3f2090d6d649",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://www.linkedin.com/help/learning/answer/a1665329": {
+      "hash": "7af5dbdb698aff66",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/entra/identity-platform/reply-url": {
+      "hash": "f7313a0d27181b42",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/developer-portal-tools": {
+      "hash": "35673c22d5d32961",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app": {
+      "hash": "2318f49a560f8006",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access": {
+      "hash": "2a6bb54e8f63e47e",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials": {
+      "hash": "b9b2a4922b35cc73",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://docs.strapi.io/cms/configurations/users-and-permissions-providers/linkedin": {
+      "hash": "2dc2fc26897f0b33",
+      "status": 200,
+      "guides": [
+        "linkedin"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview": {
+      "hash": "fbd495de0c4944f1",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent": {
+      "hash": "658f5fb5ae217f6c",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens": {
+      "hash": "b7189d826b003b13",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/answers/questions/1663127/question-regarding-notification-about-being-requir": {
+      "hash": "bce6e0ffee4b0d5c",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/graph/permissions-reference": {
+      "hash": "db54128b798cee8a",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://office365itpros.com/2025/06/19/app-consent-policy-user-app-consent/": {
+      "hash": "655a8dcc80f659e1",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/entra/identity-platform/v2-admin-consent": {
+      "hash": "f54eeb005f3e93ca",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac": {
+      "hash": "20390564cce0834a",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies": {
+      "hash": "da9ac9840dccb772",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://developers.notion.com/guides/authorization/overview": {
+      "hash": "e0dca4aef557997d",
+      "status": 200,
+      "guides": [
+        "notion"
+      ]
+    },
+    "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview": {
+      "hash": "8cc0f0dd9218b9ef",
+      "status": 200,
+      "guides": [
+        "notion"
+      ]
+    },
+    "https://docs.composio.dev/toolkits/outlook": {
+      "hash": "2f1943dd6233d661",
+      "status": 200,
+      "guides": [
+        "microsoft-outlook"
+      ]
+    },
+    "https://developers.notion.com/reference/create-a-token": {
+      "hash": "e6580b24bfece7f6",
+      "status": 200,
+      "guides": [
+        "notion"
+      ]
+    },
+    "https://developers.notion.com/reference/capabilities": {
+      "hash": "bc3f753317440726",
+      "status": 200,
+      "guides": [
+        "notion"
+      ]
+    },
+    "https://github.com/anthropics/claude-code/issues/52961": {
+      "hash": "7c94201ee486f67c",
+      "status": 200,
+      "guides": [
+        "notion"
+      ]
+    },
+    "https://developers.notion.com/page/changelog": {
+      "hash": "81be721109113d22",
+      "status": 200,
+      "guides": [
+        "notion"
+      ]
+    },
+    "https://developers.notion.com/guides/mcp/build-mcp-client": {
+      "hash": "3731d76eb6c47094",
+      "status": 200,
+      "guides": [
+        "notion"
+      ]
+    },
+    "https://docs.composio.dev/toolkits/notion": {
+      "hash": "86fdf794a4bf7c14",
+      "status": 200,
+      "guides": [
+        "notion"
+      ]
+    },
+    "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing": {
+      "hash": "6df01f204495c440",
+      "status": 200,
+      "guides": [
+        "notion"
+      ]
+    },
+    "https://django-allauth.readthedocs.io/en/latest/socialaccount/providers/notion.html": {
+      "hash": "b13f53a169ef1683",
+      "status": 200,
+      "guides": [
+        "notion"
+      ]
+    },
+    "https://developers.notion.com/guides/connections-and-tokens/internal-connections": {
+      "hash": "3942ebc9875f196b",
+      "status": 200,
+      "guides": [
+        "notion"
+      ]
+    },
+    "https://developers.notion.com/guides/mcp/get-started-with-mcp": {
+      "hash": "f3b033304cf1ddc7",
+      "status": 200,
+      "guides": [
+        "notion"
+      ]
+    },
+    "https://www.salesforce.com/blog/spring-26-release-architect-highlights/": {
+      "hash": "59825c4b3485272d",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://trailhead.salesforce.com/content/learn/modules/salesforce-architect-certification-maintenance-winter-27/discover-whats-new-with-platform-identity-and-access-management-for-winter-27": {
+      "hash": "cb2c2ce48bdf0f97",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://docs.unified.to/guides/salesforce_external_client_apps_on_multiple_organizations": {
+      "hash": "f5d1a164c78c232b",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://www.salesforceben.com/salesforces-30-day-token-limit-are-your-integrations-at-risk/": {
+      "hash": "4d5651afdee5deae",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://www.cdata.com/kb/articles/salesforce-oauth-update-2025.rst": {
+      "hash": null,
+      "status": 403,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://trailhead.salesforce.com/content/learn/modules/external-client-app-basics/use-external-client-apps-when-connected-apps-wont-do": {
+      "hash": "2389fbe73b964706",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://trailhead.salesforce.com/trailblazer-community/feed/0D5KX00000pNxl60AC": {
+      "hash": "f05f6f8d73a66091",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://trailhead.salesforce.com/content/learn/modules/external-client-app-basics/package-and-distribute-external-client-apps": {
+      "hash": "40e086b88f6a95a7",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://developer.salesforce.com/docs/platform/api-rest/guide/intro-rest-compatible-editions.html": {
+      "hash": "e4009be917c4006d",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://developer.salesforce.com/docs/atlas.en-us.packagingGuide.meta/packagingGuide/security_review_how_it_works.htm": {
+      "hash": "4beeb127aa99a36f",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://nango.dev/docs/api-integrations/salesforce-mcp/how-to-register-your-own-salesforce-mcp-oauth-app": {
+      "hash": "cb75f4d4dab0118b",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://docs.composio.dev/toolkits/salesforce": {
+      "hash": "7f9038e51279b0b5",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://trailhead.salesforce.com/trailblazer-community/feed/0D54V00007T4SLLSA3": {
+      "hash": "f05f6f8d73a66091",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://docs.mulesoft.com/access-management/configure-client-management-openid-task": {
+      "hash": "bbc1ae19870fd14c",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://developer.salesforce.com/docs/atlas.en-us.packagingGuide.meta/packageGuide/security_review_how_it_works.htm": {
+      "hash": null,
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/create-external-client-app.html": {
+      "hash": "dc1d472d23ff9100",
+      "status": 200,
+      "guides": [
+        "salesforce"
+      ]
+    },
+    "https://docs.slack.dev/authentication/using-token-rotation/": {
+      "hash": "ef26fe974a409b16",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://docs.slack.dev/authentication/installing-with-oauth/": {
+      "hash": "0ea7b1106d9873b2",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://docs.slack.dev/reference/methods/conversations.history": {
+      "hash": "3b902b1d8e37d576",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps": {
+      "hash": "d6649962ea32b697",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://docs.slack.dev/app-management/distribution/": {
+      "hash": "506231c553a842c9",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/": {
+      "hash": "5c2ca2cfcdecba8a",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://api.slack.com/changelog/2026-rate-limits": {
+      "hash": "fe4b689c09dd7efc",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://docs.slack.dev/reference/app-manifest/": {
+      "hash": "3b1e90e7fbca7f5a",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide": {
+      "hash": "b32db39320361e9b",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://docs.slack.dev/changelog/2026/03/30/pkce": {
+      "hash": "fe904431a79a8726",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://docs.workato.com/workbot/workbot-embed-config.html": {
+      "hash": "f5cb5b1529ab4514",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://docs.composio.dev/docs/migration-guide/slack-legacy-to-standard": {
+      "hash": "1087664fe87e7c42",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://docs.composio.dev/toolkits/slack": {
+      "hash": "5d3862344a75a2e5",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    },
+    "https://docs.slack.dev/authentication/using-pkce": {
+      "hash": "d89592f8c4bdd5cb",
+      "status": 200,
+      "guides": [
+        "slack"
+      ]
+    }
+  },
+  "flags": [
+    {
+      "url": "https://community.hubspot.com/t/new-marketplace-distribution-app-install-limits/139886",
+      "guides": [
+        "hubspot"
+      ],
+      "why": [
+        "fetch failed (403)"
+      ]
+    },
+    {
+      "url": "https://www.cdata.com/kb/articles/salesforce-oauth-update-2025.rst",
+      "guides": [
+        "salesforce"
+      ],
+      "why": [
+        "fetch failed (403)"
+      ]
+    }
+  ]
+}

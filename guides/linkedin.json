@@ -13,11 +13,12 @@
     "hands_on_effort": "30-60 min for open products; 1-3 days of work (integration, screencast, forms) for Community Management",
     "approval_wait": "None for open permissions; undisclosed for partner programs (Page super admin verification can also add days)",
     "cost": "Free",
-    "decided_by": "Whether you need to act on company Pages or ad accounts (Community Management / Advertising API) rather than just the signed-in member"
+    "decided_by": "Whether you need to act on company Pages or ad accounts (Community Management / Advertising API) rather than just the signed-in member",
+    "biggest_blocker": "Company Page access: legal-entity vetting, two reviews, no SLA; member-only posting has no blocker"
   },
   "own_app": {
     "managed_option": "Yes. Composio's LinkedIn toolkit page lists Composio-managed OAuth as available, with default scopes openid, profile, email and w_member_social. The managed app is shared with other Composio customers, so its consent screen shows Composio, not you, and its quota is shared.",
-    "when_you_need_your_own": "When you want your own name and logo on the LinkedIn consent screen, dedicated rate limits (Share on LinkedIn allows 100,000 requests per app per day), or any scope outside the managed app's set, including Community Management or Advertising permissions your company has been approved for."
+    "when_you_need_your_own": "When you want your own name and logo on the LinkedIn consent screen, dedicated rate limits (Share on LinkedIn allows 100,000 requests per app per day), or any scope outside the managed app's set, including Community Management or Advertising permissions your company has been approved for. Option: ship now on Composio's managed app (openid, profile, email, w_member_social) while your own app or Community Management request is reviewed. Costs: you share LinkedIn's per-app limits (e.g. Share on LinkedIn's 100,000 calls/app/day) with other Composio customers, and when you switch, existing users must reconnect once because tokens are tied to the client ID (Composio's migration guide)."
   },
   "prerequisites": [
     {
@@ -162,7 +163,7 @@
       "gate": "Development tier: test with 500 calls/app/day. Standard tier: production for any Page admin",
       "steps": [
         {
-          "title": "Apply for Development tier on a dedicated app",
+          "title": "Submit the Development tier request on a dedicated app",
           "detail": "Products tab > Community Management API > access request form: legal name, registered address, website, privacy policy, verified business email, use case. A rejection means you must create a new app to reapply, so many teams keep this on a separate app from their sign-in app.",
           "owner": "shared",
           "link": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
@@ -172,13 +173,34 @@
           ]
         },
         {
-          "title": "Build, record and request Standard tier",
-          "detail": "Within 12 months, finish the integration, then submit the Standard tier form with test credentials and a high-resolution, downloadable, narrated screencast covering each use case (OAuth consent, posting to a Page, how commenter data is shown). LinkedIn can decline even if you meet every requirement.",
+          "title": "LinkedIn vets your organization and app",
+          "detail": "LinkedIn checks the use case, verified business email, legal organization, website domain and that a super admin of your Page verified the app. No review time is published. If rejected, you cannot reapply on this app: create a new app and submit again.",
+          "owner": "provider",
+          "link": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+          "evidence": [
+            "e9",
+            "e20"
+          ]
+        },
+        {
+          "title": "Build within the Development tier and record the screencast",
+          "detail": "Within 12 months, finish the integration (500 calls/app/day, 100 per member), then record a high-resolution, downloadable, narrated screencast per use case: full OAuth consent, posting to a Page, how a member's comment and their profile fields are shown. Submit the Standard tier form with test credentials.",
           "owner": "shared",
           "link": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
           "evidence": [
             "e9",
             "e16"
+          ]
+        },
+        {
+          "title": "LinkedIn reviews the Standard tier request",
+          "detail": "Reviewers check the use case, privacy policy, terms and data-storage compliance, and that the screencast shows all core functionality. LinkedIn can decline even if you meet every requirement, and a rejection again means a new app and a new Development tier request.",
+          "owner": "provider",
+          "link": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+          "evidence": [
+            "e9",
+            "e16",
+            "e20"
           ]
         }
       ]
@@ -368,6 +390,16 @@
       "name": "Standard tier screencast script (Page Management)",
       "language": "text",
       "content": "Record at 1080p or higher with only your app on screen, narrate, and export a downloadable file.\n1. (0:00) State company, product and the use case being shown.\n2. Sign in to your app as a test user. Click 'Connect LinkedIn'.\n3. Show the full LinkedIn consent screen with the permissions listed, then click Allow.\n4. Back in your app, choose the test Page from the list (rw_organization_admin).\n5. Draft a post, approve it, publish. Switch to linkedin.com and show the post live on the Page.\n6. Have a second account comment on the post. Return to your app and show the comment arriving.\n7. Point to exactly which commenter fields you show (name, headline, photo) and say how long you keep them.\n8. Show Disconnect LinkedIn and say what data is deleted.\nIf a test case doesn't apply to your app, say so on camera."
+    },
+    {
+      "name": "Permission justifications (Community Management form)",
+      "language": "text",
+      "content": "w_organization_social: Lets an admin of <Customer> Page publish posts they draft and approve in <Product> to their company Page. Nothing is posted without an explicit click.\nr_organization_social: Shows the Page's own posts and comments in <Product> so the admin can see responses and reply.\nrw_organization_admin: Lists the Pages the signed-in member administers so they can pick which Page to manage, and reads Page analytics shown on the dashboard.\nData use: member data is shown only to the Page admin, never sold or used for ads targeting, and deleted within <N> days of disconnect, per the data storage requirements."
+    },
+    {
+      "name": "Support email draft",
+      "language": "text",
+      "content": "To: LinkedIn Developer Support (https://www.linkedin.com/help/linkedin/ask/dsapi)\nSubject: Community Management API: review timing and app setup questions (app <client_id>)\n\nHello,\n\nWe are <Company legal name> (<website>), building <Product>, which helps company Page admins draft and publish posts with an AI assistant. Our app <App name> (client ID <client_id>) is verified by our Page <Page URL>.\n\nBefore we apply for the Community Management API, could you help with three questions?\n1. What is the current typical review time for a Development tier request, and for a Standard tier request?\n2. Can we request Community Management on this app, which already has Sign In with LinkedIn using OpenID Connect and Share on LinkedIn, or should we create a dedicated app with no other products?\n3. Do the open products require Page verification first, or only Community Management?\n\nThank you,\n<Name>, <Title>\n<business email>"
     }
   ],
   "evidence": [
@@ -377,7 +409,8 @@
       "title": "OIDC discovery probe",
       "url": "https://www.linkedin.com/oauth/.well-known/openid-configuration",
       "finding": "Returned 200 with issuer https://www.linkedin.com/oauth, the authorization and token endpoints, scopes_supported openid/profile/email, no registration_endpoint and no code_challenge_methods. The root /.well-known/openid-configuration and oauth-authorization-server paths returned 404.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e2",
@@ -385,7 +418,8 @@
       "title": "Authorize endpoint probe with a fake client_id",
       "url": "https://www.linkedin.com/oauth/v2/authorization",
       "finding": "With scope 'openid profile w_member_social' and a fake client_id, the endpoint answered HTTP 200 with an 'Authorize | LinkedIn' page reading: client_id is invalid \"oauth-guide-probe-invalid-client\".",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e3",
@@ -393,7 +427,8 @@
       "title": "Create-app page reachability",
       "url": "https://www.linkedin.com/developers/apps/new",
       "finding": "Returned 200 with no redirect to a login page (title 'Developers | LinkedIn'). The probe did not check whether the form itself asks you to sign in.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e4",
@@ -401,7 +436,9 @@
       "title": "Getting Access to LinkedIn APIs (updated 2026-06-03)",
       "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
       "finding": "Open permissions (profile, email via OIDC sign-in; w_member_social via Share on LinkedIn) are self-serve on the Products tab and are the only permissions available without approval. Marketing, Sales (SNAP), Talent and Learning programs require approval, and Compliance is closed.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "Open Permissions are the only permissions that are available to all developers without special approval.",
+      "quote_check": "found"
     },
     {
       "id": "e5",
@@ -409,7 +446,9 @@
       "title": "LinkedIn 3-Legged OAuth Flow (updated 2026-05-15)",
       "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
       "finding": "Redirect URLs must be absolute HTTPS with no '#', and query parameters are ignored. Codes last 30 minutes and access tokens 60 days. Programmatic refresh is only for a limited set of partners. Requesting a different scope set invalidates earlier tokens. Lists the exact error messages.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "This value must match one of the Redirect URLs defined in your application configuration.",
+      "quote_check": "found"
     },
     {
       "id": "e6",
@@ -417,7 +456,8 @@
       "title": "Refresh Tokens with OAuth 2.0",
       "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
       "finding": "Programmatic refresh tokens are for approved Marketing Developer Platform partners. They last 365 days from the first consent, and refreshing does not extend them.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e7",
@@ -425,7 +465,8 @@
       "title": "LinkedIn Help: Create a new app for a LinkedIn Page",
       "url": "https://www.linkedin.com/help/learning/answer/a1667239",
       "finding": "The create-app form asks for app name, LinkedIn Page (you can create one), privacy policy URL, logo and agreement to the terms.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e8",
@@ -433,7 +474,8 @@
       "title": "LinkedIn Help: Send an app verification request for a LinkedIn Page",
       "url": "https://www.linkedin.com/help/learning/answer/a1665329",
       "finding": "Settings > Verify > Generate URL, sent to the Page super admin, who has 30 days to approve. A denial invalidates all generated links.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e9",
@@ -441,7 +483,9 @@
       "title": "Community Management App Review (updated 2026-02-11)",
       "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
       "finding": "Only for registered legal organizations with commercial use cases. Vetting checks business email, organization, domain and a Page-verified app. Standard tier needs test credentials and a screencast. A rejection means creating a new app to reapply. No LinkedIn names or logos in the app.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "At this time, our Community Management APIs are only available to registered legal organizations for commercial use cases only.",
+      "quote_check": "found"
     },
     {
       "id": "e10",
@@ -449,7 +493,9 @@
       "title": "Share on LinkedIn",
       "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin",
       "finding": "Add the Share on LinkedIn product on the Products tab for w_member_social. Daily limits are 150 requests per member and 100,000 per app.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "Required to create a LinkedIn post on behalf of the authenticated member.",
+      "quote_check": "found"
     },
     {
       "id": "e11",
@@ -457,7 +503,8 @@
       "title": "Sign In with LinkedIn using OpenID Connect",
       "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2",
       "finding": "Request the product on the Products tab to get openid, profile and email. The page's example discovery document shows issuer https://www.linkedin.com, which differs from the live value in e1. Email may be absent from userinfo.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e12",
@@ -465,7 +512,8 @@
       "title": "Composio LinkedIn toolkit",
       "url": "https://docs.composio.dev/toolkits/linkedin",
       "finding": "Composio-managed OAuth is available, with default scopes openid, profile, email and w_member_social. For your own app the page names https://backend.composio.dev/api/v1/auth-apps/add as the redirect URL, which must match oauth_redirect_uri.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e13",
@@ -473,7 +521,8 @@
       "title": "Composio: Custom auth configs",
       "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
       "finding": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback with the provider. The legacy /api/v1/auth-apps/add remains supported. The provider's redirect URI must exactly match the auth config's oauth_redirect_uri.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e14",
@@ -481,7 +530,9 @@
       "title": "Composio: Managed vs custom auth",
       "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
       "finding": "Managed apps work in production but share provider quota with other Composio customers, don't show your name on the consent screen, and only allow scopes within Composio's set.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "Its OAuth app is shared with other Composio customers, so you may run into shared provider rate limits as your usage grows.",
+      "quote_check": "found"
     },
     {
       "id": "e15",
@@ -489,7 +540,8 @@
       "title": "LinkedIn Marketing Quick Start (updated 2026-08-17)",
       "url": "https://learn.microsoft.com/en-us/linkedin/marketing/quick-start",
       "finding": "Step 1 of applying for API access is creating a LinkedIn Page, then a developer app, then applying for products on the Products tab.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e16",
@@ -497,7 +549,9 @@
       "title": "LinkedIn Marketing: Increasing Access (updated 2026-10-19)",
       "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
       "finding": "Lists the permissions each program grants (w_organization_social etc. come with Community Management or Advertising API). Development tier is 500 calls/app/day for up to 12 months. Restricted APIs have 'no fixed timeline', and LinkedIn may decline qualified applicants.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "LinkedIn reserves the right to review applications and select partners at its discretion and a partner might not be upgraded even if they meet these minimum requirements.",
+      "quote_check": "found"
     },
     {
       "id": "e17",
@@ -505,6 +559,62 @@
       "title": "Developer Portal Tools",
       "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/developer-portal-tools",
       "finding": "The Token Generator and Token Inspector show scopes and TTL for tokens issued to your app. The Analytics tab shows refresh-token quota.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e18",
+      "kind": "docs",
+      "title": "Composio: Move to your own OAuth app",
+      "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app",
+      "finding": "Managed connections keep working while you switch, but existing users must reconnect to your app: tokens are tied to the client ID and cannot be exported or imported. Triggers must be recreated per reconnected user.",
+      "quote": "Existing users must reconnect.",
+      "checked_at": "2026-12-22",
+      "quote_check": "found"
+    },
+    {
+      "id": "e19",
+      "kind": "community",
+      "title": "Strapi docs: LinkedIn provider setup",
+      "url": "https://docs.strapi.io/cms/configurations/users-and-permissions-providers/linkedin",
+      "finding": "A third-party integration guide registers http://localhost:1337/api/connect/linkedin/callback in the LinkedIn app and states LinkedIn accepts localhost URLs. LinkedIn's own docs only describe HTTPS callbacks.",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e20",
+      "kind": "unknown",
+      "title": "Community Management review time",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+      "finding": "Neither the Community Management review page nor the increasing-access page publishes how long Development or Standard tier review takes; restricted APIs have \"no fixed timeline\".",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e21",
+      "kind": "unknown",
+      "title": "Community Management on an app with other products",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+      "finding": "We found no official statement on whether Community Management must be requested on an app with no other products (a common forum claim). Only \"rejection means a new app\" is documented.",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e22",
+      "kind": "unknown",
+      "title": "Page verification for open products",
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "finding": "No published statement on whether Page verification is needed before adding Sign In with LinkedIn (OIDC) or Share on LinkedIn; it is documented only as a Community Management requirement.",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e23",
+      "kind": "inferred",
+      "title": "Development tier for a single internal Page",
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/increasing-access",
+      "finding": "Development tier (500 calls/app/day, up to 12 months) may cover a low-volume tool that only manages your own company Page, but LinkedIn describes it as a build-and-test tier; using it for production is our inference, not a documented allowance.",
+      "quote": "",
       "checked_at": "2026-12-22"
     }
   ],
@@ -513,12 +623,116 @@
     "Review times for Community Management Development and Standard tiers are not published; 'weeks' is our planning assumption, not a sourced figure.",
     "A widely repeated claim that Community Management must be requested on an app with no other products could not be confirmed in the official docs we read. We only confirmed that a rejection requires a new app.",
     "Which extra scopes Composio's managed LinkedIn app has beyond the four defaults (for example, organization posting) was not verified.",
-    "We did not create an app or complete a real OAuth flow; the tested evidence is limited to discovery, the fake-client_id authorize call and page reachability."
+    "We did not create an app or complete a real OAuth flow; the tested evidence is limited to discovery, the fake-client_id authorize call and page reachability.",
+    "Whether http://localhost redirect URLs are accepted: only a third-party guide says so (e19).",
+    "Whether Development tier alone is acceptable for a low-volume tool that manages only your own company Page (e23, inferred)."
   ],
   "confidence": "high",
   "meta": {
     "generated_by": "library",
     "generated_at": "2026-12-22",
     "verification": "Probed LinkedIn's OIDC discovery and authorize endpoint (fake client_id rejected with 'client_id is invalid') and read current Microsoft Learn LinkedIn docs (2026 revisions), LinkedIn Help articles and Composio's toolkit and auth-config docs. No app was created."
-  }
+  },
+  "use_cases": [
+    {
+      "id": "member-signin-post-external",
+      "label": "Sign in + post as the member",
+      "capability": "Read the member's name, photo and email and publish posts to their own LinkedIn feed",
+      "audience": "external",
+      "scopes": [
+        "openid",
+        "profile",
+        "email",
+        "w_member_social"
+      ],
+      "verdict": {
+        "difficulty": "easy",
+        "time_to_first_connection": "20-40 min",
+        "time_to_production": "Same day; no review",
+        "approval_wait": "None; open self-serve products",
+        "cost": "Free",
+        "biggest_blocker": "60-day tokens with no refresh; members re-consent"
+      },
+      "what_changes": "Default path: add Sign In with LinkedIn (OIDC) and Share on LinkedIn on the Products tab. Any LinkedIn member can connect immediately; Composio's managed app also covers these four scopes.",
+      "evidence": [
+        "e4",
+        "e10",
+        "e11",
+        "e5",
+        "e12"
+      ]
+    },
+    {
+      "id": "company-page-external",
+      "label": "Post as / read customers' company Pages",
+      "capability": "Publish to, read comments on and pull analytics for company Pages your users administer",
+      "audience": "external",
+      "scopes": [
+        "w_organization_social",
+        "r_organization_social",
+        "rw_organization_admin"
+      ],
+      "verdict": {
+        "difficulty": "very_hard",
+        "time_to_first_connection": "Days to weeks; after Development tier approval",
+        "time_to_production": "Weeks to months; two review stages, no SLA",
+        "approval_wait": "Undisclosed; Development then Standard tier review",
+        "cost": "Free; needs a registered legal organization",
+        "biggest_blocker": "Legal-entity vetting; rejection forces a new app"
+      },
+      "what_changes": "Requires the Community Management API: legal-organization eligibility, business-email and domain vetting, a Page-verified app, then a screencast review for Standard tier. A rejection at either stage means creating a new app.",
+      "evidence": [
+        "e9",
+        "e16",
+        "e8",
+        "e20"
+      ]
+    },
+    {
+      "id": "own-company-page",
+      "label": "Post to your own company Page only",
+      "capability": "Let your team's agent post to and read your own organization's LinkedIn Page",
+      "audience": "own_org",
+      "scopes": [
+        "w_organization_social",
+        "r_organization_social",
+        "rw_organization_admin"
+      ],
+      "verdict": {
+        "difficulty": "hard",
+        "time_to_first_connection": "Days to weeks; after Development tier approval",
+        "time_to_production": "Unclear; Development tier may suffice at low volume",
+        "approval_wait": "Undisclosed; Development tier review at minimum",
+        "cost": "Free; needs a registered legal organization",
+        "biggest_blocker": "Still needs Community Management vetting"
+      },
+      "what_changes": "Same Community Management application, but a single internal Page may fit within Development tier limits (500 calls/app/day for up to 12 months). That is our inference; LinkedIn presents Development tier as build-and-test only.",
+      "evidence": [
+        "e9",
+        "e16",
+        "e23"
+      ]
+    }
+  ],
+  "callback": {
+    "localhost": "Possibly, but undocumented. LinkedIn's docs only say to add the callback 'via HTTPS' as an absolute URL; a third-party guide (Strapi) registers http://localhost:1337/... and says LinkedIn accepts it. Register the exact URL incl. port and path. With Composio you don't need localhost: register Composio's HTTPS callback.",
+    "hosted": "Absolute HTTPS URL listed on the app's Auth tab; redirect_uri must exactly match one of them. No '#' fragments; query parameters are ignored when matching. You can list several URLs; we found no published limit. For Composio: https://backend.composio.dev/api/v3/toolkits/auth/callback (legacy /api/v1/auth-apps/add still supported), identical to oauth_redirect_uri."
+  },
+  "provider_questions": [
+    {
+      "question": "What is the current typical review time for Community Management API Development tier requests, and separately for Standard tier requests, for a registered company with a verified Page and business email?",
+      "why": "LinkedIn publishes no timeline (\"no fixed timeline\"), and launch planning depends on it.",
+      "contact": "https://www.linkedin.com/help/linkedin/ask/dsapi"
+    },
+    {
+      "question": "Can we request Community Management API on an app that already has Sign In with LinkedIn using OpenID Connect and Share on LinkedIn, or must it be a dedicated app with no other products?",
+      "why": "A rejection forces a new app; putting it on the sign-in app could cost the client ID all your users already authorized.",
+      "contact": "https://www.linkedin.com/help/linkedin/ask/dsapi"
+    },
+    {
+      "question": "Does adding the open products (Sign In with LinkedIn using OpenID Connect, Share on LinkedIn) require the app to be verified by a LinkedIn Page super admin first?",
+      "why": "Docs require Page verification only for Community Management; whether it gates open products changes day-one setup.",
+      "contact": "https://www.linkedin.com/help/linkedin/ask/dsapi"
+    }
+  ]
 }

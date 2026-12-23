@@ -9,15 +9,16 @@
     "difficulty": "very_hard",
     "headline": "Testing works in 30 minutes; reading mail for public users means restricted-scope review plus an annual paid security assessment",
     "time_to_first_connection": "20-40 min",
-    "time_to_production": "6-12 weeks to read mail; restricted scopes need review + a CASA security assessment, longer if it finds issues. Send-only (gmail.send, sensitive): about 1-2 weeks",
+    "time_to_production": "6-12 weeks to read mail; restricted review + CASA assessment, longer if it finds issues. Send-only (gmail.send): about 1-3 weeks; Google's own estimates for the sensitive review conflict (3-5 vs 10 business days)",
     "hands_on_effort": "1-2 days, plus remediation; 1-2 hours to test, 1-2 days to prepare verification (domain, privacy policy, demo video, justifications), more if the assessment finds issues",
-    "approval_wait": "Several weeks, repeated yearly; brand verification: minutes. Sensitive scopes: up to 10 days. Restricted scopes: several weeks including the security assessment, re-assessed every 12 months",
+    "approval_wait": "Several weeks, repeated yearly; brand check minutes to 2-3 business days. Sensitive: 3-10 business days (Google sources disagree). Restricted: about 6 weeks per Google's FAQ, including the assessment; re-assessed every 12 months",
     "cost": "Lab fee for restricted scopes; Google charges nothing, but the assessment lab does: published prices in late 2026 ranged from about $675 (AL1) to $5,400-$9,000 (AL2) per year. Non-sensitive and sensitive scopes are free",
-    "decided_by": "Whether your agent needs to read or modify mail (restricted scopes) or only send mail (gmail.send, sensitive)"
+    "decided_by": "Whether your agent needs to read or modify mail (restricted scopes) or only send mail (gmail.send, sensitive)",
+    "biggest_blocker": "Restricted read scopes need an annual paid CASA assessment before public launch"
   },
   "own_app": {
-    "managed_option": "Yes. Composio's Gmail toolkit page lists Composio-managed OAuth as available, so you can build and demo without a Google Cloud project. The managed config's default scopes include full mailbox access (https://mail.google.com/) plus profile and People API read scopes.",
-    "when_you_need_your_own": "When you want your own app name and logo on Google's consent screen, your own API quota, scopes the managed app does not cover, or control over the Google relationship before launching to real users. Switching later is possible, but existing users must reconnect because Google tokens are tied to the OAuth client ID that issued them."
+    "managed_option": "Yes. Composio's Gmail toolkit page lists Composio-managed OAuth as available, so you can build and demo without a Google Cloud project. The managed config's default scopes include full mailbox access (https://mail.google.com/) plus profile and People API read scopes. Composio's toolkit page also notes that its defaults do not establish which scopes the managed app is approved for, and that adding gmail.settings.basic on managed auth can hit Google's 'app is blocked' screen.",
+    "when_you_need_your_own": "Ship now on Composio's managed app while your own app is in Google review: Composio's migration guide says to submit your app before you plan to switch and keep users on the managed app until the provider approves it. Costs of that path: the managed app's quota is shared with other Composio customers (shared provider rate limits), consent screens show Composio rather than you, and every user must reconnect once when you switch, because Google tokens belong to the client ID that issued them (they cannot be exported); triggers must be recreated. Move to your own app when you want your name and logo on Google's consent screen, a dedicated quota, narrower scopes or scopes the managed app does not cover, or control of the Google relationship; an earlier move means fewer users to reconnect."
   },
   "prerequisites": [
     {
@@ -142,7 +143,7 @@
     },
     {
       "name": "Get verified so any Google user can connect",
-      "duration": "1-2 days prep; brand check minutes; sensitive review up to 10 days",
+      "duration": "1-2 days prep; brand check minutes to 2-3 business days; sensitive review 3-10 business days (Google sources conflict)",
       "gate": "Removes the 100-user cap and the unverified-app warning (sensitive scopes fully; restricted scopes also need the next phase)",
       "steps": [
         {
@@ -155,8 +156,27 @@
           ]
         },
         {
-          "title": "Run brand verification and publish branding",
-          "detail": "On the Branding page click Verify Branding; the automated check usually finishes in minutes. Publish the branding within 7 days of a compliant result, because data-access verification can only be requested once branding is published.",
+          "title": "Submit brand verification",
+          "detail": "On the Branding page click Verify Branding after your domain, homepage and privacy policy are live.",
+          "owner": "you",
+          "link": "https://console.cloud.google.com/auth/branding",
+          "evidence": [
+            "e6"
+          ]
+        },
+        {
+          "title": "Google checks your branding",
+          "detail": "The automated check usually finishes in minutes; if Google cannot decide automatically it goes to manual review, which Google says usually takes 2-3 business days. Watch the developer contact inbox.",
+          "owner": "provider",
+          "link": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+          "evidence": [
+            "e6",
+            "e20"
+          ]
+        },
+        {
+          "title": "Publish the branding within 7 days",
+          "detail": "Compliant results are valid for 7 days. Publish the branding, because data-access verification can only be requested once branding is published.",
           "owner": "you",
           "link": "https://console.cloud.google.com/auth/branding",
           "evidence": [
@@ -175,12 +195,25 @@
         },
         {
           "title": "Publish the app and submit data access verification",
-          "detail": "Set publishing status to In production, then in Verification Center submit scopes, justifications, up to three documentation links and the video. Answer follow-up emails from Google Trust & Safety quickly; slow replies are the usual delay.",
+          "detail": "Set publishing status to In production, then in Verification Center submit scopes, per-scope justifications, up to three documentation links and the unlisted demo video.",
           "owner": "you",
           "link": "https://console.cloud.google.com/auth/verification",
           "evidence": [
             "e6",
             "e10"
+          ]
+        },
+        {
+          "title": "Google Trust & Safety reviews your scopes",
+          "detail": "Google reviews the scopes, video and privacy policy and emails the project owners/editors with questions. Sensitive scopes: Google's pages say 3-5 business days, up to 10 days, or 10 business days (they conflict; plan for 2 weeks). Restricted scopes: Google's FAQ says about 6 weeks including the assessment. Reply to follow-ups within a day; slow replies are the usual delay.",
+          "owner": "provider",
+          "link": "https://support.google.com/cloud/answer/13463817",
+          "evidence": [
+            "e6",
+            "e7",
+            "e20",
+            "e21",
+            "e25"
           ]
         }
       ]
@@ -191,14 +224,25 @@
       "gate": "Restricted Gmail scopes (read/modify) approved for any user",
       "steps": [
         {
-          "title": "Complete the CASA security assessment",
-          "detail": "When Google's reviewers tell you to start, engage an App Defense Alliance authorized lab. Google assigns the assurance level (AL1 or AL2, formerly Tier 2/Tier 3); fix critical/high findings until you receive a Letter of Validation, which completes restricted-scope verification.",
+          "title": "Engage an authorized lab and complete the CASA assessment",
+          "detail": "When Google's reviewers tell you to start, contract an App Defense Alliance authorized lab for the assurance level Google assigns (AL1 or AL2, formerly Tier 2/Tier 3), complete the questionnaire and scans, and fix critical/high findings.",
           "owner": "you",
           "link": "https://support.google.com/cloud/answer/13465431",
           "evidence": [
             "e7",
             "e8",
-            "e13"
+            "e13",
+            "e27"
+          ]
+        },
+        {
+          "title": "Lab validates and Google approves restricted scopes",
+          "detail": "The lab issues a Letter of Validation and Google completes restricted-scope verification. You wait on the lab and Google; remediation rounds extend this.",
+          "owner": "provider",
+          "link": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+          "evidence": [
+            "e7",
+            "e8"
           ]
         },
         {
@@ -261,7 +305,7 @@
   "review": {
     "required": "Not required while the app is in Testing (100 test users), uses the Internal or Personal audience, or requests only non-sensitive scopes (brand verification is still needed to show your name and logo). Required before public launch for any sensitive scope (e.g. gmail.send); restricted scopes (any Gmail read/modify) additionally need an annual CASA security assessment when the data is stored or transmitted through servers.",
     "process": "1) Brand verification on the Branding page (automated, minutes; manual review possible). 2) Publish branding. 3) Data access verification in Verification Center: scopes, per-scope justification, unlisted YouTube demo video, docs links. 4) Restricted scopes only: Google Trust & Safety asks you to start a CASA assessment with an authorized lab; you receive a Letter of Validation. 5) Re-verify yearly.",
-    "typical_wait": "Brand: minutes to 2-3 business days. Sensitive: up to 10 days. Restricted: several weeks; Google's estimate cited by third parties is about 6 weeks including assessment, not guaranteed.",
+    "typical_wait": "Brand: minutes (automated) or 2-3 business days (manual). Sensitive: Google's sources conflict: 3-5 business days (2019 Google blog), 'up to 10 days' (developer guide), 10 business days (Cloud FAQ). Restricted: 'several weeks'; the FAQ says about 6 weeks including the assessment. None are guaranteed.",
     "reviewers_check": [
       "Each scope is the narrowest that works, with a justification for why narrower ones do not",
       "Homepage on a verified domain that describes the app and links the privacy policy",
@@ -307,12 +351,14 @@
     },
     {
       "title": "Redirect URI on Composio's domain vs. Google's domain verification",
-      "detail": "Google requires you to verify every authorized domain you list, and you cannot verify backend.composio.dev. We did not find Google or Composio guidance saying this blocks verification. Composio documents routing the provider callback through an endpoint on your own domain that 302-forwards to Composio; consider it before submitting.",
+      "detail": "Google requires you to verify every authorized domain, and you cannot verify backend.composio.dev. Google's OAuth policy does allow redirect URIs on domains you are licensed to use, e.g. an identity platform under a service agreement, but no page says how brand reviewers treat a vendor callback domain. Composio documents routing the callback through your own domain with a 302 to Composio; consider it before submitting.",
       "severity": "warning",
       "evidence": [
         "e5",
         "e18",
-        "e19"
+        "e19",
+        "e22",
+        "e26"
       ]
     },
     {
@@ -332,6 +378,26 @@
       "evidence": [
         "e14",
         "e16"
+      ]
+    },
+    {
+      "title": "Google's own sensitive-review estimates conflict",
+      "detail": "Google's Cloud FAQ lists 10 business days for sensitive scope verification, the developer guide says 'up to 10 days', and a Google Developers Blog post says 3 to 5 business days. The blog is from 2019, so treat 10 business days as the planning number and add buffer for follow-up questions.",
+      "severity": "warning",
+      "evidence": [
+        "e20",
+        "e21",
+        "e6",
+        "e25"
+      ]
+    },
+    {
+      "title": "Internal apps still need your Workspace admin to trust them",
+      "detail": "An Internal app skips verification, but if the Workspace admin restricts restricted-scope APIs, users cannot grant Gmail read scopes until the admin allows internal apps (Trust internal apps) or marks your app trusted.",
+      "severity": "info",
+      "evidence": [
+        "e23",
+        "e9"
       ]
     }
   ],
@@ -403,6 +469,11 @@
       "name": "Demo video script (2-3 minutes)",
       "language": "text",
       "content": "1. (0:00) Show the app homepage URL in the browser bar.\n2. (0:10) Click 'Connect Gmail'. On Google's consent screen, pause; show the app name, then open the URL bar or developer info to show the OAuth client ID.\n3. (0:30) Slowly show every requested scope on the consent screen, then click Allow.\n4. (0:45) For each scope, show the feature that uses it: e.g. ask the agent to summarize unread mail (gmail.readonly); approve a drafted reply and show it in Sent (gmail.send).\n5. (2:00) Show where the user can disconnect and request data deletion.\n6. Upload to YouTube as Unlisted; narration and captions in English."
+    },
+    {
+      "name": "Support email draft",
+      "language": "text",
+      "content": "To: Google Trust & Safety (reply on your project's verification email thread, or via Verification Center)\nSubject: Verification questions for project <PROJECT_ID> (<App name>)\n\nHello,\n\nWe are preparing OAuth verification for <App name> (project <PROJECT_ID>, client ID <CLIENT_ID>), an AI agent that <one-line purpose>. Three questions before we submit:\n\n1. Review time: we request only https://www.googleapis.com/auth/gmail.send. Your Cloud FAQ lists 10 business days for sensitive scope verification, while a Google Developers Blog post says 3 to 5 business days. What is the current typical time, and how can we check our status?\n2. Redirect URI domain: our redirect URI is https://backend.composio.dev/api/v3/toolkits/auth/callback, operated by our auth vendor under a service agreement. We cannot verify that domain in Search Console. Is this acceptable for brand verification, or should we use a redirect on our own verified domain?\n3. (Only if reading mail) For gmail.modify with data stored on our servers for about <N> users, which CASA assurance level should we expect, and may we start the assessment early?\n\nOur homepage: <https://your-domain>  Privacy policy: <https://your-domain/privacy>\n\nThank you,\n<Name>, <Role>, <Company>\n<developer contact email on the consent screen>"
     }
   ],
   "evidence": [
@@ -412,7 +483,8 @@
       "title": "Google OIDC / OAuth discovery documents",
       "url": "https://accounts.google.com/.well-known/openid-configuration",
       "finding": "Returned 200 (as did /.well-known/oauth-authorization-server): authorization endpoint https://accounts.google.com/o/oauth2/v2/auth, token endpoint https://oauth2.googleapis.com/token, PKCE methods plain and S256, no registration_endpoint.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e2",
@@ -420,7 +492,8 @@
       "title": "Authorize endpoint called with a fake client_id and gmail.readonly",
       "url": "https://accounts.google.com/o/oauth2/v2/auth",
       "finding": "Redirected to accounts.google.com/signin/oauth/error with an authError that decodes to 'invalid_client | The OAuth client was not found.' The endpoint is live and validates the client before sign-in.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e3",
@@ -428,7 +501,8 @@
       "title": "Google Auth Platform console page",
       "url": "https://console.cloud.google.com/auth/overview",
       "finding": "Redirected to the Google account sign-in page: creating the app requires the developer's own Google login, which an agent cannot do.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e4",
@@ -436,7 +510,8 @@
       "title": "Gmail API: Choose scopes",
       "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
       "finding": "gmail.labels is non-sensitive; gmail.send is sensitive; mail.google.com, gmail.readonly, gmail.compose, gmail.insert, gmail.modify, gmail.metadata and gmail.settings.* are restricted.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e5",
@@ -444,7 +519,8 @@
       "title": "Google Cloud Help: Verification requirements",
       "url": "https://support.google.com/cloud/answer/13464321",
       "finding": "All apps need a homepage on a verified domain, a privacy policy on the same domain, and every authorized domain verified in Search Console; sensitive/restricted scopes add use-case review, an English demo video, Limited Use and narrowest scopes; restricted adds an annual security assessment.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e6",
@@ -452,7 +528,9 @@
       "title": "Sensitive scope verification",
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
       "finding": "Brand verification usually completes in minutes; branding must be published before requesting data access verification; compliant results are valid 7 days; sensitive scope verification 'can take up to 10 days'.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "The sensitive scope verification process can take up to 10 days to complete.",
+      "quote_check": "found"
     },
     {
       "id": "e7",
@@ -460,7 +538,9 @@
       "title": "Restricted scope verification",
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
       "finding": "Restricted scopes need a CASA assessment by an authorized third-party lab if data is stored or transmitted via servers; reverification at least every 12 months after the Letter of Assessment; verification 'can take several weeks'.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "Apps accessing restricted data from or through a third-party server must undergo an annual security assessment by a Google-approved third party.",
+      "quote_check": "found"
     },
     {
       "id": "e8",
@@ -468,7 +548,8 @@
       "title": "Google Cloud Help: Security Assessment",
       "url": "https://support.google.com/cloud/answer/13465431?hl=en",
       "finding": "Restricted-scope apps undergo an annual CASA assessment; Google assigns AL1 or AL2 based on risk; passing yields a Letter of Validation; an app validated at AL2 stays at AL2.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e9",
@@ -476,7 +557,9 @@
       "title": "Google Cloud Help: Manage app audience",
       "url": "https://support.google.com/cloud/answer/15549945",
       "finding": "External apps in Testing are limited to up to 100 test users and test-user authorizations and refresh tokens expire 7 days after consent; Internal is org-only; a Personal user type is limited to the creating account and cannot be changed later.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "Authorizations by a test user will expire seven days from the time of consent.",
+      "quote_check": "found"
     },
     {
       "id": "e10",
@@ -484,7 +567,9 @@
       "title": "Google Cloud Help: When verification is not needed",
       "url": "https://support.google.com/cloud/answer/13464323",
       "finding": "Testing/development, internal, personal and limited-audience apps can skip verification; the 100-user cap applies in testing and is removed only after successful verification.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "Your app will not be subject to the unverified app screen or the 100-user cap if it's designated as internal-only.",
+      "quote_check": "found"
     },
     {
       "id": "e11",
@@ -492,7 +577,8 @@
       "title": "Using OAuth 2.0 to Access Google APIs: refresh token expiration",
       "url": "https://developers.google.com/identity/protocols/oauth2",
       "finding": "Testing-status projects get refresh tokens expiring in 7 days; limit of 100 refresh tokens per Google Account per client (oldest silently invalidated); tokens expire after 6 months unused or on password change when Gmail scopes are granted.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e12",
@@ -500,7 +586,8 @@
       "title": "OAuth 2.0 for Web Server Applications",
       "url": "https://developers.google.com/identity/protocols/oauth2/web-server",
       "finding": "Redirect URIs must be https (localhost exempt), with no wildcards, fragments, userinfo, path traversal or raw IPs; refresh_token is returned only on first authorization with access_type=offline unless prompt=consent.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e13",
@@ -508,7 +595,8 @@
       "title": "Stingrai: Google CASA assessment 2026 (vendor blog)",
       "url": "https://www.stingrai.io/blog/google-casa-assessment-2026",
       "finding": "Quotes Google that it charges no assessment fee; lists lab prices (TAC Security AL1 $675-$855, AL2 $5,400; Eydle AL1 $1,000-$3,000, AL2 $3,000-$9,000) and AL1/AL2 replacing Tier 2/3 on 27 Jun 2026. Vendor source; prices not independently verified.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e14",
@@ -516,7 +604,8 @@
       "title": "Composio docs: Gmail toolkit",
       "url": "https://docs.composio.dev/toolkits/gmail",
       "finding": "Composio-managed OAuth available (OAUTH2, S2S_OAUTH2); managed defaults include https://mail.google.com/; own-app setup uses a Web client and redirect URI https://backend.composio.dev/api/v1/auth-apps/add, which must match oauth_redirect_uri.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e15",
@@ -524,7 +613,8 @@
       "title": "Composio docs: Custom auth configs",
       "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
       "finding": "Documents https://backend.composio.dev/api/v3/toolkits/auth/callback as the redirect URI; notes some toolkit defaults still use /api/v1/auth-apps/add, which remains supported; set the URI explicitly in both places to avoid redirect_uri_mismatch.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e16",
@@ -532,7 +622,9 @@
       "title": "Composio docs: Move to your own OAuth app",
       "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app",
       "finding": "Existing managed connections keep working, but users must reconnect to move to your own app because tokens are issued to a specific client ID; triggers must be recreated.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "Submit your app before you plan to switch, and keep users on the managed app until the provider approves it.",
+      "quote_check": "found"
     },
     {
       "id": "e17",
@@ -540,7 +632,8 @@
       "title": "Google Workspace Admin: Control which apps access Workspace data",
       "url": "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data",
       "finding": "Admins can block unconfigured third-party apps, restrict Gmail to Trusted apps, and restrict high-risk Gmail scopes; users may be blocked from unverified apps.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e18",
@@ -548,7 +641,8 @@
       "title": "Composio docs: White-labeling authentication",
       "url": "https://docs.composio.dev/docs/white-labeling-authentication",
       "finding": "You can register your own https endpoint as the provider redirect URI that 302-forwards to https://backend.composio.dev/api/v3/toolkits/auth/callback; this does not hide Composio's domain; consent-screen branding comes from your OAuth app.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e19",
@@ -556,22 +650,199 @@
       "title": "Redirect domain vs. Search Console verification",
       "url": "",
       "finding": "Because Google requires verifying all authorized domains and a developer cannot verify composio.dev, registering Composio's callback directly may complicate brand verification. Not confirmed by Google or Composio.",
+      "checked_at": "2026-12-22",
+      "quote": ""
+    },
+    {
+      "id": "e20",
+      "kind": "docs",
+      "title": "Google Cloud Help: OAuth verification FAQ (expected completion times)",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "finding": "Table of expected completion times: brand verification 2-3 business days, sensitive scope verification 10 business days, restricted scope verification 6 weeks; estimates 'are not guaranteed and will vary based on developer responsiveness'.",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e21",
+      "kind": "docs",
+      "title": "Google Developers Blog: Get smart about preparing your app for OAuth verification (Sept 18, 2019)",
+      "url": "https://developers.googleblog.com/en/get-smart-about-preparing-your-app-for-oauth-verification/",
+      "finding": "Official Google blog post (2019) says sensitive scope verification usually takes 3 to 5 business days if there are no issues, which conflicts with the FAQ's 10 business days.",
+      "quote": "Sensitive scope verification usually takes 3 to 5 business days if there aren’t any issues with your app.",
+      "checked_at": "2026-12-22",
+      "quote_check": "found"
+    },
+    {
+      "id": "e22",
+      "kind": "docs",
+      "title": "Google OAuth 2.0 Policies: redirect URI domains",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "finding": "Redirect URIs may use domains you own, are authorized to use, or have been explicitly licensed to use, 'for example, as part of a service agreement for an identity management platform'; web clients must use HTTPS redirect URIs.",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e23",
+      "kind": "docs",
+      "title": "Google Workspace Admin Help: Control which third-party & internal apps access Workspace data",
+      "url": "https://support.google.com/a/answer/7281227",
+      "finding": "Workspace admins have a setting that lets internal apps built by the organization access restricted Google Workspace APIs (Trust internal apps); otherwise restricted Gmail scopes may be blocked for internal users.",
+      "quote": "This allows internal apps built by your organization to access restricted Google Workspace APIs.",
+      "checked_at": "2026-12-22",
+      "quote_check": "found"
+    },
+    {
+      "id": "e24",
+      "kind": "docs",
+      "title": "Composio docs: Managed vs custom auth",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "finding": "A Composio-managed app works in production but is shared with other Composio customers, so you can hit shared provider rate limits; managed connections keep working until you move, and users reconnect once when you switch to your own app.",
+      "quote": "Managed connections keep working until you move them, and users reconnect once when you do, so an earlier move means fewer people to reconnect.",
+      "checked_at": "2026-12-22",
+      "quote_check": "found"
+    },
+    {
+      "id": "e25",
+      "kind": "unknown",
+      "title": "Current real-world sensitive-scope review time",
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "finding": "Google publishes three different figures (3-5 business days, up to 10 days, 10 business days) and no live queue time; forum posts report multi-week waits. We found no authoritative current number.",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e26",
+      "kind": "unknown",
+      "title": "Whether a redirect URI on backend.composio.dev passes brand verification",
+      "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+      "finding": "Google's policy allows licensed domains (e.g. an identity platform under a service agreement), but Search Console verification is required for authorized domains; no Google page says how reviewers treat a vendor callback domain you cannot verify.",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e27",
+      "kind": "unknown",
+      "title": "CASA assurance level (AL1 vs AL2) a given app will be assigned",
+      "url": "https://support.google.com/cloud/answer/13465431",
+      "finding": "Google says it assigns the level from risk factors (data types, user counts, internal risk indicators) but publishes no rule a developer can apply in advance, so the lab cost cannot be known before review.",
+      "quote": "",
       "checked_at": "2026-12-22"
     }
   ],
   "uncertainties": [
-    "Whether Google's brand verification flags a redirect URI on backend.composio.dev (a domain you cannot verify); no official statement found either way",
     "CASA lab prices come from a vendor blog and lab price lists, not Google; actual cost depends on the lab and assigned level (AL1/AL2)",
     "End-to-end restricted-scope timelines (6-12 weeks) are estimates; Google only says 'several weeks' and does not guarantee timing",
     "Whether Composio's v1 or v3 callback is shown by default for a new Gmail auth config today; the docs show both",
     "We did not create a Google Cloud project or submit verification; probes only confirmed the public endpoints and that the console requires login",
     "Whether the free self-scan path for the lowest assessment level is still offered for new Gmail apps in 2026 was not confirmed",
-    "Fact-check note: Workspace add-on scopes (gmail.addons.current.*) are also non-restricted, but they only apply to Google Workspace add-ons, not to a standalone agent."
+    "Fact-check note: Workspace add-on scopes (gmail.addons.current.*) are also non-restricted, but they only apply to Google Workspace add-ons, not to a standalone agent.",
+    "Sensitive-scope review time: Google's FAQ says 10 business days, its developer guide 'up to 10 days', and a 2019 Google blog 3-5 business days; real waits reported on forums are often longer",
+    "Whether a redirect URI on backend.composio.dev passes brand verification: Google's policy permits licensed identity-platform domains, but Search Console verification of that domain is impossible for you; no explicit statement found",
+    "Which CASA assurance level (and so which lab price) Google will assign cannot be known before review"
   ],
   "confidence": "medium",
   "meta": {
     "generated_by": "library",
     "generated_at": "2026-12-22",
     "verification": "Steps and limits checked against Google developer docs and Cloud Help pages (scopes, verification, audience, refresh tokens) and Composio's Gmail toolkit and auth-config docs on 2026-12-22; discovery, authorize and console endpoints probed live the same day. CASA pricing is from third-party sources only. Independent fact-check on 2026-12-22 (5 high-stakes claims re-checked against primary sources): 3 confirmed, 1 partly correct (add-on scopes also avoid restricted review), 1 unverifiable: CASA lab prices come only from a vendor blog, and Google itself says only 'several weeks'."
-  }
+  },
+  "use_cases": [
+    {
+      "id": "send-only-external",
+      "label": "Send email only",
+      "capability": "Send emails the user approves from their own Gmail address",
+      "audience": "external",
+      "scopes": [
+        "https://www.googleapis.com/auth/gmail.send",
+        "https://www.googleapis.com/auth/userinfo.email"
+      ],
+      "verdict": {
+        "difficulty": "moderate",
+        "time_to_first_connection": "20-40 min",
+        "time_to_production": "1-3 weeks; prep 1-2 days plus sensitive review",
+        "approval_wait": "3-10 business days; Google's own estimates conflict",
+        "cost": "Free",
+        "biggest_blocker": "Domain, privacy policy and demo video for review"
+      },
+      "what_changes": "gmail.send is sensitive, not restricted: sensitive scope review only, no CASA assessment and no annual reassessment.",
+      "evidence": [
+        "e4",
+        "e6",
+        "e20",
+        "e21"
+      ]
+    },
+    {
+      "id": "read-triage-external",
+      "label": "Read and triage the inbox",
+      "capability": "Read, summarize, label and draft replies in users' inboxes",
+      "audience": "external",
+      "scopes": [
+        "https://www.googleapis.com/auth/gmail.modify",
+        "https://www.googleapis.com/auth/userinfo.email"
+      ],
+      "verdict": {
+        "difficulty": "very_hard",
+        "time_to_first_connection": "20-40 min",
+        "time_to_production": "6-12 weeks; review + CASA, longer with findings",
+        "approval_wait": "About 6 weeks per Google's FAQ; not guaranteed",
+        "cost": "Lab fee yearly; about $675-$9,000 per vendor price lists",
+        "biggest_blocker": "Annual paid CASA security assessment"
+      },
+      "what_changes": "Any read scope (gmail.readonly, gmail.metadata, gmail.modify) is restricted: restricted-scope review plus a CASA assessment by an authorized lab when data reaches your servers, repeated every 12 months.",
+      "evidence": [
+        "e4",
+        "e7",
+        "e8",
+        "e13",
+        "e20"
+      ]
+    },
+    {
+      "id": "internal-workspace",
+      "label": "Internal: your own Google Workspace",
+      "capability": "Read and send mail for employees of your own Workspace organization only",
+      "audience": "own_org",
+      "scopes": [
+        "https://www.googleapis.com/auth/gmail.modify",
+        "https://www.googleapis.com/auth/gmail.send"
+      ],
+      "verdict": {
+        "difficulty": "easy",
+        "time_to_first_connection": "20-40 min",
+        "time_to_production": "Same day; no Google verification",
+        "approval_wait": "None from Google; your Workspace admin may need to trust the app",
+        "cost": "Free; no CASA assessment",
+        "biggest_blocker": "Project must belong to your Workspace organization"
+      },
+      "what_changes": "With the Internal user type, verification (and so CASA) is not required, there is no unverified-app screen or 100-user cap, and publishing status (and the 7-day Testing expiry) does not apply; only users in your organization can connect, and the admin may need to allow internal apps to use restricted scopes.",
+      "evidence": [
+        "e10",
+        "e7",
+        "e9",
+        "e23"
+      ]
+    }
+  ],
+  "callback": {
+    "localhost": "Yes for testing: Google allows redirect URIs on the local machine such as http://localhost:8080 (http allowed only for localhost/loopback). Keep localhost URIs on a separate development OAuth client so the production client only lists https URIs you can verify (our recommendation, inferred). With Composio you register Composio's https callback instead, so localhost is only needed if you run your own OAuth flow.",
+    "hosted": "https only, exact match on scheme, host, path, case and trailing slash; no wildcards, fragments, userinfo, path traversal or raw IPs. Every authorized domain must be one you own or are licensed to use and is verified in Search Console for brand verification; Composio's callback is on backend.composio.dev, which you cannot verify (see gotcha), so consider a 302 forwarder on your own domain."
+  },
+  "provider_questions": [
+    {
+      "question": "Our app requests only https://www.googleapis.com/auth/gmail.send (a sensitive scope). Your Cloud FAQ lists 10 business days for sensitive scope verification, while a Google Developers Blog post says 3 to 5 business days. What is the current typical review time, and how can we see where our submission stands?",
+      "why": "Google's published estimates conflict and there is no live queue time; launch planning depends on it.",
+      "contact": "Reply on the Trust & Safety email thread for your project, or the Verification Center: https://console.cloud.google.com/auth/verification (public Q&A: https://discuss.google.dev)"
+    },
+    {
+      "question": "Our OAuth client's redirect URI is on our integration vendor's domain (backend.composio.dev), which we use under a service agreement but cannot verify in Search Console. Is that acceptable for brand verification, or must every redirect URI be on a domain we verify?",
+      "why": "Google's policy allows licensed identity-platform domains but also requires verifying authorized domains; no page reconciles the two.",
+      "contact": "Trust & Safety email thread / Verification Center: https://console.cloud.google.com/auth/verification"
+    },
+    {
+      "question": "For an app using gmail.modify that stores message summaries on our servers for about N users, which CASA assurance level (AL1 or AL2) should we expect, and can we start the assessment before Trust & Safety asks us to?",
+      "why": "The assurance level decides the lab cost and timeline, and Google publishes no rule to predict it.",
+      "contact": "Trust & Safety email thread; CASA details: https://support.google.com/cloud/answer/13465431"
+    }
+  ]
 }

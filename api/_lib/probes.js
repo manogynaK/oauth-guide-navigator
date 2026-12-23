@@ -37,14 +37,14 @@ async function assertPublicHttps(raw) {
 }
 
 // fetch with manual redirects so every hop is checked
-async function safeFetch(raw, { maxHops = 5, accept = "*/*" } = {}) {
+async function safeFetch(raw, { maxHops = 5, accept = "*/*", maxBody = MAX_BODY } = {}) {
   const hops = [];
   let url = raw;
   for (let i = 0; i <= maxHops; i++) {
     const u = await assertPublicHttps(url);
     const res = await fetch(u, {
       redirect: "manual",
-      headers: { "user-agent": UA, accept },
+      headers: { "user-agent": UA, accept, "accept-language": "en-US,en;q=0.9" },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     const loc = res.headers.get("location");
@@ -54,24 +54,24 @@ async function safeFetch(raw, { maxHops = 5, accept = "*/*" } = {}) {
       url = new URL(loc, u).toString();
       continue;
     }
-    const body = await readCapped(res);
+    const body = await readCapped(res, maxBody);
     return { res, hops, body };
   }
 }
 
-async function readCapped(res) {
+async function readCapped(res, max = MAX_BODY) {
   if (!res.body) return "";
   const reader = res.body.getReader();
   const chunks = [];
   let total = 0;
-  while (total < MAX_BODY) {
+  while (total < max) {
     const { done, value } = await reader.read();
     if (done) break;
     chunks.push(value);
     total += value.length;
   }
   reader.cancel().catch(() => {});
-  return new TextDecoder().decode(Buffer.concat(chunks.map((c) => Buffer.from(c)))).slice(0, MAX_BODY);
+  return new TextDecoder().decode(Buffer.concat(chunks.map((c) => Buffer.from(c)))).slice(0, max);
 }
 
 function readableStrings(b64) {
@@ -199,15 +199,64 @@ export async function probeAuthorize(authorizeUrl, scope = "") {
 // Full readable text of a page (for checking that a cited fact appears in its source).
 export async function fetchText(url) {
   try {
-    const { res, body } = await safeFetch(url, { accept: "text/html,text/plain,*/*" });
+    // docs pages can carry >300KB of inline CSS/JS before the article text, so allow 3MB here
+    const { res, body } = await safeFetch(url, { accept: "text/html,text/plain,*/*", maxBody: 3_000_000 });
     if (res.status >= 400) return { ok: false, status: res.status, text: "" };
     const text = body
       .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ")
       .replace(/<[^>]+>/g, " ")
-      .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'")
+      .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+      .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+      .replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+      .replace(/&#39;|&rsquo;|&lsquo;|&apos;/g, "'").replace(/&ldquo;|&rdquo;/g, '"').replace(/&mdash;|&ndash;/g, "-").replace(/&amp;/g, "&")
       .replace(/\s+/g, " ");
     return { ok: true, status: res.status, text };
   } catch (e) {
     return { ok: false, error: String(e.message || e), text: "" };
   }
+}
+
+// Normalize page text and quotes the same way before comparing: case, smart quotes,
+// dashes, commas, whitespace, and the space a stripped tag leaves before punctuation.
+export function squash(s) {
+  return String(s || "").toLowerCase()
+    // markdown (some docs are served as markdown; models add backticks/bold to quotes)
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*]+/g, "").replace(/(^|\s)#{1,6}\s/g, "$1").replace(/(^|\s)_+|_+(\s|$)/g, "$1$2")
+    .replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2010-\u2015]/g, "-")
+    .replace(/[\u00a0\u200b]/g, " ").replace(/,/g, "").replace(/\s+/g, " ")
+    .replace(/ ([.;:!?)\]'"])/g, "$1").replace(/([(\['"]) /g, "$1").trim();
+}
+export function quoteOnPage(quote, pageText) {
+  const q = squash(quote).replace(/^["']|["']$/g, "").replace(/\.{3}|\u2026/g, "…");
+  const text = squash(pageText);
+  if (q.length < 12) return false;
+  // allow quotes that elide text with "..."; each piece must be on the page
+  if (q.split("…").map((x) => x.trim()).filter((x) => x.length >= 8).every((part) => text.includes(part.slice(0, 160)))) return true;
+  // fuzzy fallback for small edits (a dropped word, different punctuation): at least
+  // 85% of the quote's 4-word sequences must appear on the page, and at least 3 of them
+  const words = q.replace(/[^a-z0-9' -]/g, " ").split(/\s+/).filter(Boolean);
+  const flat = " " + text.replace(/[^a-z0-9' -]/g, " ").replace(/\s+/g, " ") + " ";
+  const grams = [];
+  for (let i = 0; i + 4 <= words.length; i++) grams.push(words.slice(i, i + 4).join(" "));
+  if (grams.length < 3) return false;
+  return grams.filter((g) => flat.includes(" " + g + " ")).length / grams.length >= 0.85;
+}
+
+// Composio's toolkit page is a structured source: read it with code, not a model.
+export async function composioToolkit(appName) {
+  const base = String(appName || "").toLowerCase().replace(/\(.*?\)/g, "").trim();
+  const slugs = [...new Set([base.replace(/[^a-z0-9]+/g, ""), base.replace(/[^a-z0-9]+/g, "_"), base.split(/\s+/)[0], base.split(/\s+/).pop()])].filter((x) => x.length >= 2);
+  for (const slug of slugs) {
+    const url = `https://docs.composio.dev/toolkits/${slug}`;
+    const page = await fetchText(url);
+    if (!page.ok || page.text.length < 1000) continue;
+    const t = page.text;
+    const pick = (re) => (t.match(re) || [])[1]?.trim() || "";
+    const managed = pick(/Composio-managed OAuth available\?\**\s*([A-Za-z]+)/i);
+    const auth = pick(/\*\*Auth:\*\*\s*([A-Z0-9_ ,/]+?)\s+-/);
+    const redirect = pick(/Redirect URI\**\s*:?\s*`?(https:\/\/backend\.composio\.dev\/[^\s`]+)`?/i);
+    if (!managed && !auth && !redirect) continue;
+    return { url, slug, managed, auth, redirect };
+  }
+  return null;
 }

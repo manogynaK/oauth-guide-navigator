@@ -4,20 +4,21 @@
   "provider": "Microsoft Entra ID (Microsoft identity platform)",
   "website": "https://outlook.office.com",
   "category": "Email & Calendar",
-  "summary": "Registering an Entra app is self-serve, free and takes about 20 minutes, and Microsoft has no app review for Mail.* and Calendars.* delegated permissions. What decides your launch is each customer's tenant: unverified multi-tenant apps are often blocked from user consent, so you need publisher verification (via a Microsoft partner account) and, in locked-down tenants, an admin to grant consent.",
+  "summary": "Registering an Entra app is self-serve, free and takes about 20 minutes, and Microsoft has no app review. What decides your launch is each customer's tenant: on Microsoft's default consent policy for new tenants, users cannot consent to Mail.Read or Calendars.* themselves, so mail-reading agents need each customer's admin to consent, and unverified multi-tenant apps are often blocked entirely.",
   "verdict": {
     "difficulty": "moderate",
-    "headline": "Self-serve in 20 minutes with no Microsoft review; enterprise customers' consent policies are the real gate",
+    "headline": "Self-serve in 20 minutes with no Microsoft review; customer admins must consent to mail-reading permissions in many tenants",
     "time_to_first_connection": "15-30 min",
-    "time_to_production": "Same day to days; same day for personal accounts and permissive tenants. Publisher verification takes minutes with a verified Microsoft partner account, otherwise days. Each customer's admin consent varies from minutes to weeks",
+    "time_to_production": "Same day for send-only; mail reading needs each customer's admin consent (minutes to weeks). Publisher verification: minutes with a verified partner account, otherwise days",
     "hands_on_effort": "1-4 hours; 30-60 min to register and test, 1-3 hours for publisher verification (domain, partner account, linking)",
     "approval_wait": "None from Microsoft; partner-account verification typically takes days (not confirmed). Customer admin consent depends on each organization",
     "cost": "Free (no charge or license for publisher verification)",
-    "decided_by": "Whether your users' organizations allow user consent to apps from unverified publishers (or require admin consent)"
+    "decided_by": "Whether you need mail/calendar read permissions, which Microsoft's default consent policy for new tenants reserves for admin consent",
+    "biggest_blocker": "Customer admins must consent to Mail.Read in default-policy tenants"
   },
   "own_app": {
     "managed_option": "Yes. Composio's Outlook toolkit page lists Composio-managed OAuth as available, with a default config requesting 12 delegated scopes (Mail, Calendars, Contacts, Chat, MailboxSettings, offline_access, User.Read). Consent screens will show the managed app's identity, not yours.",
-    "when_you_need_your_own": "When enterprise customers' admins need to review and consent to an app published by you, when you want your verified publisher badge and name on the consent prompt, when you want fewer scopes than the managed default, or when customers require single-tenant/app-only access. Existing users must reconnect after switching."
+    "when_you_need_your_own": "Ship now on Composio's managed app while you set up your own: there is no Microsoft review to wait for, but publisher verification and customer admin consent take time, and Composio's migration guide says to keep users on the managed app until your app is ready. Costs of that path: the managed app is shared with other Composio customers (shared provider rate limits), customer admins see and consent to Composio's app rather than yours, its default requests 12 scopes, and every user must reconnect once when you switch because tokens belong to the issuing client ID (admins would also need to consent to your new app). Move to your own app when enterprise admins need to review an app published by you, when you want your verified publisher badge, fewer scopes, or single-tenant/app-only access."
   },
   "prerequisites": [
     {
@@ -136,7 +137,7 @@
     },
     {
       "name": "Work in other organizations",
-      "duration": "1-3 hours hands-on; partner account verification can take days; customer admin consent is outside your control",
+      "duration": "1-3 hours hands-on; partner business verification: undocumented, plan days; customer admin consent outside your control",
       "gate": "Users in other tenants can consent (where their policies allow verified publishers), and admins can grant tenant-wide consent",
       "steps": [
         {
@@ -149,12 +150,22 @@
           ]
         },
         {
-          "title": "Get a verified Microsoft AI Cloud Partner Program account",
-          "detail": "Enroll (free) in Partner Center as your organization's partner global account, using an email on your publisher domain, and complete Microsoft's business verification. Associate your Entra tenant with the account if it is not the primary one.",
+          "title": "Enroll in the Microsoft AI Cloud Partner Program",
+          "detail": "Enroll (free) in Partner Center as your organization's partner global account, using an email on your publisher domain, and submit your business details. Associate your Entra tenant with the account if it is not the primary one.",
           "owner": "you",
           "link": "https://partner.microsoft.com/membership",
           "evidence": [
             "e7"
+          ]
+        },
+        {
+          "title": "Microsoft verifies your business",
+          "detail": "Microsoft checks your legal business details before the Partner One ID can be used for publisher verification. Microsoft does not publish how long this takes; plan for days and watch the Partner Center notifications.",
+          "owner": "provider",
+          "link": "https://partner.microsoft.com/dashboard",
+          "evidence": [
+            "e7",
+            "e20"
           ]
         },
         {
@@ -175,6 +186,17 @@
             "e15",
             "e8",
             "e13"
+          ]
+        },
+        {
+          "title": "Each customer's admin reviews and grants consent",
+          "detail": "The customer's Entra admin (not Microsoft) reviews your permissions and publisher status and grants tenant-wide consent, or approves a user's request via the admin consent workflow. You wait; it can take minutes or a multi-week security review.",
+          "owner": "provider",
+          "link": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
+          "evidence": [
+            "e8",
+            "e15",
+            "e17"
           ]
         }
       ]
@@ -222,31 +244,31 @@
       "scope": "Mail.Read",
       "purpose": "Read the user's mail",
       "tier": "basic",
-      "note": "Delegated, no admin consent required by default; tenants can still restrict user consent."
+      "note": "Graph lists it as not requiring admin consent, but Microsoft's managed default consent policy (default for new tenants) excludes it from user consent, so many customers' admins must consent."
     },
     {
       "scope": "Mail.ReadWrite",
       "purpose": "Read, move, delete and draft mail",
       "tier": "basic",
-      "note": "No admin consent required by default. Request Mail.Read instead if you do not modify mail."
+      "note": "Graph lists it as not requiring admin consent, but Microsoft's managed default consent policy (default for new tenants) excludes it from user consent, so many customers' admins must consent. Request Mail.Read instead if you do not modify mail."
     },
     {
       "scope": "Mail.Send",
       "purpose": "Send mail as the user",
       "tier": "basic",
-      "note": "No admin consent required by default."
+      "note": "No admin consent required, and not excluded by Microsoft's managed default consent policy, so users can usually consent themselves."
     },
     {
       "scope": "Calendars.ReadWrite",
       "purpose": "Read and write the user's calendars",
       "tier": "basic",
-      "note": "No admin consent required by default."
+      "note": "Graph lists it as not requiring admin consent, but Microsoft's managed default consent policy (default for new tenants) excludes it from user consent, so many customers' admins must consent."
     },
     {
       "scope": "MailboxSettings.ReadWrite",
       "purpose": "Auto-replies, time zone, working hours",
       "tier": "basic",
-      "note": "No admin consent required by default."
+      "note": "Graph lists it as not requiring admin consent, but Microsoft's managed default consent policy (default for new tenants) excludes it from user consent, so many customers' admins must consent."
     },
     {
       "scope": "Mail.Read (application permission)",
@@ -256,7 +278,7 @@
     }
   ],
   "review": {
-    "required": "Microsoft does not review or approve app registrations for delegated Mail/Calendar permissions. Publisher verification is optional but in practice needed for multi-tenant apps: if a tenant uses risk-based step-up consent or allows user consent only for verified publishers, users cannot consent to an unverified app registered after Nov 8, 2020. Admin consent is needed for application permissions, admin-only delegated permissions, apps requiring user assignment, and any tenant that disables user consent. Microsoft 365 App Certification is a separate, optional program.",
+    "required": "Microsoft does not review or approve app registrations for delegated Mail/Calendar permissions. Publisher verification is optional but in practice needed for multi-tenant apps: if a tenant uses risk-based step-up consent or allows user consent only for verified publishers, users cannot consent to an unverified app registered after Nov 8, 2020. Admin consent is needed for mail/calendar read permissions in tenants on Microsoft's managed default consent policy (default for new tenants), application permissions, admin-only delegated permissions, apps requiring user assignment, and any tenant that disables user consent. Microsoft 365 App Certification is a separate, optional program.",
     "process": "1) Verify a custom domain and set it as publisher domain. 2) Enroll and pass business verification in the Microsoft AI Cloud Partner Program (partner global account). 3) Enter the Partner One ID on the app registration; verification completes in minutes if requirements are met. 4) Per customer: their admin grants tenant-wide consent via the admin consent endpoint or Enterprise applications.",
     "typical_wait": "Publisher verification: minutes once prerequisites are met. Partner account business verification: not documented here; plan for days. Customer admin consent: hours to weeks, depending on their security review.",
     "reviewers_check": [
@@ -270,6 +292,7 @@
   "limits_before_approval": [
     "No user cap or test-user list: anyone whose tenant policy allows user consent can connect immediately",
     "Unverified multi-tenant apps show an unverified publisher label; in tenants with risk-based step-up consent or 'verified publishers only' policies, users cannot consent at all",
+    "Tenants on 'Let Microsoft manage your consent settings' (default for new tenants) block user consent to Mail.Read/ReadWrite, Calendars.*, MailboxSettings.*, Contacts.ReadWrite and Chat.*: an admin must consent; Mail.Send and User.Read stay user-consentable",
     "Since mid-2025, tenants on Microsoft's default consent settings require admin consent for third-party apps requesting file/site access (Files.*, Sites.*) per a June 2025 message center notice (reported by a third party)",
     "Client secrets expire after at most 24 months",
     "Refresh tokens: 90 days for confidential clients, renewed on each use; 24 hours if issued to a SPA redirect URI"
@@ -283,6 +306,15 @@
     "dynamic_client_registration": "No. The common v2.0 OpenID configuration has no registration_endpoint (probed 2026-12-22); apps are registered in the Entra admin center or via Microsoft Graph by an authenticated admin."
   },
   "gotchas": [
+    {
+      "title": "Default consent policy blocks users from granting Mail.Read",
+      "detail": "Microsoft's managed consent policy, the default for new tenants, lets users consent to most delegated permissions except mail, calendar, contacts, chat and file read/write permissions. A mail-reading agent therefore needs each customer's admin to consent, even with publisher verification. Send-only (Mail.Send) is not excluded.",
+      "severity": "blocker",
+      "evidence": [
+        "e17",
+        "e21"
+      ]
+    },
     {
       "title": "Unverified multi-tenant apps are blocked in many enterprise tenants",
       "detail": "Microsoft recommends tenants allow user consent only for verified publishers, and risk-based step-up consent blocks user consent to unverified apps registered after Nov 8, 2020 that request more than basic profile access. Plan publisher verification before selling to businesses.",
@@ -385,6 +417,11 @@
       "name": "Publisher verification checklist",
       "language": "text",
       "content": "[ ] App registered in an Entra tenant with a work account (not a personal Microsoft account, not B2C)\n[ ] Custom domain added and DNS-verified in that tenant\n[ ] App > Branding & properties > Publisher domain = that domain (not *.onmicrosoft.com)\n[ ] Microsoft AI Cloud Partner Program account enrolled as partner global account (PGA) and business verification complete\n[ ] Partner-account email domain matches the publisher domain\n[ ] Tenant associated with the PGA (multi-tenant account setup if not primary)\n[ ] Verifying user has Application Admin or Cloud Application Admin in Entra AND Partner Admin or Account Admin in Partner Center, with MFA\n[ ] Enter Partner One ID (not a location ID) under Publisher verification\n[ ] Confirm blue 'verified' badge on a fresh consent prompt"
+    },
+    {
+      "name": "Support email draft",
+      "language": "text",
+      "content": "To: Microsoft Partner Center support (https://partner.microsoft.com/en-us/support), cc your Microsoft contact if any\nSubject: Partner verification timing and Mail.Read consent for <App name>\n\nHello,\n\nWe are publishing <App name>, a multi-tenant Microsoft Entra app (client ID <CLIENT_ID>, tenant <TENANT_ID>) that lets an AI agent work with each user's Outlook mailbox using delegated Microsoft Graph permissions (User.Read, offline_access, Mail.Send, Mail.Read).\n\n1. Partner verification: we enrolled in the Microsoft AI Cloud Partner Program on <date> (Partner One ID <id>). How long does business verification usually take for a new company, and which documents help avoid delays?\n2. Consent: Microsoft's managed default consent policy excludes Mail.Read from user consent. Once we are a verified publisher, is there any path (for example Microsoft 365 App Certification) that lets users in those tenants consent themselves, or should we always plan for admin consent?\n\nThank you,\n<Name>, <Role>, <Company>\n<email on your publisher domain>"
     }
   ],
   "evidence": [
@@ -394,7 +431,8 @@
       "title": "Microsoft identity platform OpenID configuration (common, v2.0)",
       "url": "https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration",
       "finding": "Returned 200 with authorization endpoint .../common/oauth2/v2.0/authorize and token endpoint .../common/oauth2/v2.0/token; no registration_endpoint and no code_challenge_methods_supported listed. The oauth-authorization-server and protected-resource well-known URLs returned 404.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e2",
@@ -402,7 +440,8 @@
       "title": "Authorize endpoint called with a fake client_id (offline_access Mail.Read)",
       "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
       "finding": "Returned 200 with a 'Sign in to your account' page. Microsoft shows sign-in before validating the client, so this probe confirms the endpoint is live but not how it rejects an unknown client.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e3",
@@ -410,23 +449,28 @@
       "title": "Entra admin center app registrations page",
       "url": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
       "finding": "Returned 200 titled 'Microsoft Entra admin center' with no server redirect. It is a client-side app, so the probe cannot show whether login is required; registering an app requires a signed-in account per Microsoft docs.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e4",
       "kind": "docs",
       "title": "How to register an app in Microsoft Entra ID",
       "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
-      "finding": "Requires a tenant and at least Application Developer role; lists supported account types (single tenant, multiple tenants, plus personal accounts, personal only); 'you can't move the application object between different tenants'.",
-      "checked_at": "2026-12-22"
+      "finding": "Requires a tenant and at least Application Developer role; lists supported account types (single tenant, multiple tenants, plus personal accounts, personal only); 'you can't move the application object between different tenants'. Microsoft recommends 'Single tenant only' for most applications.",
+      "checked_at": "2026-12-22",
+      "quote": "Once created, you can't move the application object between different tenants.",
+      "quote_check": "found"
     },
     {
       "id": "e5",
       "kind": "docs",
       "title": "Redirect URI (reply URL) best practices and limitations",
       "url": "https://learn.microsoft.com/en-us/entra/identity-platform/reply-url",
-      "finding": "https required except localhost; case-sensitive; max 256 chars; 256 URIs for work/school-only apps, 100 when personal accounts are enabled; no query params or wildcards with personal accounts; mismatches return AADSTS50011.",
-      "checked_at": "2026-12-22"
+      "finding": "https required except localhost; case-sensitive; max 256 chars; 256 URIs for work/school-only apps, 100 when personal accounts are enabled; no query params or wildcards with personal accounts; mismatches return AADSTS50011. For localhost, http is allowed and the port is ignored when matching.",
+      "checked_at": "2026-12-22",
+      "quote": "Redirect URIs must begin with the scheme https, with exceptions for some localhost redirect URIs.",
+      "quote_check": "found"
     },
     {
       "id": "e6",
@@ -434,7 +478,8 @@
       "title": "Add and manage app credentials in Microsoft Entra ID",
       "url": "https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials",
       "finding": "Client secret lifetime is limited to 24 months; Microsoft recommends under 12 months and certificates or federated credentials for production; the secret value is shown only once.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e7",
@@ -442,7 +487,9 @@
       "title": "Publisher verification overview",
       "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
       "finding": "Requires a verified Microsoft AI Cloud Partner Program partner global account, an app registered with a work/school account in an Entra tenant, a non-onmicrosoft publisher domain matching the partner email domain, specific roles and MFA; free; 'can be verified in minutes' once met; since Nov 2020 risk-based step-up consent blocks user consent to unverified multi-tenant apps.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "Beginning November 2020, if risk-based step-up consent is enabled, users can't consent to most newly registered multitenant apps that aren't publisher verified.",
+      "quote_check": "found"
     },
     {
       "id": "e8",
@@ -450,7 +497,9 @@
       "title": "Configure how users consent to applications",
       "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent",
       "finding": "By default users can consent to permissions that don't require admin consent; Microsoft recommends allowing user consent only for verified publishers (microsoft-user-default-low); apps requiring user assignment need admin consent; an admin consent workflow lets users request approval.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": "By default, all users are allowed to consent to applications for permissions that don't require administrator consent.",
+      "quote_check": "found"
     },
     {
       "id": "e9",
@@ -458,7 +507,8 @@
       "title": "Microsoft Graph permissions reference",
       "url": "https://learn.microsoft.com/en-us/graph/permissions-reference",
       "finding": "Delegated Mail.Read, Mail.ReadWrite, Mail.Send, MailboxSettings.ReadWrite, Calendars.ReadWrite, Chat.ReadWrite and offline_access list AdminConsentRequired = No.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e10",
@@ -466,7 +516,8 @@
       "title": "Refresh tokens in the Microsoft identity platform",
       "url": "https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens",
       "finding": "Refresh tokens last 90 days for confidential clients (24 hours for SPA redirect URIs), replace themselves on each use, and can be revoked by user/admin action or some password resets.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e11",
@@ -474,7 +525,8 @@
       "title": "Office365ITPros: Microsoft to block users granting third-party app access to sites and files",
       "url": "https://office365itpros.com/2025/06/19/app-consent-policy-user-app-consent/",
       "finding": "Reports message center notice MC1097272 (June 2025): a Microsoft-managed consent policy rolling out July-August 2025 requires admin consent for third-party apps accessing files and sites in tenants on default consent settings. Mail permissions not mentioned.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e12",
@@ -482,7 +534,8 @@
       "title": "Microsoft Q&A: requirement to create applications inside a directory",
       "url": "https://learn.microsoft.com/en-us/answers/questions/1663127/question-regarding-notification-about-being-requir",
       "finding": "Personal Microsoft accounts can no longer create app registrations outside a directory (notice around June 2024); existing ones cannot be transferred and must be recreated in a tenant.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e13",
@@ -490,7 +543,8 @@
       "title": "Composio docs: Outlook toolkit",
       "url": "https://docs.composio.dev/toolkits/outlook",
       "finding": "Composio-managed OAuth available (OAUTH2, S2S_OAUTH2); default config requests 12 scopes; own app redirect URI https://backend.composio.dev/api/v1/auth-apps/add under the Web platform; tenant defaults to common; notes on admin consent and that the in-flow admin option may connect the admin's mailbox.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e14",
@@ -498,7 +552,8 @@
       "title": "Composio docs: Custom auth configs",
       "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
       "finding": "Documents https://backend.composio.dev/api/v3/toolkits/auth/callback; some toolkit defaults still use /api/v1/auth-apps/add, which remains supported; set the URI explicitly in both places.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e15",
@@ -506,7 +561,8 @@
       "title": "Microsoft identity platform admin consent protocols",
       "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-admin-consent",
       "finding": "Admin consent endpoint https://login.microsoftonline.com/{tenant}/v2.0/adminconsent with client_id, scope, redirect_uri (must match a registered URI) and state; do not use 'common' as tenant.",
-      "checked_at": "2026-12-22"
+      "checked_at": "2026-12-22",
+      "quote": ""
     },
     {
       "id": "e16",
@@ -514,6 +570,56 @@
       "title": "Composio docs: Move to your own OAuth app",
       "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app",
       "finding": "Users must reconnect when moving from managed to your own app because tokens are issued to a specific client ID.",
+      "checked_at": "2026-12-22",
+      "quote": "Existing users must reconnect.",
+      "quote_check": "found"
+    },
+    {
+      "id": "e17",
+      "kind": "docs",
+      "title": "Manage app consent policies (Microsoft-managed recommended policy)",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies",
+      "finding": "'Let Microsoft manage your consent settings' is the default for a new tenant; under it users can consent to any user-consentable delegated permission EXCEPT a list that includes Mail.Read, Mail.ReadWrite, Mail.ReadBasic, Calendars.Read/ReadWrite, MailboxSettings.*, Contacts.ReadWrite, Chat.*, Files.*.All and Sites.*.All. Mail.Send and User.Read are not on the list. Page updated 2026-12-07.",
+      "quote": "The setting's rules are currently: End users can consent for any user consentable delegated permissions EXCEPT:",
+      "checked_at": "2026-12-22",
+      "quote_check": "found"
+    },
+    {
+      "id": "e18",
+      "kind": "docs",
+      "title": "Composio docs: Managed vs custom auth",
+      "url": "https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app",
+      "finding": "A Composio-managed app works in production but is shared with other Composio customers, so you may hit shared provider rate limits; users reconnect once when you move to your own app.",
+      "quote": "Its OAuth app is shared with other Composio customers, so you may run into shared provider rate limits as your usage grows.",
+      "checked_at": "2026-12-22",
+      "quote_check": "found"
+    },
+    {
+      "id": "e19",
+      "kind": "docs",
+      "title": "Role Based Access Control for Applications in Exchange Online",
+      "url": "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac",
+      "finding": "Admins can pair an app's permission grant with a resource scope to limit which mailboxes an app-only app can access; this replaces Application Access Policies.",
+      "quote": "This grant can be paired with a scope of access (resource scope) to specify which mailboxes an app can access.",
+      "checked_at": "2026-12-22",
+      "quote_check": "found"
+    },
+    {
+      "id": "e20",
+      "kind": "unknown",
+      "title": "Microsoft AI Cloud Partner Program business verification time",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+      "finding": "Microsoft says publisher verification takes minutes once requirements are met, but we found no published duration for the partner account's business verification that must come first.",
+      "quote": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e21",
+      "kind": "unknown",
+      "title": "Share of tenants on the Microsoft-managed consent policy",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies",
+      "finding": "The Microsoft-managed policy is the default for new tenants, but older tenants may still allow user consent to Mail.Read; no published data says how many customers will need admin consent.",
+      "quote": "",
       "checked_at": "2026-12-22"
     }
   ],
@@ -523,12 +629,136 @@
     "The 2025 Microsoft-managed consent policy details come from a third-party report of MC1097272; we did not find the Microsoft primary source, and it reportedly covers files/sites, not mail",
     "Whether the Composio auth config form shows the v1 or v3 callback by default for Outlook today; docs show both",
     "We did not register an app; the authorize probe stopped at Microsoft's sign-in page, so client validation behavior was not observed",
-    "Whether Composio's Outlook flow sends PKCE was not checked"
+    "Whether Composio's Outlook flow sends PKCE was not checked",
+    "How many customer tenants use Microsoft's managed default consent policy (which blocks user consent to Mail.Read); it is the default for new tenants, older tenants may differ",
+    "The Microsoft-managed policy's permission list is 'automatically updated' by Microsoft and may change"
   ],
   "confidence": "high",
   "meta": {
     "generated_by": "library",
     "generated_at": "2026-12-22",
     "verification": "Steps checked against Microsoft Learn pages (app registration, redirect URIs, credentials, publisher verification, consent, Graph permissions, refresh tokens; most updated Dec 2026) and Composio's Outlook toolkit docs on 2026-12-22; discovery, authorize and admin center URLs probed live the same day."
-  }
+  },
+  "use_cases": [
+    {
+      "id": "own-tenant",
+      "label": "Internal: your own Microsoft 365 tenant",
+      "capability": "Read and send mail for employees in your own organization",
+      "audience": "own_org",
+      "scopes": [
+        "offline_access",
+        "User.Read",
+        "Mail.Read",
+        "Mail.Send"
+      ],
+      "verdict": {
+        "difficulty": "easy",
+        "time_to_first_connection": "15-30 min",
+        "time_to_production": "Same day; your admin grants consent",
+        "approval_wait": "None; your own admin clicks Grant admin consent",
+        "cost": "Free",
+        "biggest_blocker": "Needs a tenant admin to grant consent"
+      },
+      "what_changes": "Register as 'Single tenant only' (Microsoft's recommendation for most apps). No publisher verification needed, because step-up consent only affects tenants other than the one that registered the app; your own admin can grant consent for everyone.",
+      "evidence": [
+        "e4",
+        "e7",
+        "e17"
+      ]
+    },
+    {
+      "id": "send-only-external",
+      "label": "Send email only (other organizations)",
+      "capability": "Send emails the user approves from their own mailbox",
+      "audience": "external",
+      "scopes": [
+        "offline_access",
+        "User.Read",
+        "Mail.Send"
+      ],
+      "verdict": {
+        "difficulty": "moderate",
+        "time_to_first_connection": "15-30 min",
+        "time_to_production": "Same day to days; publisher verification first",
+        "approval_wait": "None from Microsoft; partner verification time undocumented",
+        "cost": "Free",
+        "biggest_blocker": "Publisher verification needs a partner account"
+      },
+      "what_changes": "Mail.Send and User.Read are not excluded by Microsoft's default consent policy, so most users can consent themselves once the app is publisher verified.",
+      "evidence": [
+        "e7",
+        "e9",
+        "e17",
+        "e20"
+      ]
+    },
+    {
+      "id": "read-mail-external",
+      "label": "Read and triage mail (other organizations)",
+      "capability": "Read, summarize and draft replies in users' mailboxes and calendars",
+      "audience": "external",
+      "scopes": [
+        "offline_access",
+        "User.Read",
+        "Mail.Read",
+        "Mail.Send",
+        "Calendars.ReadWrite"
+      ],
+      "verdict": {
+        "difficulty": "hard",
+        "time_to_first_connection": "15-30 min",
+        "time_to_production": "Days to weeks per customer; admin consent each",
+        "approval_wait": "Each customer's admin review; minutes to weeks",
+        "cost": "Free",
+        "biggest_blocker": "Customer admin consent for Mail.Read"
+      },
+      "what_changes": "Microsoft's managed default consent policy (default for new tenants) excludes Mail.Read and Calendars.* from user consent, so each customer's admin must consent; publisher verification is still needed for tenants with step-up consent.",
+      "evidence": [
+        "e17",
+        "e8",
+        "e15",
+        "e21"
+      ]
+    },
+    {
+      "id": "app-only-org-wide",
+      "label": "Background agent across all mailboxes (app-only)",
+      "capability": "Read or send mail for many mailboxes without a signed-in user",
+      "audience": "external",
+      "scopes": [
+        "Mail.Read (application)",
+        "Mail.Send (application)"
+      ],
+      "verdict": {
+        "difficulty": "hard",
+        "time_to_first_connection": "30-60 min; your own tenant admin consents",
+        "time_to_production": "Weeks per customer; security review likely",
+        "approval_wait": "Each customer's admin; often a formal security review",
+        "cost": "Free",
+        "biggest_blocker": "Admin consent to tenant-wide mailbox access"
+      },
+      "what_changes": "Application permissions always need admin consent and grant access to every mailbox unless the admin scopes it with Exchange Online RBAC for Applications; expect enterprise security review.",
+      "evidence": [
+        "e8",
+        "e19",
+        "e9"
+      ]
+    }
+  ],
+  "callback": {
+    "localhost": "Yes: register http://localhost/... (or https://localhost) under the Web platform; http is allowed only for localhost, and the port is ignored when matching localhost URIs, so do not register several that differ only by port. Microsoft prefers 127.0.0.1 over localhost, but an http 127.0.0.1 URI cannot be added in the portal's text box (edit the app manifest instead). Keep localhost URIs off the production registration where possible (inferred).",
+    "hosted": "https required; exact, case-sensitive match against URIs registered under the Web platform (not SPA); max 256 characters; up to 256 URIs for work/school-only apps, 100 when personal accounts are enabled, and then no query parameters or wildcards. No domain verification is needed for redirect URIs (only for the publisher domain). Mismatch returns AADSTS50011."
+  },
+  "provider_questions": [
+    {
+      "question": "We enrolled <Company> in the Microsoft AI Cloud Partner Program to become a verified publisher for our Entra app. How long does business verification typically take for a new company, and which documents avoid delays?",
+      "why": "Publisher verification itself takes minutes, but no Microsoft page says how long the prerequisite partner verification takes.",
+      "contact": "Partner Center support: https://partner.microsoft.com/en-us/support"
+    },
+    {
+      "question": "Our multi-tenant app requests delegated Mail.Read. Under the Microsoft-managed default consent policy, can a publisher-verified app ever be user-consented for Mail.Read (for example via Microsoft 365 App Certification), or is admin consent always required in those tenants?",
+      "why": "The docs list Mail.Read as excluded from user consent but do not say whether verification or certification changes that.",
+      "contact": "Microsoft Q&A (Entra): https://learn.microsoft.com/en-us/answers/tags/455/entra-id or an Azure support request"
+    }
+  ]
 }

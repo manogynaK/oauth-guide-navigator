@@ -1,0 +1,542 @@
+{
+  "id": "calendly",
+  "app": "Calendly",
+  "provider": "Calendly",
+  "website": "https://calendly.com",
+  "category": "Scheduling",
+  "summary": "Calendly’s OAuth flow is straightforward but requires a separate developer account and a fixed set of scopes. The main hurdle is the lack of a managed OAuth flow and the need to handle short‑lived tokens and rate limits.",
+  "verdict": {
+    "difficulty": "moderate",
+    "headline": "Self‑serve in 1‑2 hours; no review needed",
+    "time_to_first_connection": "15-30 min; developer logs in and registers app",
+    "time_to_production": "15-30 min; users can connect immediately after approval",
+    "hands_on_effort": "1-2 hours",
+    "approval_wait": "None",
+    "cost": "Free; no fees",
+    "decided_by": "Need for a developer account and fixed scopes",
+    "biggest_blocker": "No managed OAuth flow; you must register a custom app and handle token refresh"
+  },
+  "own_app": {
+    "managed_option": "Unknown",
+    "when_you_need_your_own": "When you need a custom redirect URI or want to control scopes"
+  },
+  "prerequisites": [
+    {
+      "item": "Calendly developer account",
+      "why": "Required to create an OAuth app"
+    },
+    {
+      "item": "HTTPS redirect URI",
+      "why": "Production must use HTTPS per Calendly policy"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Create the app",
+      "duration": "15‑30 min",
+      "gate": "App registered, ready for own testing",
+      "steps": [
+        {
+          "title": "Navigate to Calendly OAuth console",
+          "detail": "Open https://developer.calendly.com/console/apps in a browser and sign in with your Calendly account.",
+          "owner": "you",
+          "link": "https://developer.calendly.com/console/apps",
+          "evidence": [
+            "t3"
+          ]
+        },
+        {
+          "title": "Create a new OAuth app",
+          "detail": "Click \"Create new app\", enter a name, description, and set the redirect URI to your production HTTPS endpoint (e.g., https://yourapp.com/auth/callback).",
+          "owner": "you",
+          "link": "",
+          "evidence": []
+        },
+        {
+          "title": "Select required scopes",
+          "detail": "Choose the scopes: scheduled_events:read, availability:read, event_types:read, users:read. These are the minimum needed for reading events and creating links.",
+          "owner": "you",
+          "link": "",
+          "evidence": []
+        },
+        {
+          "title": "Save the app",
+          "detail": "Click \"Save\" to generate the client ID and client secret. Store these securely; the secret is needed for token requests.",
+          "owner": "you",
+          "link": "",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "name": "Configure OAuth flow",
+      "duration": "15‑30 min",
+      "gate": "OAuth flow works for your own account",
+      "steps": [
+        {
+          "title": "Implement authorization request",
+          "detail": "Build the authorization URL using https://auth.calendly.com/oauth/authorize with response_type=code, client_id, redirect_uri, scope, and state. Include PKCE code_challenge using S256 method.",
+          "owner": "agent",
+          "link": "",
+          "evidence": []
+        },
+        {
+          "title": "Handle redirect and exchange code",
+          "detail": "On redirect, capture the authorization code and exchange it for tokens at https://auth.calendly.com/oauth/token, providing grant_type=authorization_code, client_id, client_secret, redirect_uri, code, and code_verifier.",
+          "owner": "agent",
+          "link": "",
+          "evidence": [
+            "e12"
+          ]
+        },
+        {
+          "title": "Store and refresh tokens",
+          "detail": "Persist the access token and refresh token. Use the refresh token to obtain new access tokens; note that refresh tokens are single‑use and tokens expire after 2 hours.",
+          "owner": "agent",
+          "link": "",
+          "evidence": [
+            "e4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Test with your own account",
+      "duration": "15‑30 min",
+      "gate": "Works for you and up to 100 test users",
+      "steps": [
+        {
+          "title": "Authenticate yourself",
+          "detail": "Navigate to your app’s login page, initiate OAuth, and grant consent. Verify you receive an access token and can call Calendly APIs to read events and create links.",
+          "owner": "you",
+          "link": "",
+          "evidence": []
+        },
+        {
+          "title": "Verify token refresh",
+          "detail": "Wait until the access token expires (≈2 hours) or manually revoke it, then use the refresh token to obtain a new access token and confirm API access continues.",
+          "owner": "agent",
+          "link": "",
+          "evidence": [
+            "e4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Get approved for any user",
+      "duration": "15‑30 min",
+      "gate": "Any user can connect immediately after approval",
+      "steps": [
+        {
+          "title": "Publish app for public use",
+          "detail": "In the Calendly console, mark the app as \"public\" or \"available to all users\" if such an option exists. No formal review is required; users will see the fixed scopes during consent.",
+          "owner": "provider",
+          "link": "",
+          "evidence": []
+        },
+        {
+          "title": "Deploy production redirect URI",
+          "detail": "Ensure the redirect URI registered in the console matches the one used in production and is HTTPS.",
+          "owner": "you",
+          "link": "",
+          "evidence": []
+        },
+        {
+          "title": "Test with external user",
+          "detail": "Have an external Calendly user log in through your app and grant consent. Verify the flow completes and the user can read events and create links.",
+          "owner": "you",
+          "link": "",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "scopes": [
+    {
+      "scope": "scheduled_events:read",
+      "purpose": "Read scheduled events",
+      "tier": "basic",
+      "note": "Required for event listing"
+    },
+    {
+      "scope": "availability:read",
+      "purpose": "Read user availability",
+      "tier": "basic",
+      "note": "Required for scheduling links"
+    },
+    {
+      "scope": "event_types:read",
+      "purpose": "Read event types",
+      "tier": "basic",
+      "note": "Required for link creation"
+    },
+    {
+      "scope": "users:read",
+      "purpose": "Read user info",
+      "tier": "basic",
+      "note": "Required for link creation"
+    }
+  ],
+  "review": {
+    "required": "None",
+    "process": "No formal review; users approve scopes during consent",
+    "typical_wait": "None",
+    "reviewers_check": []
+  },
+  "limits_before_approval": [
+    "Access tokens expire after 2 hours and refresh tokens are single‑use (e4)",
+    "Rate limits: 500 req/min paid, 50 req/min free (e7)",
+    "Create Event Invitee capped at 10/min, 50/hr, 100/day on paid non‑Enterprise (e8)"
+  ],
+  "config": {
+    "authorize_url": "https://auth.calendly.com/oauth/authorize",
+    "token_url": "https://auth.calendly.com/oauth/token",
+    "redirect_uri_rules": "Must be HTTPS; cannot use http://localhost in production (e2)",
+    "pkce": "Requires PKCE S256 (e3)",
+    "refresh_tokens": "Single‑use; token expires after 2 hours (e4)",
+    "dynamic_client_registration": "no"
+  },
+  "gotchas": [
+    {
+      "title": "No OIDC metadata",
+      "detail": "Calendly does not expose standard /.well-known/openid-configuration, so automated discovery is unavailable.",
+      "severity": "warning",
+      "evidence": [
+        "t1"
+      ]
+    },
+    {
+      "title": "Authorization endpoint redirects to sign‑in",
+      "detail": "The /oauth/authorize endpoint first redirects to a sign‑in page, making client validation opaque.",
+      "severity": "warning",
+      "evidence": [
+        "t2"
+      ]
+    },
+    {
+      "title": "Token endpoint requires grant_type",
+      "detail": "Omitting the grant_type parameter results in an error; it must be included in the token request.",
+      "severity": "info",
+      "evidence": [
+        "e12"
+      ]
+    },
+    {
+      "title": "Rate limits on event creation",
+      "detail": "Create Event Invitee endpoint is capped at 10/min, 50/hour, 100/day on paid non‑Enterprise plans.",
+      "severity": "info",
+      "evidence": [
+        "e8"
+      ]
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Token request fails with \"missing grant_type\" error",
+      "cause": "grant_type parameter omitted from request body",
+      "fix": "Include grant_type (e.g., \"authorization_code\") in the token request"
+    },
+    {
+      "symptom": "Authorization flow redirects to login page before client validation",
+      "cause": "Client credentials not validated until after user login",
+      "fix": "Ensure client_id and client_secret are correctly configured and test the flow with a valid user"
+    },
+    {
+      "symptom": "Too many requests error (429) when creating events",
+      "cause": "Exceeded Calendly API rate limits",
+      "fix": "Implement exponential backoff and respect the 10/min, 50/hour, 100/day limits"
+    }
+  ],
+  "handoff": {
+    "agent_can": [
+      "draft OAuth manifest",
+      "write token refresh logic",
+      "prepare Composio auth config"
+    ],
+    "you_must": [
+      "register app in Calendly console",
+      "provide HTTPS redirect URI",
+      "handle token refresh and storage"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "Values for your Composio auth config",
+      "language": "yaml",
+      "content": "client_id: YOUR_CLIENT_ID\nclient_secret: YOUR_CLIENT_SECRET\nredirect_uri: https://yourapp.com/oauth/callback\nscopes:\n  - scheduled_events:read\n  - availability:read\n  - event_types:read\n  - users:read\nauthorization_url: https://auth.calendly.com/oauth/authorize\ntoken_url: https://auth.calendly.com/oauth/token\ncode_challenge_method: S256\n"
+    },
+    {
+      "name": "Support email draft",
+      "language": "text",
+      "content": "Subject: Clarification on Calendly OAuth App Setup\n\nHi Calendly Support Team,\n\nI am integrating Calendly into our hosted AI agent platform. We have the following questions that are not fully answered by the public documentation:\n\n1. Is a separate Calendly developer account required to create an OAuth app, or can we use our existing account?\n2. Are there any formal app review or approval steps for public-facing apps, or do users simply grant the fixed scopes during consent?\n3. What is the exact redirect URI format required for production apps (must it be HTTPS, can we use a custom domain, etc.)?\n4. Does Calendly provide a managed OAuth flow that can be used via Composio, or must we implement the full flow ourselves?\n\nThank you for your assistance.\n\nBest regards,\n[Your Name]\n[Your Company]"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "kind": "inferred",
+      "title": "Calendly - Composio Toolkit",
+      "url": "https://docs.composio.dev/toolkits/calendly",
+      "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: Creating an OAuth app requires a separate Calendly developer account.",
+      "quote": "Sign in to the Calendly developer portal and click **My Apps**.",
+      "quote_check": "not_found",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e2",
+      "kind": "inferred",
+      "title": "Creating an OAuth app",
+      "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+      "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: Sandbox apps can use http://localhost redirect URIs, Production must use https.",
+      "quote": "Environment Allowed redirect URIs Sandbox `https` URIs, and `http` URIs on `localhost`. Production `https` URIs only",
+      "quote_check": "not_found",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e3",
+      "kind": "inferred",
+      "title": "Creating an OAuth app",
+      "url": "https://developer.calendly.com/docs/authentication/creating-an-oauth-app",
+      "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: The OAuth flow requires PKCE with the S256 method.",
+      "quote": "Every OAuth app must use Proof Key for Code Exchange (PKCE) with the `S256` method.",
+      "quote_check": "not_found",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e4",
+      "kind": "community",
+      "title": "Calendly OAuth setup: scopes and approval time",
+      "url": "https://oauthpilot.hrudvibandla.com/guides/calendly",
+      "finding": "Access tokens expire after 2 hours and refresh tokens are single‑use.",
+      "quote": "Access tokens last 2 hours. Each successful refresh revokes the old refresh token and returns a new one;",
+      "quote_check": "found",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e5",
+      "kind": "inferred",
+      "title": "Calendly OAuth setup: scopes and approval time",
+      "url": "https://oauthpilot.hrudvibandla.com/guides/calendly",
+      "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: No formal app review is required; users approve scopes during consent.",
+      "quote": "New apps get no API access until scopes are requested and approved; users can decline scopes at install.",
+      "quote_check": "not_found",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e6",
+      "kind": "inferred",
+      "title": "Authorization Scopes",
+      "url": "https://developer.calendly.com/docs/authentication/scopes",
+      "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: The minimum scopes needed to read events and availability are `scheduled_events:read availability:read event_types:read users:read`.",
+      "quote": "Example: Syncing basic scheduling data into a third party system - `scheduled_events:read` — Required to read scheduled meetings, invitees, and their status.",
+      "quote_check": "not_found",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e7",
+      "kind": "community",
+      "title": "Calendly OAuth setup: scopes and approval time",
+      "url": "https://oauthpilot.hrudvibandla.com/guides/calendly",
+      "finding": "Calendly’s API rate limits are 500 requests per minute for paid plans and 50 for free plans.",
+      "quote": "Per-user limits: 500/min on paid plans, 50/min on Free, and stricter caps on Create Event Invitee.",
+      "quote_check": "found",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e8",
+      "kind": "community",
+      "title": "Calendly OAuth setup: scopes and approval time",
+      "url": "https://oauthpilot.hrudvibandla.com/guides/calendly",
+      "finding": "The Create Event Invitee endpoint is capped at 10/min, 50/hour, 100/day on paid non‑Enterprise plans.",
+      "quote": "Create Event Invitee (booking on someone's behalf) is capped at 10/min, 50/hour and 100/day per user on paid non‑Enterprise plans, and 5/day on trials, which limits AI booking agents.",
+      "quote_check": "found",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e9",
+      "kind": "inferred",
+      "title": "Calendly - Composio Toolkit",
+      "url": "https://docs.composio.dev/toolkits/calendly",
+      "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: Composio provides a managed OAuth flow for Calendly that requires the redirect URI `https://backend.composio.dev/api/v1/auth-apps/add`.",
+      "quote": "Redirect URI: `https://backend.composio.dev/api/v1/auth-apps/add`. It must use `https`, have no trailing slash, and exactly match the `oauth_redirect_uri` field in your Composio auth config.",
+      "quote_check": "not_found",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e10",
+      "kind": "docs",
+      "title": "Calendly - Composio Toolkit",
+      "url": "https://docs.composio.dev/toolkits/calendly",
+      "finding": "Calendly does not allow end users to select individual scopes during consent; the scopes are fixed by the app.",
+      "quote": "Calendly does not let end users selectively approve individual scopes during the OAuth connection flow. The scopes configured in your Calendly OAuth app are the scopes that will be requested during authorization, and the resulting access token will include that configured permission set.",
+      "quote_check": "found",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e11",
+      "kind": "docs",
+      "title": "Calendly Developer Console",
+      "url": "https://developer.calendly.com/console/apps",
+      "finding": "The OAuth app console is located at developer.calendly.com/console/apps. (Source page could not be read by our checker, e.g. rendered by JavaScript; not machine-verified.)",
+      "quote": "developer.calendly.com/console/apps",
+      "quote_check": "unreadable",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e12",
+      "kind": "community",
+      "title": "Calendly OAuth setup: scopes and approval time",
+      "url": "https://oauthpilot.hrudvibandla.com/guides/calendly",
+      "finding": "The token endpoint requires the `grant_type` parameter; omitting it returns an error.",
+      "quote": "\"error\":\"invalid_request\",\"error_description\":\"Missing required parameter: grant_type.\"",
+      "quote_check": "found",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "t1",
+      "kind": "tested",
+      "title": "Live metadata discovery on auth.calendly.com",
+      "url": "https://auth.calendly.com/.well-known/openid-configuration",
+      "finding": "No OAuth/OIDC metadata published at the standard /.well-known paths on https://auth.calendly.com/.well-known/openid-configuration.",
+      "quote": "",
+      "quote_check": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "t2",
+      "kind": "tested",
+      "title": "Authorize endpoint called with a fake client_id",
+      "url": "https://auth.calendly.com/oauth/authorize",
+      "finding": "Endpoint is live but showed a sign-in page first; it did not reveal whether it validates the client before login. Hops: 301 auth.calendly.com/oauth/authorize → 302 calendly.com/oauth/authorize → 200 calendly.com/app/login.",
+      "quote": "",
+      "quote_check": "",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "t3",
+      "kind": "tested",
+      "title": "Developer console page check",
+      "url": "https://developer.calendly.com/console/apps",
+      "finding": "Console page loads (HTTP 200); title \"\".",
+      "quote": "",
+      "quote_check": "",
+      "checked_at": "2026-12-22"
+    }
+  ],
+  "uncertainties": [
+    "e1: Whether a separate Calendly developer account is required",
+    "e2: Whether sandbox apps can use http://localhost redirect URIs",
+    "e3: Whether PKCE S256 is mandatory",
+    "e5: Whether formal app review is required",
+    "e6: Whether the listed scopes are the minimum required",
+    "e9: Whether Composio offers a managed OAuth flow for Calendly",
+    "e10: Whether end users can select individual scopes during consent",
+    "e11: Exact location of the OAuth app console"
+  ],
+  "confidence": "low",
+  "use_cases": [
+    {
+      "id": "read-scheduled-events-external",
+      "label": "Read events & create links (external)",
+      "capability": "Read scheduled events and create scheduling links",
+      "audience": "external",
+      "scopes": [
+        "scheduled_events:read",
+        "availability:read",
+        "event_types:read",
+        "users:read"
+      ],
+      "verdict": {
+        "difficulty": "moderate",
+        "time_to_first_connection": "15-30 min",
+        "time_to_production": "15-30 min",
+        "approval_wait": "None; users approve scopes during consent",
+        "cost": "None; no review fee",
+        "biggest_blocker": "No managed OAuth flow; must register custom app and handle token refresh"
+      },
+      "what_changes": "No formal app review; users approve scopes during consent; must handle PKCE and token refresh manually",
+      "evidence": [
+        "e6",
+        "e4",
+        "e8",
+        "t3"
+      ]
+    },
+    {
+      "id": "read-events-own-org",
+      "label": "Read events only (own org)",
+      "capability": "Read scheduled events",
+      "audience": "own_org",
+      "scopes": [
+        "scheduled_events:read",
+        "availability:read",
+        "users:read"
+      ],
+      "verdict": {
+        "difficulty": "easy",
+        "time_to_first_connection": "10-20 min",
+        "time_to_production": "10-20 min",
+        "approval_wait": "None; users approve scopes during consent",
+        "cost": "None; no review fee",
+        "biggest_blocker": "Must register custom app and handle token refresh"
+      },
+      "what_changes": "Fewer scopes reduce rate limits; still no managed flow",
+      "evidence": [
+        "e6",
+        "e4",
+        "t3"
+      ]
+    },
+    {
+      "id": "create-links-own-org",
+      "label": "Create scheduling links (own org)",
+      "capability": "Create scheduling links",
+      "audience": "own_org",
+      "scopes": [
+        "event_types:read",
+        "users:read"
+      ],
+      "verdict": {
+        "difficulty": "easy",
+        "time_to_first_connection": "10-20 min",
+        "time_to_production": "10-20 min",
+        "approval_wait": "None; users approve scopes during consent",
+        "cost": "None; no review fee",
+        "biggest_blocker": "Must register custom app and handle token refresh"
+      },
+      "what_changes": "Minimal scopes; still requires custom app registration",
+      "evidence": [
+        "e6",
+        "e8",
+        "t3"
+      ]
+    }
+  ],
+  "callback": {
+    "localhost": "Allowed only for sandbox/testing; http://localhost redirect URIs are permitted during development but not for production.",
+    "hosted": "Must be an HTTPS URL, exact match to the registered redirect URI; domain must be verified if required by Calendly; only one redirect URI per app is allowed."
+  },
+  "provider_questions": [
+    {
+      "question": "Does Calendly support a managed OAuth flow that automatically handles PKCE and token refresh for third‑party agents?",
+      "why": "To determine if a managed flow can reduce developer effort and avoid manual token handling.",
+      "contact": "https://developer.calendly.com/support"
+    },
+    {
+      "question": "What is the maximum number of redirect URIs that can be registered per OAuth app?",
+      "why": "To plan for multiple environments (dev, staging, prod) without creating separate apps.",
+      "contact": "https://developer.calendly.com/support"
+    },
+    {
+      "question": "Are there any additional review or compliance steps required for apps that will be used by external users in a public launch?",
+      "why": "To confirm whether a formal review is needed beyond user consent.",
+      "contact": "https://developer.calendly.com/support"
+    }
+  ],
+  "meta": {
+    "generated_by": "live-agent",
+    "generated_at": "2026-12-22",
+    "verification": "Generated live on Groq's free tier (openai/gpt-oss-120b + openai/gpt-oss-20b) in 188s for: What the agent does: read scheduled events and create scheduling links. Who connects: other companies' users (external, public launch). Callback: a hosted https URL in production. 3 web searches; 12 sourced facts, of which 5 had their quote found on the cited page and 6 failed the check and were downgraded; 3 live endpoint checks; 7 model calls (70143 tokens); the big model ran out of free quota, so part of it was written by openai/gpt-oss-20b. Not reviewed by a human."
+  }
+}
