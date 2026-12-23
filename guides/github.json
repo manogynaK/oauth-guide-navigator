@@ -20,9 +20,18 @@
     "when_you_need_your_own": "When you want your app name on GitHub's authorization screen and in org approval requests (org owners approve a specific app), fewer scopes than the managed default, your own rate-limit/token relationship, or a GitHub App with fine-grained repository permissions. Existing users must reconnect after switching."
   },
   "prerequisites": [
-    { "item": "A GitHub account (ideally an organization account you control)", "why": "OAuth Apps are owned by a user or org; the registration page requires login. A user or org can own up to 100 OAuth Apps." },
-    { "item": "A homepage URL", "why": "Required field on the registration form; any public page describing your product works." },
-    { "item": "A Composio project (if using Composio)", "why": "You paste the client ID and secret into a Composio auth config, which also gives the callback URL." }
+    {
+      "item": "A GitHub account (ideally an organization account you control)",
+      "why": "OAuth Apps are owned by a user or org; the registration page requires login. A user or org can own up to 100 OAuth Apps."
+    },
+    {
+      "item": "A homepage URL",
+      "why": "Required field on the registration form; any public page describing your product works."
+    },
+    {
+      "item": "A Composio project (if using Composio)",
+      "why": "You paste the client ID and secret into a Composio auth config, which also gives the callback URL."
+    }
   ],
   "phases": [
     {
@@ -35,14 +44,20 @@
           "detail": "For prototypes, Composio's managed GitHub auth works without registering anything. Register your own app before launch if users or org owners need to see your name, or if the managed default scopes (incl. repo, workflow, codespace) are broader than you want.",
           "owner": "agent",
           "link": "https://docs.composio.dev/toolkits/github",
-          "evidence": ["e8", "e10"]
+          "evidence": [
+            "e8",
+            "e10"
+          ]
         },
         {
           "title": "Pick OAuth App vs GitHub App",
           "detail": "OAuth App: simplest, acts as the user with coarse scopes (repo = all private repos), subject to org access restrictions. GitHub App (GitHub's recommendation): fine-grained per-repo permissions, installed by an org owner, not subject to OAuth App org policies, rate limits scale with installs; with Composio you must give users the installation link yourself. Choose the GitHub App if customers are security-conscious orgs.",
           "owner": "agent",
           "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
-          "evidence": ["e6", "e8"]
+          "evidence": [
+            "e6",
+            "e8"
+          ]
         }
       ]
     },
@@ -56,21 +71,29 @@
           "detail": "Register the app under your company's GitHub organization (Org settings > Developer settings > OAuth Apps) rather than a personal account, so it survives staff changes and shows your company as owner.",
           "owner": "you",
           "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
-          "evidence": ["e5"]
+          "evidence": [
+            "e5"
+          ]
         },
         {
           "title": "Fill in the registration form",
           "detail": "Application name, Homepage URL, optional description, Authorization callback URL (the Composio callback; up to 10 callback URLs allowed). Leave Enable Device Flow off. 'Expire user access tokens' is checked by default where offered: tokens then last 8 hours with a refresh token (see gotchas).",
           "owner": "you",
           "link": "https://github.com/settings/applications/new",
-          "evidence": ["e3", "e5", "e8"]
+          "evidence": [
+            "e3",
+            "e5",
+            "e8"
+          ]
         },
         {
           "title": "Generate a client secret",
           "detail": "On the app page click Generate a new client secret and copy it immediately along with the Client ID. Store both in a secret manager, never in the repo.",
           "owner": "you",
           "link": "https://github.com/settings/developers",
-          "evidence": ["e8"]
+          "evidence": [
+            "e8"
+          ]
         }
       ]
     },
@@ -84,14 +107,21 @@
           "detail": "In Composio create a GitHub auth config, turn on your own developer credentials, paste Client ID and secret, set only the scopes you need, and confirm its redirect URI matches the Authorization callback URL exactly.",
           "owner": "you",
           "link": "https://docs.composio.dev/toolkits/github",
-          "evidence": ["e8", "e9"]
+          "evidence": [
+            "e8",
+            "e9"
+          ]
         },
         {
           "title": "Connect your account and verify scopes and token lifetime",
           "detail": "Connect your own account and run a read and a write action. Users can deselect scopes on the authorization screen, so check granted scopes. If tokens are expiring, re-run an action after 8+ hours to confirm refresh works end to end.",
           "owner": "shared",
           "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
-          "evidence": ["e2", "e4", "e11"]
+          "evidence": [
+            "e2",
+            "e4",
+            "e11"
+          ]
         }
       ]
     },
@@ -105,27 +135,72 @@
           "detail": "New organizations restrict OAuth App access by default: unapproved apps cannot reach private org resources or receive their webhooks. In your product, tell users to request approval (Settings > Applications > Authorized OAuth Apps > your app > Request access) and that an org owner must approve.",
           "owner": "shared",
           "link": "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-your-membership-in-organizations/requesting-organization-approval-for-oauth-apps",
-          "evidence": ["e7", "e12"]
+          "evidence": [
+            "e7",
+            "e12"
+          ]
         },
         {
           "title": "Harden callback URLs before 2027 changes",
           "detail": "Disable wildcard matching on your callback URL unless needed (apps with a single callback before Aug 3, 2026 have it on), and make sure no callback or redirect_uri contains a #fragment: GitHub.com rejects them from Feb 1, 2027.",
           "owner": "shared",
           "link": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#redirect-urls",
-          "evidence": ["e4"]
+          "evidence": [
+            "e4"
+          ]
         }
       ]
     }
   ],
   "scopes": [
-    { "scope": "read:user", "purpose": "Read profile", "tier": "basic", "note": "No review for any GitHub scope; scopes never grant more than the user already has." },
-    { "scope": "user:email", "purpose": "Read email addresses", "tier": "basic", "note": "Prefer over 'user', which also allows profile writes (Composio's managed default requests 'user')." },
-    { "scope": "public_repo", "purpose": "Read/write public repositories only", "tier": "basic", "note": "Use when the agent never needs private code." },
-    { "scope": "repo", "purpose": "Full read/write to all public and private repos the user can access", "tier": "basic", "note": "Coarse: no per-repo limit. Private org repos still require org approval. For per-repo access use a GitHub App." },
-    { "scope": "read:org", "purpose": "Read org and team membership", "tier": "basic", "note": "Useful to list a user's orgs." },
-    { "scope": "notifications", "purpose": "Read and manage notifications", "tier": "basic", "note": "" },
-    { "scope": "workflow", "purpose": "Add/update GitHub Actions workflow files", "tier": "basic", "note": "Powerful (can change CI); request only if the agent edits workflows." },
-    { "scope": "offline_access", "purpose": "Get an expiring access token plus refresh token for one sign-in", "tier": "basic", "note": "For testing expiring-token support before it becomes mandatory for new apps (Jan 5, 2027)." }
+    {
+      "scope": "read:user",
+      "purpose": "Read profile",
+      "tier": "basic",
+      "note": "No review for any GitHub scope; scopes never grant more than the user already has."
+    },
+    {
+      "scope": "user:email",
+      "purpose": "Read email addresses",
+      "tier": "basic",
+      "note": "Prefer over 'user', which also allows profile writes (Composio's managed default requests 'user')."
+    },
+    {
+      "scope": "public_repo",
+      "purpose": "Read/write public repositories only",
+      "tier": "basic",
+      "note": "Use when the agent never needs private code."
+    },
+    {
+      "scope": "repo",
+      "purpose": "Full read/write to all public and private repos the user can access",
+      "tier": "basic",
+      "note": "Coarse: no per-repo limit. Private org repos still require org approval. For per-repo access use a GitHub App."
+    },
+    {
+      "scope": "read:org",
+      "purpose": "Read org and team membership",
+      "tier": "basic",
+      "note": "Useful to list a user's orgs."
+    },
+    {
+      "scope": "notifications",
+      "purpose": "Read and manage notifications",
+      "tier": "basic",
+      "note": ""
+    },
+    {
+      "scope": "workflow",
+      "purpose": "Add/update GitHub Actions workflow files",
+      "tier": "basic",
+      "note": "Powerful (can change CI); request only if the agent edits workflows."
+    },
+    {
+      "scope": "offline_access",
+      "purpose": "Get an expiring access token plus refresh token for one sign-in",
+      "tier": "basic",
+      "note": "For testing expiring-token support before it becomes mandatory for new apps (Jan 5, 2027)."
+    }
   ],
   "review": {
     "required": "Never for OAuth App scopes: GitHub does not review OAuth Apps. Per-organization approval is required for access to private resources in orgs with OAuth App access restrictions (on by default for new orgs). GitHub Marketplace listing is optional and has its own requirements (not covered here).",
@@ -140,7 +215,7 @@
     "No user cap, test-user list or unverified-app warning for OAuth Apps",
     "Unapproved OAuth Apps cannot access private resources of orgs with access restrictions, lose privileged writes on public org resources, and don't receive webhooks from private org repos",
     "Max 10 tokens per user/app/scope combination; issuing more revokes older ones, and the 10-per-hour rate triggers re-authorization",
-    "OAuth tokens use the user's 5,000 requests/hour limit, which does not scale with installs (GitHub Apps do)",
+    "OAuth tokens use the user's 5,000 requests/hour limit (15,000/hour when the app is owned or approved by a GitHub Enterprise Cloud org and the user is a member); it does not grow with installs the way GitHub App limits do",
     "If expiring tokens are enabled: access tokens last 8 hours, refresh tokens 6 months without use, and refresh tokens are single-use"
   ],
   "config": {
@@ -156,31 +231,44 @@
       "title": "Org data looks 'missing' until an org owner approves the app",
       "detail": "With OAuth App access restrictions (default for new orgs), API calls for private org repos fail or return nothing even though the user has access. This is the most common 'it works for me but not my customer' report.",
       "severity": "warning",
-      "evidence": ["e7", "e12"]
+      "evidence": [
+        "e7",
+        "e12"
+      ]
     },
     {
       "title": "Expiring tokens become mandatory for new apps on Jan 5, 2027",
       "detail": "Apps registered from that date only get 8-hour tokens with single-use refresh tokens, and the creation form already defaults to expiring tokens. Confirm your integration (or Composio) refreshes correctly; reusing an old refresh token fails with bad_refresh_token.",
       "severity": "warning",
-      "evidence": ["e4", "e5"]
+      "evidence": [
+        "e4",
+        "e5"
+      ]
     },
     {
       "title": "repo scope is all-or-nothing",
       "detail": "OAuth scopes cannot limit access to specific repositories; 'repo' grants every private repo the user can reach. Security-conscious org owners may refuse it; a GitHub App installed on selected repos is the alternative.",
       "severity": "info",
-      "evidence": ["e6", "e11"]
+      "evidence": [
+        "e6",
+        "e11"
+      ]
     },
     {
       "title": "Composio + GitHub App: you supply the installation link",
       "detail": "If you bring a GitHub App, users must also install it on their account or org and grant repo access, and Composio does not currently generate that installation link.",
       "severity": "info",
-      "evidence": ["e8"]
+      "evidence": [
+        "e8"
+      ]
     },
     {
       "title": "Token churn above 10 per user/scope revokes older tokens",
       "detail": "Reconnecting the same user repeatedly (e.g. in tests or multiple auth configs with identical scopes) can silently revoke earlier tokens.",
       "severity": "info",
-      "evidence": ["e4"]
+      "evidence": [
+        "e4"
+      ]
     }
   ],
   "troubleshooting": [
@@ -242,18 +330,102 @@
     }
   ],
   "evidence": [
-    { "id": "e1", "kind": "tested", "title": "GitHub OAuth/OIDC metadata discovery", "url": "https://github.com/.well-known/openid-configuration", "finding": "github.com/.well-known/openid-configuration, /oauth-authorization-server and /oauth-protected-resource all returned 404: no discovery metadata and no dynamic client registration endpoint.", "checked_at": "2026-12-22" },
-    { "id": "e2", "kind": "tested", "title": "Authorize endpoint called with a fake client_id (scope repo)", "url": "https://github.com/login/oauth/authorize", "finding": "Returned 302 to github.com/login ('Sign in to GitHub'). GitHub asks unauthenticated visitors to sign in before validating the client, so the probe confirmed the endpoint is live but did not observe client rejection.", "checked_at": "2026-12-22" },
-    { "id": "e3", "kind": "tested", "title": "New OAuth App registration page", "url": "https://github.com/settings/applications/new", "finding": "Redirected to github.com/login: registering an app requires the developer's own GitHub login.", "checked_at": "2026-12-22" },
-    { "id": "e4", "kind": "docs", "title": "GitHub Docs: Authorizing OAuth apps", "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps", "finding": "PKCE with S256 only; exact callback match unless wildcard matching is enabled (on by default for single-callback apps created before Aug 3, 2026); fragments rejected from Feb 1, 2027; 10 tokens per user/app/scope; expiring tokens (8 h access, 6-month single-use refresh) mandatory for new apps from Jan 5, 2027; offline_access opts in per sign-in.", "checked_at": "2026-12-22" },
-    { "id": "e5", "kind": "docs", "title": "GitHub Docs: Creating an OAuth app", "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app", "finding": "Form fields: name, homepage URL, description, callback URL (up to 10), Enable Device Flow, and 'Expire user access tokens' (enabled by default where shown); a user or org can own up to 100 OAuth apps.", "checked_at": "2026-12-22" },
-    { "id": "e6", "kind": "docs", "title": "GitHub Docs: Differences between GitHub Apps and OAuth apps", "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps", "finding": "GitHub Apps are preferred: fine-grained permissions, not subject to org OAuth app policies, rate limits scale; OAuth tokens use the user's 5,000/hour limit; OAuth apps still needed for enterprise-level resources.", "checked_at": "2026-12-22" },
-    { "id": "e7", "kind": "docs", "title": "GitHub Docs: About OAuth app access restrictions", "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions", "finding": "Enabled by default for new organizations; unapproved OAuth apps lose API access to private org resources, privileged writes on public org resources, and webhooks from private org repos.", "checked_at": "2026-12-22" },
-    { "id": "e8", "kind": "docs", "title": "Composio docs: GitHub toolkit", "url": "https://docs.composio.dev/toolkits/github", "finding": "Composio-managed OAuth available; defaults repo, user, gist, notifications, project, workflow, codespace; own OAuth App redirect URI https://backend.composio.dev/api/v1/auth-apps/add; leave Device Flow off; GitHub Apps supported but Composio doesn't generate the installation link.", "checked_at": "2026-12-22" },
-    { "id": "e9", "kind": "docs", "title": "Composio docs: Custom auth configs", "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs", "finding": "Documents https://backend.composio.dev/api/v3/toolkits/auth/callback; some toolkit defaults still use /api/v1/auth-apps/add, which remains supported; set the URI explicitly in both places.", "checked_at": "2026-12-22" },
-    { "id": "e10", "kind": "docs", "title": "Composio docs: Move to your own OAuth app", "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app", "finding": "Users must reconnect when moving from managed to your own app because tokens are issued to a specific client ID.", "checked_at": "2026-12-22" },
-    { "id": "e11", "kind": "docs", "title": "GitHub Docs: Scopes for OAuth apps", "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps", "finding": "Defines repo, public_repo, read:user, user:email, read:org, workflow, offline_access etc.; scopes never exceed the user's access; users can edit scopes during authorization; no scope review process mentioned.", "checked_at": "2026-12-22" },
-    { "id": "e12", "kind": "docs", "title": "GitHub Docs: Requesting organization approval for OAuth apps", "url": "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-your-membership-in-organizations/requesting-organization-approval-for-oauth-apps", "finding": "Members request approval via Settings > Applications > Authorized OAuth Apps > app > Request access > Request approval from owners.", "checked_at": "2026-12-22" }
+    {
+      "id": "e1",
+      "kind": "tested",
+      "title": "GitHub OAuth/OIDC metadata discovery",
+      "url": "https://github.com/.well-known/openid-configuration",
+      "finding": "github.com/.well-known/openid-configuration, /oauth-authorization-server and /oauth-protected-resource all returned 404: no discovery metadata and no dynamic client registration endpoint.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e2",
+      "kind": "tested",
+      "title": "Authorize endpoint called with a fake client_id (scope repo)",
+      "url": "https://github.com/login/oauth/authorize",
+      "finding": "Returned 302 to github.com/login ('Sign in to GitHub'). GitHub asks unauthenticated visitors to sign in before validating the client, so the probe confirmed the endpoint is live but did not observe client rejection.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e3",
+      "kind": "tested",
+      "title": "New OAuth App registration page",
+      "url": "https://github.com/settings/applications/new",
+      "finding": "Redirected to github.com/login: registering an app requires the developer's own GitHub login.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e4",
+      "kind": "docs",
+      "title": "GitHub Docs: Authorizing OAuth apps",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "finding": "PKCE with S256 only; exact callback match unless wildcard matching is enabled (on by default for single-callback apps created before Aug 3, 2026); fragments rejected from Feb 1, 2027; 10 tokens per user/app/scope; expiring tokens (8 h access, 6-month single-use refresh) mandatory for new apps from Jan 5, 2027; offline_access opts in per sign-in.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e5",
+      "kind": "docs",
+      "title": "GitHub Docs: Creating an OAuth app",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "finding": "Form fields: name, homepage URL, description, callback URL (up to 10), Enable Device Flow, and 'Expire user access tokens' (enabled by default where shown); a user or org can own up to 100 OAuth apps.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e6",
+      "kind": "docs",
+      "title": "GitHub Docs: Differences between GitHub Apps and OAuth apps",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+      "finding": "GitHub Apps are preferred: fine-grained permissions, not subject to org OAuth app policies, rate limits scale; OAuth tokens use the user's 5,000/hour limit; OAuth apps still needed for enterprise-level resources.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e7",
+      "kind": "docs",
+      "title": "GitHub Docs: About OAuth app access restrictions",
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "finding": "Enabled by default for new organizations; unapproved OAuth apps lose API access to private org resources, privileged writes on public org resources, and webhooks from private org repos.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e8",
+      "kind": "docs",
+      "title": "Composio docs: GitHub toolkit",
+      "url": "https://docs.composio.dev/toolkits/github",
+      "finding": "Composio-managed OAuth available; defaults repo, user, gist, notifications, project, workflow, codespace; own OAuth App redirect URI https://backend.composio.dev/api/v1/auth-apps/add; leave Device Flow off; GitHub Apps supported but Composio doesn't generate the installation link.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e9",
+      "kind": "docs",
+      "title": "Composio docs: Custom auth configs",
+      "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+      "finding": "Documents https://backend.composio.dev/api/v3/toolkits/auth/callback; some toolkit defaults still use /api/v1/auth-apps/add, which remains supported; set the URI explicitly in both places.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e10",
+      "kind": "docs",
+      "title": "Composio docs: Move to your own OAuth app",
+      "url": "https://docs.composio.dev/docs/migration-guide/managed-to-own-app",
+      "finding": "Users must reconnect when moving from managed to your own app because tokens are issued to a specific client ID.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e11",
+      "kind": "docs",
+      "title": "GitHub Docs: Scopes for OAuth apps",
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+      "finding": "Defines repo, public_repo, read:user, user:email, read:org, workflow, offline_access etc.; scopes never exceed the user's access; users can edit scopes during authorization; no scope review process mentioned.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e12",
+      "kind": "docs",
+      "title": "GitHub Docs: Requesting organization approval for OAuth apps",
+      "url": "https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-your-membership-in-organizations/requesting-organization-approval-for-oauth-apps",
+      "finding": "Members request approval via Settings > Applications > Authorized OAuth Apps > app > Request access > Request approval from owners.",
+      "checked_at": "2026-12-22"
+    }
   ],
   "uncertainties": [
     "Whether Composio refreshes GitHub expiring user tokens correctly for own-credential auth configs; not stated on the toolkit page and not tested",
@@ -266,6 +438,6 @@
   "meta": {
     "generated_by": "library",
     "generated_at": "2026-12-22",
-    "verification": "Steps checked against GitHub Docs (creating/authorizing OAuth apps, scopes, org access restrictions, GitHub App comparison) and Composio's GitHub toolkit docs on 2026-12-22; discovery, authorize and registration URLs probed live the same day."
+    "verification": "Steps checked against GitHub Docs (creating/authorizing OAuth apps, scopes, org access restrictions, GitHub App comparison) and Composio's GitHub toolkit docs on 2026-12-22; discovery, authorize and registration URLs probed live the same day. Independent fact-check on 2026-12-22 (5 high-stakes claims re-checked against primary sources): 4 confirmed, 1 partly correct. Corrected: rate limit rises to 15,000/hour for GitHub Enterprise Cloud org members."
   }
 }

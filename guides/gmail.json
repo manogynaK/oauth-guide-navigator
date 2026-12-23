@@ -565,12 +565,13 @@
     "End-to-end restricted-scope timelines (6-12 weeks) are estimates; Google only says 'several weeks' and does not guarantee timing",
     "Whether Composio's v1 or v3 callback is shown by default for a new Gmail auth config today; the docs show both",
     "We did not create a Google Cloud project or submit verification; probes only confirmed the public endpoints and that the console requires login",
-    "Whether the free self-scan path for the lowest assessment level is still offered for new Gmail apps in 2026 was not confirmed"
+    "Whether the free self-scan path for the lowest assessment level is still offered for new Gmail apps in 2026 was not confirmed",
+    "Fact-check note: Workspace add-on scopes (gmail.addons.current.*) are also non-restricted, but they only apply to Google Workspace add-ons, not to a standalone agent."
   ],
   "confidence": "medium",
   "meta": {
     "generated_by": "library",
     "generated_at": "2026-12-22",
-    "verification": "Steps and limits checked against Google developer docs and Cloud Help pages (scopes, verification, audience, refresh tokens) and Composio's Gmail toolkit and auth-config docs on 2026-12-22; discovery, authorize and console endpoints probed live the same day. CASA pricing is from third-party sources only."
+    "verification": "Steps and limits checked against Google developer docs and Cloud Help pages (scopes, verification, audience, refresh tokens) and Composio's Gmail toolkit and auth-config docs on 2026-12-22; discovery, authorize and console endpoints probed live the same day. CASA pricing is from third-party sources only. Independent fact-check on 2026-12-22 (5 high-stakes claims re-checked against primary sources): 3 confirmed, 1 partly correct (add-on scopes also avoid restricted review), 1 unverifiable: CASA lab prices come only from a vendor blog, and Google itself says only 'several weeks'."
   }
 }

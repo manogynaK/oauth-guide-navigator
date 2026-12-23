@@ -31,6 +31,7 @@ How to work (you have about ${Math.round(TIME_BUDGET_MS / 60000)} minutes and a 
 
 Evidence rules (reviewers check these):
 - Every step and gotcha cites evidence ids. kinds: tested (our probes only), docs (official provider docs), community (forums, blogs, third parties), inferred (your reasoning, no direct source).
+- When sources conflict (e.g. a reference page vs a newer changelog), prefer the newer dated source, say so in the gotcha, and list the conflict in uncertainties. Avoid absolute words ("always", "never", "regardless") unless the source uses them, and include the conditions that change a number (plan tier, enterprise, region).
 - Never present an inference as fact. Anything you could not confirm goes into uncertainties, and confidence drops accordingly. Say "unknown" rather than guess numbers.
 - 3-5 phases, 8-14 steps total, concise wording, honest ranges for time. 2-4 copy-pasteable artifacts.
 - Set meta.generated_by "live-agent", meta.generated_at "${today()}", meta.verification "" (the server fills it). checked_at dates: "${today()}".

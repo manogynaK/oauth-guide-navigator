@@ -1,6 +1,6 @@
 # OAuth Guide Navigator
 
-**Live:** _deployment URL_ · **How we know (method + verification):** [docs/method.md](docs/method.md)
+**Live:** _add deployment URL_ · **How we know (method + verification):** [docs/method.md](docs/method.md)
 
 A developer building an AI agent looks up an app (for example Gmail, Slack or a tool you've never heard of) and gets back:
 
@@ -21,7 +21,7 @@ cp .env.example .env.local      # add ANTHROPIC_API_KEY to enable live generatio
 npm start                       # http://localhost:3000
 ```
 
-The library works without a key. Live generation needs `ANTHROPIC_API_KEY`. A run costs roughly $0.20–0.60 with the default model and effort.
+The library works without a key. Live generation needs `ANTHROPIC_API_KEY`. A run takes 1–4 minutes and costs roughly $0.30–1.00 in API usage (Claude Opus 5.5, medium effort, up to 8 searches and 6 page reads).
 
 Other scripts:
 
@@ -48,3 +48,19 @@ docs/method.md             approach, key decisions, verification results, limita
 docs/probe-results.json    raw output of the live probes cited as "Tested" evidence
 scripts/                   probe, validate and generate CLIs
 ```
+
+## Key decisions (short version; the full reasoning is in [docs/method.md](docs/method.md))
+
+1. **Lead with two clocks, not a step list.** Almost every provider lets you connect your own account in minutes. The real question is how long until *any* user can, and that depends mostly on scopes.
+2. **A small library spread across the difficulty range (9 apps) plus a live agent**, instead of 100 shallow entries. One schema covers both, so scaling up is a pipeline and review problem.
+3. **Agents test what they can.** OIDC/OAuth discovery, dynamic client registration and authorize-endpoint probes are labelled "Tested". Everything else is labelled by source type, and what we couldn't verify is listed in the guide.
+4. **Show the agent/human boundary per step.** That tells developers what to delegate and what to schedule time for.
+5. **No database.** Library guides are static JSON. Live guides are shared by putting the compressed guide in the URL, and progress is saved in the browser.
+6. **Claude Messages API with a manual tool loop**, hosted in a Vercel function. It streams progress, and the only setup is an API key. Server-side refusal fallbacks are turned on.
+
+## Limitations
+
+- No OAuth flow was completed and no provider review was submitted. Durations come from provider statements and community reports.
+- An independent fact-check covered 4 of the 9 library guides (20 claims: 14 confirmed, 5 partly correct and fixed, 1 unverifiable).
+- Live guides are unreviewed agent output and are labelled as such.
+- Rate limiting is best-effort and per instance. Shared links for live guides are about 10 KB.

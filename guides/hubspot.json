@@ -243,14 +243,14 @@
     "Static-token app: 1 standard account at a time plus up to 10 developer test accounts",
     "Installs show an unverified-app warning until HubSpot verifies the app",
     "Before signing the AUP, installs work only in developer test accounts",
-    "Access tokens expire after 30 minutes regardless of approval status"
+    "Access tokens are short-lived (1800 seconds in HubSpot's examples); read expires_in from the token response instead of hard-coding 30 minutes"
   ],
   "config": {
     "authorize_url": "https://app.hubspot.com/oauth/authorize (params: client_id, scope, optional_scope, redirect_uri, state)",
     "token_url": "https://api.hubapi.com/oauth/v3/token per the current quickstart (the provider's OAuth metadata still advertises https://api.hubapi.com/oauth/v1/token)",
     "redirect_uri_rules": "At least 1 and at most 20 redirectUrls in app-hsmeta.json; must use HTTPS except http://localhost for testing; the redirect_uri you send must be one of them.",
     "pkce": "Supported: HubSpot's OAuth metadata advertises S256. Not required for server-side apps in the quickstart. The HubSpot remote MCP server requires PKCE.",
-    "refresh_tokens": "Yes. Access tokens expire after 1800 seconds; POST grant_type=refresh_token to the token endpoint; the response includes a new refresh token.",
+    "refresh_tokens": "Yes. Access tokens are short-lived: use the expires_in value (1800 seconds in HubSpot's examples); POST grant_type=refresh_token to the token endpoint and the response includes a new refresh token.",
     "dynamic_client_registration": "No. Neither app.hubspot.com nor mcp.hubspot.com advertises a registration_endpoint in our probe. Even the remote MCP server needs an MCP auth app created in your HubSpot account."
   },
   "gotchas": [
@@ -489,12 +489,13 @@
     "Real-world Marketplace review times; we only have HubSpot's stated targets (10 business days initial, 60 days max).",
     "Which Composio callback your auth config shows (v1 vs v3); both are documented as supported.",
     "Sensitive-data scopes and their extra requirements were not researched.",
-    "We did not create a developer account or app; live checks were OAuth metadata discovery (app and MCP hosts), an unauthenticated authorize request and the docs page."
+    "We did not create a developer account or app; live checks were OAuth metadata discovery (app and MCP hosts), an unauthenticated authorize request and the docs page.",
+    "Token endpoint version: HubSpot's quickstart uses /oauth/v3/token, but the live OAuth metadata we probed on 2026-12-22 still advertises /oauth/v1/token. Both may work; we did not test a token exchange."
   ],
   "confidence": "high",
   "meta": {
     "generated_by": "library",
     "generated_at": "2026-12-22",
-    "verification": "Probed HubSpot's OAuth metadata (app and MCP hosts) and authorize endpoint on 2026-12-22, and checked app creation, configuration, install limits, listing requirements and the legacy-app sunset against developers.hubspot.com, plus Composio's HubSpot toolkit page."
+    "verification": "Probed HubSpot's OAuth metadata (app and MCP hosts) and authorize endpoint on 2026-12-22, and checked app creation, configuration, install limits, listing requirements and the legacy-app sunset against developers.hubspot.com, plus Composio's HubSpot toolkit page. Independent fact-check on 2026-12-22 (5 high-stakes claims re-checked against primary sources): 4 confirmed, 1 partly correct. Corrected: token lifetime should be read from expires_in rather than assumed to be 30 minutes."
   }
 }
