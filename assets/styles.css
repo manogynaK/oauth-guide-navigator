@@ -300,3 +300,9 @@ blockquote.q { margin: .35rem 0; padding: .35rem .7rem; border-left: 3px solid v
 @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } .layout > * { min-width: 0; } }
 @media (max-width: 860px) { .sec-body table { display: block; overflow-x: auto; } .sec-body td code { word-break: break-all; } }
 .bresult pre, pre.reply, .reply pre { white-space: pre-wrap; word-break: break-word; }
+
+/* recorded live runs */
+.example-run { border-left: 4px solid #7c3aed; }
+.runlog { font: 13px/1.5 ui-monospace, Consolas, monospace; max-height: 340px; overflow: auto; padding-left: 0; list-style: none; margin: .5rem 0 0; }
+.runlog li { padding: 2px 0; border-bottom: 1px dotted var(--line); overflow-wrap: anywhere; }
+.runlog .t { display: inline-block; width: 3.2em; color: #64748b; }

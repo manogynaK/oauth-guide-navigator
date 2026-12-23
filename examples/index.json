@@ -1,0 +1,32 @@
+[
+  {
+    "id": "calendly",
+    "app": "Calendly",
+    "difficulty": "moderate",
+    "headline": "Self‑serve in under an hour; review only for public launch",
+    "capability": "read scheduled events and create scheduling links",
+    "recorded_at": "2026-12-23",
+    "seconds": 127,
+    "fallback": false
+  },
+  {
+    "id": "zoom",
+    "app": "Zoom",
+    "difficulty": "moderate",
+    "headline": "Self‑serve in 30‑60 min; review needed for external launch",
+    "capability": "create meetings and read cloud recording transcripts",
+    "recorded_at": "2026-12-23",
+    "seconds": 247,
+    "fallback": true
+  },
+  {
+    "id": "plausible-analytics",
+    "app": "Plausible Analytics",
+    "difficulty": "easy",
+    "headline": "Self‑serve in minutes; no review needed",
+    "capability": "read site traffic stats for weekly reports",
+    "recorded_at": "2026-12-23",
+    "seconds": 247,
+    "fallback": true
+  }
+]

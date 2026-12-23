@@ -252,7 +252,7 @@ export async function composioToolkit(appName) {
     if (!page.ok || page.text.length < 1000) continue;
     const t = page.text;
     const pick = (re) => (t.match(re) || [])[1]?.trim() || "";
-    const managed = pick(/Composio-managed OAuth available\?\**\s*([A-Za-z]+)/i);
+    const managed = pick(/Composio-managed OAuth available\?\**\s*([A-Za-z/]+)/i);
     const auth = pick(/\*\*Auth:\*\*\s*([A-Z0-9_ ,/]+?)\s+-/);
     const redirect = pick(/Redirect URI\**\s*:?\s*`?(https:\/\/backend\.composio\.dev\/[^\s`]+)`?/i);
     if (!managed && !auth && !redirect) continue;
