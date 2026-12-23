@@ -121,7 +121,8 @@ export async function discover(domainOrIssuer) {
   let base = domainOrIssuer.trim();
   if (!/^https?:\/\//.test(base)) base = `https://${base}`;
   const u = new URL(base);
-  const path = u.pathname.replace(/\/$/, "");
+  // accept a full metadata URL too: strip any /.well-known/... suffix (and an issuer path after it)
+  const path = u.pathname.replace(/\/\.well-known\/[^/]+.*$/, "").replace(/\/$/, "");
   const candidates = [
     `${u.origin}${path}/.well-known/openid-configuration`,
     `${u.origin}/.well-known/oauth-authorization-server${path}`,
