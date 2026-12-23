@@ -1,6 +1,6 @@
 # OAuth Guide Navigator
 
-**Live:** https://oauth-guide-navigator.vercel.app · **How we know:** [docs/method.md](docs/method.md) · **Scorecards:** [library](docs/scorecard-library.md), [live agent](docs/scorecard-live.md)
+**Live:** https://oauth-guide-navigator.vercel.app · **Repo:** https://github.com/manogynaK/oauth-guide-navigator · **How we know:** [docs/method.md](docs/method.md) · **Scorecards:** [library](docs/scorecard-library.md), [live agent](docs/scorecard-live.md)
 
 ## Who it's for
 
