@@ -109,6 +109,10 @@ What the errors had in common: **missing conditions rather than wrong facts**, *
 
 **Quote check by code (library).** [verify-quotes.mjs](../scripts/verify-quotes.mjs) downloads every cited page and checks each quote. **73 of 73 quotes were found** (results in [quote-check.json](quote-check.json)). Getting there exposed two bugs in our own checker, which also affected live guides. Google served pages in another language because we sent no `Accept-Language` header. And our 300 KB download cap cut Google help pages off before the article text began. Both are fixed.
 
+**Scorecards (third pass, independent).**
+- **Library** ([scorecard-library.md](scorecard-library.md)): 30 high-stakes claims across Gmail, Slack, HubSpot, Outlook and Salesforce. 25 correct, 5 partly right, 0 wrong, 0 unsupported, plus 5 missed facts. Four of the misses were runtime rate limits, which we had under-covered. All 10 items are fixed in the guides.
+- **Live agent** ([scorecard-live.md](scorecard-live.md)): two Calendly runs. The 120b run had 0 wrong claims in 18. The run that fell back to the 20b model had 4 wrong in 22, and two of the four were flagged by the pipeline but still put into the verdict. The checker traced the main cause to our quote matcher: it rejected true quotes written with Markdown backticks, so it threw out Composio's "managed OAuth: Yes". Fixes: Markdown-aware matching with a strict fuzzy fallback (tested against altered quotes), Composio toolkit facts read by code, and writer rules that keep unknowns out of the verdict and require write scopes for write actions.
+
 Each corrected guide records the fact-check in its "Verification" note. The other five library guides (Outlook, Notion, LinkedIn, Salesforce, Instagram) were checked only by the agents that wrote them.
 
 ## Limitations

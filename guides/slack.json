@@ -326,6 +326,14 @@
       "evidence": [
         "e10"
       ]
+    },
+    {
+      "title": "API terms limit what an agent may store",
+      "detail": "Slack's API Terms of Service (Oct 2025) prohibit using Slack data for LLM training, bulk export and building persistent indexes for apps used outside your own organization. Retrieval-style agents must fetch on demand rather than mirror workspaces.",
+      "severity": "warning",
+      "evidence": [
+        "e24"
+      ]
     }
   ],
   "troubleshooting": [
@@ -621,6 +629,16 @@
       "title": "What counts as 'commercially distributed'",
       "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
       "finding": "The limits target 'commercially distributed' non-Marketplace apps; we found no definition (e.g. whether a free pilot app counts) and no exception process."
+    },
+    {
+      "id": "e24",
+      "kind": "docs",
+      "title": "Slack API Terms of Service",
+      "url": "https://slack.com/terms-of-service/api",
+      "finding": "API terms restrict LLM training, bulk export and persistent indexing of Slack data.",
+      "quote": "",
+      "quote_check": "",
+      "checked_at": "2026-12-22"
     }
   ],
   "uncertainties": [
@@ -636,7 +654,7 @@
   "meta": {
     "generated_by": "library",
     "generated_at": "2026-12-22",
-    "verification": "Probed Slack's discovery, authorize and console endpoints on 2026-12-22 and cross-checked OAuth, token rotation, PKCE, rate-limit, distribution and Marketplace rules against docs.slack.dev and Composio's Slack toolkit page. Found and recorded a conflict in Slack's own pages about when the history limits reach pre-2025 installs. Independent fact-check on 2026-12-22 (5 high-stakes claims re-checked against primary sources): 3 confirmed, 2 partly correct. Corrected: existing unlisted installs are also rate-limited since March 3, 2026; added the free-plan requirement for AI agent features; 'active' workspaces means used in the past 28 days. Enrichment pass 2026-12-22: added use cases, callback rules, provider questions and submission pack; copied exact quotes from 7 Slack docs pages; added Composio's Standard vs Legacy managed apps and the reconnect cost of switching apps."
+    "verification": "Probed Slack's discovery, authorize and console endpoints on 2026-12-22 and cross-checked OAuth, token rotation, PKCE, rate-limit, distribution and Marketplace rules against docs.slack.dev and Composio's Slack toolkit page. Found and recorded a conflict in Slack's own pages about when the history limits reach pre-2025 installs. Independent fact-check on 2026-12-22 (5 high-stakes claims re-checked against primary sources): 3 confirmed, 2 partly correct. Corrected: existing unlisted installs are also rate-limited since March 3, 2026; added the free-plan requirement for AI agent features; 'active' workspaces means used in the past 28 days. Enrichment pass 2026-12-22: added use cases, callback rules, provider questions and submission pack; copied exact quotes from 7 Slack docs pages; added Composio's Standard vs Legacy managed apps and the reconnect cost of switching apps. Scorecard corrections applied 2026-12-22 (see docs/scorecard-library.md)."
   },
   "use_cases": [
     {

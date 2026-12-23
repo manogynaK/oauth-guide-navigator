@@ -326,6 +326,14 @@
         "e15",
         "e16"
       ]
+    },
+    {
+      "title": "Per-account burst limit for public apps",
+      "detail": "Public (OAuth) apps get 110 requests per 10 seconds per installing account; agents should back off on 429.",
+      "severity": "info",
+      "evidence": [
+        "e21"
+      ]
     }
   ],
   "troubleshooting": [
@@ -587,6 +595,16 @@
       "title": "Real HubSpot Marketplace review times",
       "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
       "finding": "Only targets are published (initial review within 10 business days, up to 60 days from first feedback); no typical wait or first-pass approval rate."
+    },
+    {
+      "id": "e21",
+      "kind": "docs",
+      "title": "HubSpot API usage guidelines",
+      "url": "https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines",
+      "finding": "Public apps: 110 requests every 10 seconds per HubSpot account.",
+      "quote": "",
+      "quote_check": "",
+      "checked_at": "2026-12-22"
     }
   ],
   "uncertainties": [
@@ -603,7 +621,7 @@
   "meta": {
     "generated_by": "library",
     "generated_at": "2026-12-22",
-    "verification": "Probed HubSpot's OAuth metadata (app and MCP hosts) and authorize endpoint on 2026-12-22, and checked app creation, configuration, install limits, listing requirements and the legacy-app sunset against developers.hubspot.com, plus Composio's HubSpot toolkit page. Independent fact-check on 2026-12-22 (5 high-stakes claims re-checked against primary sources): 4 confirmed, 1 partly correct. Corrected: token lifetime should be read from expires_in rather than assumed to be 30 minutes. Enrichment pass 2026-12-22: added use cases (25-install unlisted, listed, private 10, own account), callback rules, provider questions, submission pack and exact quotes; corrected own-account path (legacy private apps retired Oct 26, 2026) and removed a duplicate uncertainty."
+    "verification": "Probed HubSpot's OAuth metadata (app and MCP hosts) and authorize endpoint on 2026-12-22, and checked app creation, configuration, install limits, listing requirements and the legacy-app sunset against developers.hubspot.com, plus Composio's HubSpot toolkit page. Independent fact-check on 2026-12-22 (5 high-stakes claims re-checked against primary sources): 4 confirmed, 1 partly correct. Corrected: token lifetime should be read from expires_in rather than assumed to be 30 minutes. Enrichment pass 2026-12-22: added use cases (25-install unlisted, listed, private 10, own account), callback rules, provider questions, submission pack and exact quotes; corrected own-account path (legacy private apps retired Oct 26, 2026) and removed a duplicate uncertainty. Scorecard corrections applied 2026-12-22 (see docs/scorecard-library.md)."
   },
   "use_cases": [
     {

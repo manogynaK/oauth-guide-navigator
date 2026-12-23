@@ -1,71 +1,86 @@
 # OAuth Guide Navigator
 
-**Live:** https://oauth-guide-navigator.vercel.app · **How we know (method + verification):** [docs/method.md](docs/method.md)
+**Live:** https://oauth-guide-navigator.vercel.app · **How we know:** [docs/method.md](docs/method.md) · **Scorecards:** [library](docs/scorecard-library.md), [live agent](docs/scorecard-live.md)
 
-A developer building an AI agent looks up an app (for example Gmail, Slack or a tool you've never heard of) and gets back:
+## Who it's for
 
-- **A verdict.** Difficulty, and two clocks: the time until *their own* account connects, and the time until *any* user can connect, including the approval wait. Plus hands-on effort, cost, and **the one factor that decides it** (usually which scopes they need).
-- **A path they can follow.** Phases that separate "works for you and your testers" from "works for everyone". Each step shows who does it (🤖 agent, 🤝 agent drafts / you submit, 👤 you), with a checkbox, a progress bar and a "next step" pointer saved in the browser.
-- **Nuances and blockers.** Scope tiers, review requirements, limits before approval, and fixes for the errors people actually hit.
-- **Artifacts an agent produced for them.** App manifests, scope justifications, review answers, demo-video scripts, and the values to paste into a Composio auth config.
-- **Evidence on every claim.** Each step cites sources tagged **Tested** (we probed it live), **Docs**, **Community** or **Inferred**, plus a "what we couldn't verify" list.
-- **Sharing.** Copy a link, copy or download it as Markdown, or print it. Live-generated guides are shared by putting the compressed guide in the URL, so no database is needed.
+A developer shipping a **hosted AI agent that connects other companies' users' accounts** through Composio. Connecting your own account takes minutes on almost every provider. What hurts is what comes after: scope reviews, marketplace listings, install caps, tenant admin consent, and callbacks that work on localhost but not in production. This tool answers three questions for one app and one use case: **when can any user connect, what will stop me, and what can an agent do for me?**
 
-Apps outside the library go to a **live research agent**. It searches the provider's docs, reads the key pages, **probes the provider's OAuth endpoints live**, and writes a guide in the same format while the developer watches it work.
+## What it does
 
-## Run it locally
+- **Asks three questions first:** what the agent does (this sets the scopes), who connects (your own org or other companies), and where the callback is (localhost or hosted).
+- **Verdict for that use case:** difficulty, *your* first connection vs. *any user* can connect, your active hours, the provider's wait, cost, and the biggest blocker. Use-case chips and a comparison table show how the answer changes. For example, Gmail send-only is moderate (1–3 weeks), while reading the inbox is very hard (6–12 weeks plus a yearly security assessment).
+- **One next action, then the path.** Each step is marked 🤖 agent can do · 🤝 agent drafts, you submit · 👤 you must do · ⏳ provider decides.
+- **Submission pack:** scope justifications, a demo-video shot list, a support email draft, and the values for your Composio auth config.
+- **Evidence on every claim**, labelled Tested / Official / Community report / Inferred / Unknown with dates. Quotes are checked against the live page by code. Unknowns become **exact questions to ask the provider**.
+- **Live research for any app** (free Groq models). You watch it search, check quotes and probe the provider's OAuth endpoints. It asks when a name is ambiguous and stops early if the app doesn't use OAuth.
+- **Blocker mode:** paste a rejection email or OAuth error and get the likely cause, one next step and a reply draft.
+- **Sharing:** a link (live guides are compressed into the URL, so there's no database), Markdown, or print.
+
+Library: 9 apps across the difficulty range: GitHub, Notion, LinkedIn (easy) · HubSpot, Outlook, Slack (moderate) · Salesforce, Instagram (hard) · Gmail (very hard).
+
+## Setup
 
 ```bash
 npm install
-cp .env.example .env.local      # add GROQ_API_KEY (free) or ANTHROPIC_API_KEY to enable live generation
+cp .env.example .env.local      # add GROQ_API_KEY (free at console.groq.com) for live research and blocker mode
 npm start                       # http://localhost:3000
 ```
 
-The library works without a key. Live generation has two backends:
+The library works without a key. Optionally, `ANTHROPIC_API_KEY` (with `LLM_PROVIDER=anthropic`) switches live research to a deeper Claude agent.
 
-- **Groq, free (default when `GROQ_API_KEY` is set):** `openai/gpt-oss-120b` with Groq's built-in browser search. The free tier allows about 8K tokens per minute, so the pipeline is staged: research → a source check (we download every cited page and confirm the fact's numbers appear on it) → live probes → three small strict-JSON writing calls, paced under the limit. A run takes 2–4 minutes and uses about 35K tokens, so the free daily quota (200K) covers about 5 guides a day.
-- **Claude (when only `ANTHROPIC_API_KEY` is set, or `LLM_PROVIDER=anthropic`):** a single agentic loop with web search/fetch and the probes as tools. It gives deeper guides, takes 1–4 minutes and costs roughly $0.30–1.00 per run.
-
-Other scripts:
+**Deploy:** `npx vercel deploy --prod`, then set `GROQ_API_KEY` in the Vercel project. The static files are served as they are; `api/generate.js` (streams progress, up to 300s) and `api/blocker.js` are Node functions.
 
 | Command | What it does |
 |---|---|
-| `npm run probe` | Re-runs the live endpoint probes for library apps and writes `docs/probe-results.json` |
-| `npm run check` | Validates every `guides/*.json` against the schema, checks that evidence references resolve, and rebuilds `guides/index.json` |
-| `npm run generate -- "Calendly"` | Runs the live agent from the terminal and saves the guide to `docs/generated/` (add `--library` to save it to `guides/` for review) |
+| `npm run check` | Validates every guide against the schema and rebuilds `guides/index.json` |
+| `node scripts/verify-quotes.mjs` | Downloads every cited page and checks each quote is on it |
+| `node scripts/recheck.mjs` | Fingerprints every cited page; on later runs, flags pages that changed or lost a quote |
+| `node scripts/dcr-test.mjs` | Tests whether MCP servers' automatic client registration accepts a hosted callback |
+| `npm run probe` | Re-runs the live OAuth endpoint probes for library apps |
+| `npm run generate -- "Calendly"` | Runs the live pipeline from the terminal |
 
-## Deploy (Vercel)
+## How the live agent works
 
-`npx vercel deploy --prod`, then set `GROQ_API_KEY` (or `ANTHROPIC_API_KEY`) in the project's environment variables. Static files are served as-is. `api/generate.js` is a Node function with `maxDuration: 300` that streams NDJSON progress events.
+One agent and deterministic checks ([groq-agent.js](api/_lib/groq-agent.js)):
 
-## Layout
+1. **Resolve** the name, and ask if it's ambiguous.
+2. **Research** with browser search, for your use case. Every fact needs a source URL and an exact quote.
+3. **Check** by code: the quote must be on the cited page, or the fact is downgraded to Inferred. App-hosting sites that may be AI-generated guides are dropped.
+4. **Probe**: OAuth/OIDC/MCP discovery, the authorize endpoint with a fake client, the console page, and Composio's toolkit page (managed auth? redirect URI?).
+5. **Write** in four small strict-JSON parts, composing the verdict only from checked claims.
 
-```
-index.html, assets/        single-page UI (vanilla JS, no build step)
-api/generate.js            POST {app} -> streamed progress events, then the guide
-api/_lib/providers.js      picks the backend (Groq if GROQ_API_KEY, else Claude)
-api/_lib/groq-agent.js     free pipeline: research (browser_search) -> source check -> probes -> 3 strict-JSON writes
-api/_lib/agent.js          Claude agent: one tool loop (web search/fetch + live probes + submit_guide)
-api/_lib/probes.js         live checks: OAuth/OIDC discovery (incl. dynamic client registration), authorize-endpoint probe, URL check
-api/_lib/schema.js         the guide schema (zod): validates library files and agent output, and doubles as the agent's tool schema
-guides/*.json              curated library
-docs/method.md             approach, key decisions, verification results, limitations
-docs/probe-results.json    raw output of the live probes cited as "Tested" evidence
-scripts/                   probe, validate and generate CLIs
-```
+Protections on the live link: per-IP rate limits, a cache by app and use case (server 24h, browser 7 days), https-only fetching with private addresses blocked, and page text treated as data.
 
-## Key decisions (short version; the full reasoning is in [docs/method.md](docs/method.md))
+## Verification
 
-1. **Lead with two clocks, not a step list.** Almost every provider lets you connect your own account in minutes. The real question is how long until *any* user can, and that depends mostly on scopes.
-2. **A small library spread across the difficulty range (9 apps) plus a live agent**, instead of 100 shallow entries. One schema covers both, so scaling up is a pipeline and review problem.
-3. **Agents test what they can.** OIDC/OAuth discovery, dynamic client registration and authorize-endpoint probes are labelled "Tested". Everything else is labelled by source type, and what we couldn't verify is listed in the guide.
-4. **Show the agent/human boundary per step.** That tells developers what to delegate and what to schedule time for.
-5. **No database.** Library guides are static JSON. Live guides are shared by putting the compressed guide in the URL, and progress is saved in the browser.
-6. **Free by default, with the evidence checked by code, not the model.** On Groq's free tier, a weaker model with a small token budget makes more mistakes, so the server downloads every cited page and downgrades facts whose numbers aren't on it, or whose page doesn't exist. In testing this caught a made-up rate-limit page and a wrong token expiry for Calendly. The Claude backend is there for deeper research.
+- **Quote check (library):** 73 of 73 quotes found on their cited pages ([quote-check.json](docs/quote-check.json)).
+- **Library scorecard:** an independent checker took the 6 highest-stakes claims from each of Gmail, Slack, HubSpot, Outlook and Salesforce. **30 claims: 25 correct, 5 partly right, 0 wrong, 0 unsupported, plus 5 missed facts** (4 of them runtime rate limits). The partly-right claims were overstatements ("only"), costs resting on vendor sources, and a wait we called "undocumented" that Microsoft does document. All 10 items are now fixed in the guides ([scorecard-library.md](docs/scorecard-library.md)).
+- **Live agent scorecard:** two Calendly runs, every claim hand-checked. The 120b run had 0 wrong claims in 18 (9 correct, 4 partly, 5 unsupported). The run that fell back to the small 20b model had 4 wrong claims in 22. That check also showed our quote matcher was rejecting true facts written in Markdown; that is fixed, and Composio facts are now read by code ([scorecard-live.md](docs/scorecard-live.md)).
+- **Tested by us:** live OAuth probes for every library app ([probe-results.json](docs/probe-results.json)), plus real automatic-registration tests with our hosted callback. **Notion, Linear, Atlassian and Sentry MCP accepted it. Vercel and Intercom MCP rejected it but accepted localhost**, so "no app needed" breaks exactly when you ship ([dcr-results.json](docs/dcr-results.json)).
+
+## Key decisions
+
+1. **Use case before app.** The same app can be a same-day job or a three-month one depending on scopes and audience, so the verdict follows the developer's answers.
+2. **Two clocks and one next action** instead of a long step list.
+3. **Depth over breadth:** 9 well-checked guides plus a live agent, not 100 shallow ones. One schema covers both.
+4. **Checks by code, not by the model:** quote matching, Composio facts and endpoint probes. The free model is weaker, so the code checks carry more of the weight.
+5. **Be clear about unknowns:** conflicts are shown side by side (Google: 10 vs. 3–5 business days), and unknowns become provider questions.
+
+## Left out
+
+Accounts, a database, a polished landing page, numeric scores, and 100 shallow guides. **No provider review was submitted and no full OAuth flow was completed;** durations come from provider statements and community reports. The "930 BYO apps / 685 `_MCP`" list from the brief wasn't available to me, so I couldn't test that hypothesis on it.
+
+## Getting to 100 apps
+
+1. Generate drafts with the live pipeline, 10–20 a day on the free tier or more on paid models.
+2. Run `verify-quotes` and a human review of the verdict on each draft, then commit it to `guides/`.
+3. Run `recheck.mjs` daily (cron or GitHub Actions). It flags only the guides whose source pages changed or lost a quote, so review effort scales with policy changes, not with the number of apps.
+4. Run `dcr-test.mjs` over every MCP server in the list to sort out where "no app needed" holds for hosted agents.
 
 ## Limitations
 
-- No OAuth flow was completed and no provider review was submitted. Durations come from provider statements and community reports.
-- An independent fact-check covered 4 of the 9 library guides (20 claims: 14 confirmed, 5 partly correct and fixed, 1 unverifiable).
-- Live guides are unreviewed agent output and are labelled as such.
-- Rate limiting is best-effort and per instance. Shared links for live guides are about 10 KB.
+- Live guides are unreviewed agent output. On the free tier, quality drops when the large model's daily quota runs out (the guide says so).
+- Rate limits and the cache are per server instance (best-effort).
+- Shared links for live guides are about 10 KB; some chat apps truncate long links, so Markdown export is the fallback.
+- Provider policies change monthly; every guide shows the date it was checked.

@@ -12,7 +12,7 @@
     "time_to_production": "6-12 weeks to read mail; restricted review + CASA assessment, longer if it finds issues. Send-only (gmail.send): about 1-3 weeks; Google's own estimates for the sensitive review conflict (3-5 vs 10 business days)",
     "hands_on_effort": "1-2 days, plus remediation; 1-2 hours to test, 1-2 days to prepare verification (domain, privacy policy, demo video, justifications), more if the assessment finds issues",
     "approval_wait": "Several weeks, repeated yearly; brand check minutes to 2-3 business days. Sensitive: 3-10 business days (Google sources disagree). Restricted: about 6 weeks per Google's FAQ, including the assessment; re-assessed every 12 months",
-    "cost": "Lab fee for restricted scopes; Google charges nothing, but the assessment lab does: published prices in late 2026 ranged from about $675 (AL1) to $5,400-$9,000 (AL2) per year. Non-sensitive and sensitive scopes are free",
+    "cost": "Lab fee for restricted scopes; Google charges nothing, but the assessment lab does. Vendor-published prices vary widely (from a few hundred dollars for AL1 to several thousand for AL2; e.g. $3,000+ for AL2 at one lab), with revalidation every 12 months. Google publishes no fees. Non-sensitive and sensitive scopes are free",
     "decided_by": "Whether your agent needs to read or modify mail (restricted scopes) or only send mail (gmail.send, sensitive)",
     "biggest_blocker": "Restricted read scopes need an annual paid CASA assessment before public launch"
   },
@@ -334,7 +334,7 @@
   "gotchas": [
     {
       "title": "gmail.metadata and gmail.compose are restricted, not sensitive",
-      "detail": "Developers often assume headers-only or draft access avoids the heavy review. Only gmail.send (sensitive) and gmail.labels (non-sensitive) avoid restricted-scope verification.",
+      "detail": "Developers often assume headers-only or draft access avoids the heavy review. For mail access, gmail.send (sensitive) and gmail.labels (non-sensitive) avoid restricted-scope verification; the gmail.addons.current.* scopes used by Workspace add-ons are also non-restricted (an edge case for agents).",
       "severity": "blocker",
       "evidence": [
         "e4"
@@ -398,6 +398,14 @@
       "evidence": [
         "e23",
         "e9"
+      ]
+    },
+    {
+      "title": "Sending is capped per user by API quota",
+      "detail": "The Gmail API allows 6,000 quota units per minute per user per project, and messages.send costs 100 units, so about 60 sends a minute per user. Agents that send in bursts should queue.",
+      "severity": "info",
+      "evidence": [
+        "e28"
       ]
     }
   ],
@@ -727,6 +735,16 @@
       "finding": "Google says it assigns the level from risk factors (data types, user counts, internal risk indicators) but publishes no rule a developer can apply in advance, so the lab cost cannot be known before review.",
       "quote": "",
       "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e28",
+      "kind": "docs",
+      "title": "Gmail API usage limits",
+      "url": "https://developers.google.com/workspace/gmail/api/reference/quota",
+      "finding": "Per-user quota 6,000 units/minute; messages.send costs 100 units.",
+      "quote": "",
+      "quote_check": "",
+      "checked_at": "2026-12-22"
     }
   ],
   "uncertainties": [
@@ -744,7 +762,7 @@
   "meta": {
     "generated_by": "library",
     "generated_at": "2026-12-22",
-    "verification": "Steps and limits checked against Google developer docs and Cloud Help pages (scopes, verification, audience, refresh tokens) and Composio's Gmail toolkit and auth-config docs on 2026-12-22; discovery, authorize and console endpoints probed live the same day. CASA pricing is from third-party sources only. Independent fact-check on 2026-12-22 (5 high-stakes claims re-checked against primary sources): 3 confirmed, 1 partly correct (add-on scopes also avoid restricted review), 1 unverifiable: CASA lab prices come only from a vendor blog, and Google itself says only 'several weeks'."
+    "verification": "Steps and limits checked against Google developer docs and Cloud Help pages (scopes, verification, audience, refresh tokens) and Composio's Gmail toolkit and auth-config docs on 2026-12-22; discovery, authorize and console endpoints probed live the same day. CASA pricing is from third-party sources only. Independent fact-check on 2026-12-22 (5 high-stakes claims re-checked against primary sources): 3 confirmed, 1 partly correct (add-on scopes also avoid restricted review), 1 unverifiable: CASA lab prices come only from a vendor blog, and Google itself says only 'several weeks'. Scorecard corrections applied 2026-12-22 (see docs/scorecard-library.md)."
   },
   "use_cases": [
     {

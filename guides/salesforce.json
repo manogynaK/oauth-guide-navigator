@@ -12,7 +12,7 @@
     "time_to_production": "Same day inside your own org; days to weeks for customer orgs (packaging, then each customer admin installs); add weeks for the AppExchange security review only if you list publicly",
     "hands_on_effort": "1-2 hours for a single org; 1-3 days to set up 2GP packaging and the customer install flow",
     "approval_wait": "None from Salesforce for private distribution. Each customer org's admin must install or approve the app. AppExchange security review (weeks) applies only to a listing",
-    "cost": "Free to build (Developer Edition). Customers need an API-enabled edition (Enterprise, Unlimited, Performance or Developer; Professional only with a paid API add-on). The AppExchange security review fee for paid listings was $999 per attempt in partner material we could not date",
+    "cost": "Free to build (Developer Edition). Customers need an API-enabled edition (Enterprise, Unlimited, Performance or Developer). Professional/Group need a paid API add-on, unless your app passed security review and Salesforce allowlists it for REST API access. The AppExchange security review fee for paid listings is not published in current docs (older partner material said $999 per attempt)",
     "decided_by": "Whether your users are in your own Salesforce org or in other companies' orgs",
     "biggest_blocker": "Customer orgs: packaging plus every customer admin must install"
   },
@@ -259,7 +259,7 @@
   "limits_before_approval": [
     "A Local External Client App works only in the org where it was created",
     "New Connected Apps can't be created by default since Spring '26 (except through package installation). Existing ones keep working",
-    "Refresh tokens expire after 30 days idle and rotate on use (production enforcement began November 2026)",
+    "Refresh tokens expire after 30 days idle (Trailhead, Winter '27). Refresh-token rotation is a per-app setting partners were asked to enable by 2026-05-11; production enforcement dates come only from third-party blogs",
     "Orgs on editions without API access (e.g. Professional without the add-on) can't use the API at all",
     "A new External Client App can take up to 30 minutes to become usable",
     "The username-password flow stops working on February 20, 2027, and the device flow is restricted to local apps with a localhost callback from November 30, 2026"
@@ -325,6 +325,14 @@
       "severity": "warning",
       "evidence": [
         "e18"
+      ]
+    },
+    {
+      "title": "API calls come out of the customer's shared daily allowance",
+      "detail": "Every integration in an org draws on one org-wide daily API request allowance (Enterprise: 100,000 plus 1,000 per licence; Developer Edition: 15,000). A busy agent can starve the customer's other integrations.",
+      "severity": "warning",
+      "evidence": [
+        "e27"
       ]
     }
   ],
@@ -643,6 +651,16 @@
       "finding": "Composio's docs describe the 'app must be installed into org' error but do not say whether the managed app is pre-installed anywhere; assume each customer admin must approve it.",
       "quote": "",
       "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e27",
+      "kind": "docs",
+      "title": "Salesforce API request limits and allocations",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.salesforce_app_limits_cheatsheet.meta/salesforce_app_limits_cheatsheet/salesforce_app_limits_platform_api.htm",
+      "finding": "Org-wide daily API request allocation: Enterprise 100,000 + 1,000 per licence; Developer Edition 15,000.",
+      "quote": "",
+      "quote_check": "",
+      "checked_at": "2026-12-22"
     }
   ],
   "uncertainties": [
@@ -659,7 +677,7 @@
   "meta": {
     "generated_by": "library",
     "generated_at": "2026-12-22",
-    "verification": "Probed login.salesforce.com discovery (found the registration_endpoint, S256 PKCE) and the authorize endpoint (fake client_id gave HTTP 400 invalid_client_id). Read Salesforce Trailhead and blog material on Spring '26 and Winter '27 changes and External Client App distribution, plus Composio docs and community reports on cross-org and uninstalled-app errors. No org or app was created."
+    "verification": "Probed login.salesforce.com discovery (found the registration_endpoint, S256 PKCE) and the authorize endpoint (fake client_id gave HTTP 400 invalid_client_id). Read Salesforce Trailhead and blog material on Spring '26 and Winter '27 changes and External Client App distribution, plus Composio docs and community reports on cross-org and uninstalled-app errors. No org or app was created. Scorecard corrections applied 2026-12-22 (see docs/scorecard-library.md)."
   },
   "use_cases": [
     {
@@ -730,7 +748,7 @@
         "time_to_first_connection": "1-3 days; same as private packaging",
         "time_to_production": "2-3 months; 4-6 week review per attempt",
         "approval_wait": "4-6 weeks per attempt; Salesforce estimate",
-        "cost": "Fee per attempt for paid apps; amount unpublished",
+        "cost": "Fee per attempt for paid apps; current amount unpublished (older material: $999)",
         "biggest_blocker": "Security review of package and every endpoint"
       },
       "what_changes": "Adds the partner program and AppExchange Security Review (scans, test credentials, endpoint testing) on top of private packaging. Customers still install the package in their org.",
