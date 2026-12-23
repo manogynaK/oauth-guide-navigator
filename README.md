@@ -1,6 +1,6 @@
 # OAuth Guide Navigator
 
-**Live:** _add deployment URL_ · **How we know (method + verification):** [docs/method.md](docs/method.md)
+**Live:** https://oauth-guide-navigator.vercel.app · **How we know (method + verification):** [docs/method.md](docs/method.md)
 
 A developer building an AI agent looks up an app (for example Gmail, Slack or a tool you've never heard of) and gets back:
 
