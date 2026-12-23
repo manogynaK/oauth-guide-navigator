@@ -137,7 +137,7 @@
     },
     {
       "name": "Work in other organizations",
-      "duration": "1-3 hours hands-on; partner business verification: undocumented, plan days; customer admin consent outside your control",
+      "duration": "1-3 hours hands-on; partner business verification: usually 3-5 business days (Microsoft); customer admin consent outside your control",
       "gate": "Users in other tenants can consent (where their policies allow verified publishers), and admins can grant tenant-wide consent",
       "steps": [
         {
@@ -652,7 +652,7 @@
     }
   ],
   "uncertainties": [
-    "How long Microsoft AI Cloud Partner Program business verification takes for a new company; not documented on the pages we checked",
+    "Microsoft says partner business verification takes 3-5 business days in most cases; how often it needs extra documents for a new company is not published",
     "What share of enterprise tenants block user consent to unverified apps; it varies per tenant",
     "The 2025 Microsoft-managed consent policy details come from a third-party report of MC1097272; we did not find the Microsoft primary source, and it reportedly covers files/sites, not mail",
     "Whether the Composio auth config form shows the v1 or v3 callback by default for Outlook today; docs show both",
@@ -708,7 +708,7 @@
         "difficulty": "moderate",
         "time_to_first_connection": "15-30 min",
         "time_to_production": "Same day to days; publisher verification first",
-        "approval_wait": "None from Microsoft; partner verification time undocumented",
+        "approval_wait": "None from Microsoft; partner verification usually 3-5 business days",
         "cost": "Free",
         "biggest_blocker": "Publisher verification needs a partner account"
       },
