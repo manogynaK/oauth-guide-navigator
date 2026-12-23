@@ -1,0 +1,6 @@
+{
+  "functions": { "api/generate.js": { "maxDuration": 300 } },
+  "headers": [
+    { "source": "/guides/(.*)", "headers": [{ "key": "cache-control", "value": "public, max-age=300" }] }
+  ]
+}

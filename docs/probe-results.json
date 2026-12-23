@@ -1,0 +1,774 @@
+{
+  "run_at": "2026-12-22T12:03:31.724Z",
+  "apps": {
+    "github": {
+      "discovery": [
+        {
+          "checked": [
+            {
+              "url": "https://github.com/.well-known/openid-configuration",
+              "status": 404
+            },
+            {
+              "url": "https://github.com/.well-known/oauth-authorization-server",
+              "status": 404
+            },
+            {
+              "url": "https://github.com/.well-known/oauth-protected-resource",
+              "status": 404
+            }
+          ],
+          "found": [],
+          "registration_endpoint": null,
+          "supports_dynamic_client_registration": false,
+          "pkce_methods": null,
+          "grant_types": null,
+          "scopes_supported_count": null,
+          "scopes_sample": null
+        }
+      ],
+      "authorize_probe": {
+        "url": "https://github.com/login/oauth/authorize",
+        "scope": "repo",
+        "reachable": true,
+        "final_status": 200,
+        "hops": [
+          "302 github.com/login/oauth/authorize",
+          "200 github.com/login"
+        ],
+        "error_params": {},
+        "error_text": null,
+        "page_title": "Sign in to GitHub · GitHub",
+        "ms": 955,
+        "rejected_fake_client": false,
+        "interpretation": "Endpoint is live but showed a sign-in page first; it did not reveal whether it validates the client before login."
+      },
+      "pages": [
+        {
+          "url": "https://github.com/settings/applications/new",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fsettings%2Fapplications%2Fnew",
+          "redirected": true,
+          "behind_login": true,
+          "title": "Sign in to GitHub · GitHub",
+          "snippet": "Sign in to GitHub · GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert Sign in to GitHu",
+          "ms": 975
+        },
+        {
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+          "redirected": false,
+          "behind_login": false,
+          "title": "Authorizing OAuth apps - GitHub Docs",
+          "snippet": "Authorizing OAuth apps - GitHub Docs Skip to main content Skip to content GitHub Docs Search or ask Copilot / Menu Collapse sidebar Expand sidebar Home Apps OAuth apps Building OAuth apps Authorizing OAuth apps Apps Overview Using GitHub Apps About using apps Install from Marketplace for user Instal",
+          "ms": 415
+        }
+      ]
+    },
+    "notion": {
+      "discovery": [
+        {
+          "checked": [
+            {
+              "url": "https://api.notion.com/.well-known/openid-configuration",
+              "status": 400
+            },
+            {
+              "url": "https://api.notion.com/.well-known/oauth-authorization-server",
+              "status": 400
+            },
+            {
+              "url": "https://api.notion.com/.well-known/oauth-protected-resource",
+              "status": 400
+            }
+          ],
+          "found": [],
+          "registration_endpoint": null,
+          "supports_dynamic_client_registration": false,
+          "pkce_methods": null,
+          "grant_types": null,
+          "scopes_supported_count": null,
+          "scopes_sample": null
+        },
+        {
+          "checked": [
+            {
+              "url": "https://mcp.notion.com/.well-known/openid-configuration",
+              "status": 404
+            },
+            {
+              "url": "https://mcp.notion.com/.well-known/oauth-authorization-server",
+              "status": 200
+            },
+            {
+              "url": "https://mcp.notion.com/.well-known/oauth-protected-resource",
+              "status": 200
+            }
+          ],
+          "found": [
+            "https://mcp.notion.com/.well-known/oauth-authorization-server",
+            "https://mcp.notion.com/.well-known/oauth-protected-resource"
+          ],
+          "issuer": "https://mcp.notion.com",
+          "authorization_endpoint": "https://mcp.notion.com/authorize",
+          "token_endpoint": "https://mcp.notion.com/token",
+          "registration_endpoint": "https://mcp.notion.com/register",
+          "supports_dynamic_client_registration": true,
+          "authorization_servers": [
+            "https://mcp.notion.com"
+          ],
+          "pkce_methods": [
+            "S256"
+          ],
+          "grant_types": [
+            "authorization_code",
+            "refresh_token",
+            "urn:ietf:params:oauth:grant-type:jwt-bearer"
+          ],
+          "scopes_supported_count": 1,
+          "scopes_sample": [
+            "default"
+          ]
+        }
+      ],
+      "authorize_probe": {
+        "url": "https://api.notion.com/v1/oauth/authorize",
+        "scope": "",
+        "reachable": true,
+        "final_status": 200,
+        "hops": [
+          "302 api.notion.com/v1/oauth/authorize",
+          "200 app.notion.com/install-integration"
+        ],
+        "error_params": {},
+        "error_text": null,
+        "page_title": "Notion",
+        "ms": 1208,
+        "rejected_fake_client": false,
+        "interpretation": "Endpoint is live and returned a page without an explicit client error (may validate the client client-side or after login)."
+      },
+      "pages": [
+        {
+          "url": "https://www.notion.so/profile/integrations",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://app.notion.com/profile/integrations?__dm_a=1",
+          "redirected": true,
+          "behind_login": false,
+          "title": "Notion",
+          "snippet": "Notion JavaScript must be enabled in order to use Notion. Please enable JavaScript to continue.",
+          "ms": 376
+        },
+        {
+          "url": "https://developers.notion.com/docs/authorization",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://developers.notion.com/guides/authorization/overview",
+          "redirected": true,
+          "behind_login": false,
+          "title": "Notion API authorization",
+          "snippet": "Notion API authorization Documentation Index Fetch the complete documentation index at: /llms.txt Use this file to discover all available pages before exploring further. Skip to main content Assistant Responses are generated using AI and may contain mistakes. Notion Docs home page Search... ⌘ K Ask ",
+          "ms": 780
+        }
+      ]
+    },
+    "slack": {
+      "discovery": [
+        {
+          "checked": [
+            {
+              "url": "https://slack.com/.well-known/openid-configuration",
+              "status": 200
+            },
+            {
+              "url": "https://slack.com/.well-known/oauth-authorization-server",
+              "status": 404
+            },
+            {
+              "url": "https://slack.com/.well-known/oauth-protected-resource",
+              "status": 404
+            }
+          ],
+          "found": [
+            "https://slack.com/.well-known/openid-configuration"
+          ],
+          "issuer": "https://slack.com",
+          "authorization_endpoint": "https://slack.com/openid/connect/authorize",
+          "token_endpoint": "https://slack.com/api/openid.connect.token",
+          "registration_endpoint": null,
+          "supports_dynamic_client_registration": false,
+          "pkce_methods": null,
+          "grant_types": [
+            "authorization_code"
+          ],
+          "scopes_supported_count": 3,
+          "scopes_sample": [
+            "openid",
+            "profile",
+            "email"
+          ]
+        }
+      ],
+      "authorize_probe": {
+        "url": "https://slack.com/oauth/v2/authorize",
+        "scope": "chat:write",
+        "reachable": true,
+        "final_status": 200,
+        "hops": [
+          "200 slack.com/oauth/v2/authorize"
+        ],
+        "error_params": {},
+        "error_text": null,
+        "page_title": "",
+        "ms": 800,
+        "rejected_fake_client": false,
+        "interpretation": "Endpoint is live and returned a page without an explicit client error (may validate the client client-side or after login)."
+      },
+      "pages": [
+        {
+          "url": "https://api.slack.com/apps",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://api.slack.com/apps",
+          "redirected": false,
+          "behind_login": false,
+          "title": "Slack API: Applications | Slack",
+          "snippet": "Slack API: Applications | Slack Go to Slack Changelog Documentation Tutorials Success! Changelog Documentation Tutorials Go to Slack Your Apps You'll need to sign in to your Slack account to create an application. Don't see an app you're looking for? Sign in to another workspace . Using Slack Produc",
+          "ms": 484
+        },
+        {
+          "url": "https://api.slack.com/authentication/oauth-v2",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "redirected": true,
+          "behind_login": false,
+          "title": "Installing via OAuth authorization code flow | Slack Developer Docs",
+          "snippet": "Installing via OAuth authorization code flow | Slack Developer Docs guide Skip to main content Guides Reference Samples Tools Changelog Dev Program MANAGE APPS Start here Quickstart Build with AI tools Slack MCP and Skills Plugin Prompt library Platform overview Plan Design Slack APIs Security best ",
+          "ms": 2093
+        }
+      ]
+    },
+    "gmail": {
+      "discovery": [
+        {
+          "checked": [
+            {
+              "url": "https://accounts.google.com/.well-known/openid-configuration",
+              "status": 200
+            },
+            {
+              "url": "https://accounts.google.com/.well-known/oauth-authorization-server",
+              "status": 200
+            },
+            {
+              "url": "https://accounts.google.com/.well-known/oauth-protected-resource",
+              "status": 404
+            }
+          ],
+          "found": [
+            "https://accounts.google.com/.well-known/openid-configuration",
+            "https://accounts.google.com/.well-known/oauth-authorization-server"
+          ],
+          "issuer": "https://accounts.google.com",
+          "authorization_endpoint": "https://accounts.google.com/o/oauth2/v2/auth",
+          "token_endpoint": "https://oauth2.googleapis.com/token",
+          "registration_endpoint": null,
+          "supports_dynamic_client_registration": false,
+          "pkce_methods": [
+            "plain",
+            "S256"
+          ],
+          "grant_types": [
+            "authorization_code",
+            "refresh_token",
+            "urn:ietf:params:oauth:grant-type:device_code",
+            "urn:ietf:params:oauth:grant-type:jwt-bearer"
+          ],
+          "scopes_supported_count": 3,
+          "scopes_sample": [
+            "openid",
+            "email",
+            "profile"
+          ]
+        }
+      ],
+      "authorize_probe": {
+        "url": "https://accounts.google.com/o/oauth2/v2/auth",
+        "scope": "https://www.googleapis.com/auth/gmail.readonly",
+        "reachable": true,
+        "final_status": 200,
+        "hops": [
+          "302 accounts.google.com/o/oauth2/v2/auth",
+          "302 accounts.google.com/signin/oauth/error",
+          "200 accounts.google.com/signin/oauth/error"
+        ],
+        "error_params": {
+          "authError": "Cg5pbnZhbGlkX2NsaWVudBIfVGhlIE9BdXRoIGNsaWVudCB3YXMgbm90IGZvdW5kLiCRAw",
+          "authError_decoded": "invalid_client | The OAuth client was not found. "
+        },
+        "error_text": null,
+        "page_title": "",
+        "ms": 658,
+        "rejected_fake_client": true,
+        "interpretation": "Endpoint is live and explicitly rejected the fake client_id."
+      },
+      "pages": [
+        {
+          "url": "https://console.cloud.google.com/auth/overview",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://console.cloud.google.com/auth/overview&followup=https://console.cloud.google.com/auth/overview&osid=1&passive=1209600&service=cloudconsole&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S1177112709:1797941016810556",
+          "redirected": true,
+          "behind_login": true,
+          "title": "",
+          "snippet": ".VfPpkd-dgl2Hf-ppHlrf-sM5MNb{display:inline}.GY1Nfe{display:-webkit-inline-box;display:-webkit-inline-flex;display:inline-flex;place-content:center;place-items:center}html[dir=rtl] .giSqbe{-webkit-transform:scaleX(-1);-ms-transform:scaleX(-1);transform:scaleX(-1)}.EfWJr{font-variation-settings:\"FILL",
+          "ms": 556
+        },
+        {
+          "url": "https://support.google.com/cloud/answer/13464321",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://support.google.com/cloud/answer/13464321",
+          "redirected": false,
+          "behind_login": false,
+          "title": "Verification requirements - Google Cloud Platform Console Help",
+          "snippet": "Verification requirements - Google Cloud Platform Console Help .gb_Xb{font:13px/27px Roboto,Arial,sans-serif;z-index:986}@-webkit-keyframes gb__a{0%{opacity:0}50%{opacity:1}}@keyframes gb__a{0%{opacity:0}50%{opacity:1}}.gb_6{display:none}.gb_4{-webkit-background-size:32px 32px;background-size:32px 3",
+          "ms": 403
+        }
+      ]
+    },
+    "microsoft-outlook": {
+      "discovery": [
+        {
+          "checked": [
+            {
+              "url": "https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration",
+              "status": 200
+            },
+            {
+              "url": "https://login.microsoftonline.com/.well-known/oauth-authorization-server/common/v2.0",
+              "status": 404
+            },
+            {
+              "url": "https://login.microsoftonline.com/.well-known/oauth-protected-resource/common/v2.0",
+              "status": 404
+            },
+            {
+              "url": "https://login.microsoftonline.com/.well-known/openid-configuration",
+              "status": 404
+            },
+            {
+              "url": "https://login.microsoftonline.com/.well-known/oauth-authorization-server",
+              "status": 404
+            }
+          ],
+          "found": [
+            "https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration"
+          ],
+          "issuer": "https://login.microsoftonline.com/{tenantid}/v2.0",
+          "authorization_endpoint": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+          "token_endpoint": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+          "registration_endpoint": null,
+          "supports_dynamic_client_registration": false,
+          "pkce_methods": null,
+          "grant_types": null,
+          "scopes_supported_count": 4,
+          "scopes_sample": [
+            "openid",
+            "profile",
+            "email",
+            "offline_access"
+          ]
+        }
+      ],
+      "authorize_probe": {
+        "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+        "scope": "offline_access Mail.Read",
+        "reachable": true,
+        "final_status": 200,
+        "hops": [
+          "200 login.microsoftonline.com/common/oauth2/v2.0/authorize"
+        ],
+        "error_params": {},
+        "error_text": null,
+        "page_title": "Sign in to your account",
+        "ms": 306,
+        "rejected_fake_client": false,
+        "interpretation": "Endpoint is live but showed a sign-in page first; it did not reveal whether it validates the client before login."
+      },
+      "pages": [
+        {
+          "url": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade",
+          "redirected": false,
+          "behind_login": false,
+          "title": "Microsoft Entra admin center",
+          "snippet": "Microsoft Entra admin center",
+          "ms": 192
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+          "redirected": false,
+          "behind_login": false,
+          "title": "Publisher verification overview - Microsoft identity platform | Microsoft Learn",
+          "snippet": "Publisher verification overview - Microsoft identity platform | Microsoft Learn Skip to main content Skip to Ask Learn chat experience This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Download Microsoft ",
+          "ms": 232
+        }
+      ]
+    },
+    "hubspot": {
+      "discovery": [
+        {
+          "checked": [
+            {
+              "url": "https://app.hubspot.com/.well-known/openid-configuration",
+              "status": 404
+            },
+            {
+              "url": "https://app.hubspot.com/.well-known/oauth-authorization-server",
+              "status": 200
+            },
+            {
+              "url": "https://app.hubspot.com/.well-known/oauth-protected-resource",
+              "status": 404
+            }
+          ],
+          "found": [
+            "https://app.hubspot.com/.well-known/oauth-authorization-server"
+          ],
+          "issuer": "https://app.hubspot.com",
+          "authorization_endpoint": "https://app.hubspot.com/oauth/authorize",
+          "token_endpoint": "https://api.hubapi.com/oauth/v1/token",
+          "registration_endpoint": null,
+          "supports_dynamic_client_registration": false,
+          "pkce_methods": [
+            "S256"
+          ],
+          "grant_types": null,
+          "scopes_supported_count": null,
+          "scopes_sample": null
+        },
+        {
+          "checked": [
+            {
+              "url": "https://mcp.hubspot.com/.well-known/openid-configuration",
+              "status": 404
+            },
+            {
+              "url": "https://mcp.hubspot.com/.well-known/oauth-authorization-server",
+              "status": 200
+            },
+            {
+              "url": "https://mcp.hubspot.com/.well-known/oauth-protected-resource",
+              "status": 200
+            }
+          ],
+          "found": [
+            "https://mcp.hubspot.com/.well-known/oauth-authorization-server",
+            "https://mcp.hubspot.com/.well-known/oauth-protected-resource"
+          ],
+          "issuer": "https://mcp.hubspot.com",
+          "authorization_endpoint": "https://mcp.hubspot.com/oauth/authorize/user",
+          "token_endpoint": "https://mcp.hubspot.com/oauth/v3/token",
+          "registration_endpoint": null,
+          "supports_dynamic_client_registration": false,
+          "authorization_servers": [
+            "https://mcp.hubspot.com"
+          ],
+          "pkce_methods": [
+            "S256"
+          ],
+          "grant_types": [
+            "authorization_code",
+            "refresh_token",
+            "client_credentials",
+            "urn:ietf:params:oauth:grant-type:jwt-bearer"
+          ],
+          "scopes_supported_count": 0,
+          "scopes_sample": []
+        }
+      ],
+      "authorize_probe": {
+        "url": "https://app.hubspot.com/oauth/authorize",
+        "scope": "crm.objects.contacts.read",
+        "reachable": true,
+        "final_status": 200,
+        "hops": [
+          "200 app.hubspot.com/oauth/authorize"
+        ],
+        "error_params": {},
+        "error_text": null,
+        "page_title": "HubSpot OAuth",
+        "ms": 453,
+        "rejected_fake_client": false,
+        "interpretation": "Endpoint is live and returned a page without an explicit client error (may validate the client client-side or after login)."
+      },
+      "pages": [
+        {
+          "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/oauth-quickstart-guide",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/oauth-quickstart-guide",
+          "redirected": false,
+          "behind_login": false,
+          "title": "OAuth Quickstart Guide - HubSpot docs",
+          "snippet": "OAuth Quickstart Guide - HubSpot docs Documentation Index Fetch the complete documentation index at: /docs/llms.txt Use this file to discover all available pages before exploring further. Skip to main content Assistant Responses are generated using AI and may contain mistakes. HubSpot docs home page",
+          "ms": 307
+        }
+      ]
+    },
+    "linkedin": {
+      "discovery": [
+        {
+          "checked": [
+            {
+              "url": "https://www.linkedin.com/oauth/.well-known/openid-configuration",
+              "status": 200
+            },
+            {
+              "url": "https://www.linkedin.com/.well-known/oauth-authorization-server/oauth",
+              "status": 404
+            },
+            {
+              "url": "https://www.linkedin.com/.well-known/oauth-protected-resource/oauth",
+              "status": 404
+            },
+            {
+              "url": "https://www.linkedin.com/.well-known/openid-configuration",
+              "status": 404
+            },
+            {
+              "url": "https://www.linkedin.com/.well-known/oauth-authorization-server",
+              "status": 404
+            }
+          ],
+          "found": [
+            "https://www.linkedin.com/oauth/.well-known/openid-configuration"
+          ],
+          "issuer": "https://www.linkedin.com/oauth",
+          "authorization_endpoint": "https://www.linkedin.com/oauth/v2/authorization",
+          "token_endpoint": "https://www.linkedin.com/oauth/v2/accessToken",
+          "registration_endpoint": null,
+          "supports_dynamic_client_registration": false,
+          "pkce_methods": null,
+          "grant_types": null,
+          "scopes_supported_count": 3,
+          "scopes_sample": [
+            "openid",
+            "profile",
+            "email"
+          ]
+        }
+      ],
+      "authorize_probe": {
+        "url": "https://www.linkedin.com/oauth/v2/authorization",
+        "scope": "openid profile w_member_social",
+        "reachable": true,
+        "final_status": 200,
+        "hops": [
+          "200 www.linkedin.com/oauth/v2/authorization"
+        ],
+        "error_params": {},
+        "error_text": "client_id is invalid &quot;oauth-guide-probe-invalid-client&quot;",
+        "page_title": "Authorize | LinkedIn",
+        "ms": 383,
+        "rejected_fake_client": true,
+        "interpretation": "Endpoint is live and explicitly rejected the fake client_id."
+      },
+      "pages": [
+        {
+          "url": "https://www.linkedin.com/developers/apps/new",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://www.linkedin.com/developers/apps/new",
+          "redirected": false,
+          "behind_login": false,
+          "title": "Developers | LinkedIn",
+          "snippet": "Developers | LinkedIn <meta name=\"spark/hash-includes\" content=\"{&quot;hue-web-icons/assets/images/app-icons/admin-center-medium.svg&quot;:&quot;https://static.licdn.com/aero-v1/sc/h/50cimmf1hy1k8c0nl8fuvcs8j&quot;,&quot;hue-web-icons/assets/images/app-icons/admin-center-small.svg&quot;:&quot;https:",
+          "ms": 435
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+          "redirected": false,
+          "behind_login": false,
+          "title": "Getting Access to LinkedIn APIs - LinkedIn | Microsoft Learn",
+          "snippet": "Getting Access to LinkedIn APIs - LinkedIn | Microsoft Learn Skip to main content Skip to Ask Learn chat experience This browser is no longer supported. Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support. Download Microsoft Edge More info abou",
+          "ms": 411
+        }
+      ]
+    },
+    "salesforce": {
+      "discovery": [
+        {
+          "checked": [
+            {
+              "url": "https://login.salesforce.com/.well-known/openid-configuration",
+              "status": 200
+            },
+            {
+              "url": "https://login.salesforce.com/.well-known/oauth-authorization-server",
+              "status": 404
+            },
+            {
+              "url": "https://login.salesforce.com/.well-known/oauth-protected-resource",
+              "status": 404
+            }
+          ],
+          "found": [
+            "https://login.salesforce.com/.well-known/openid-configuration"
+          ],
+          "issuer": "https://login.salesforce.com",
+          "authorization_endpoint": "https://login.salesforce.com/services/oauth2/authorize",
+          "token_endpoint": "https://login.salesforce.com/services/oauth2/token",
+          "registration_endpoint": "https://login.salesforce.com/services/oauth2/register",
+          "supports_dynamic_client_registration": true,
+          "pkce_methods": [
+            "S256"
+          ],
+          "grant_types": [
+            "authorization_code",
+            "refresh_token"
+          ],
+          "scopes_supported_count": 39,
+          "scopes_sample": [
+            "cdp_ingest_api",
+            "custom_permissions",
+            "cdp_segment_api",
+            "content",
+            "cdp_api",
+            "chatbot_api",
+            "cdp_identityresolution_api",
+            "interaction_api",
+            "wave_api",
+            "web",
+            "cdp_calculated_insight_api",
+            "einstein_gpt_api",
+            "offline_access",
+            "id",
+            "api",
+            "data_cloud_user_claims",
+            "eclair_api",
+            "email",
+            "pardot_api",
+            "lightning",
+            "visualforce",
+            "cdp_query_api",
+            "sfap_api",
+            "address",
+            "openid"
+          ]
+        }
+      ],
+      "authorize_probe": {
+        "url": "https://login.salesforce.com/services/oauth2/authorize",
+        "scope": "api refresh_token",
+        "reachable": true,
+        "final_status": 400,
+        "hops": [
+          "400 login.salesforce.com/services/oauth2/authorize"
+        ],
+        "error_params": {},
+        "error_text": "invalid_client_id&error_description=client%20identifier%20invalid",
+        "page_title": "",
+        "ms": 402,
+        "rejected_fake_client": true,
+        "interpretation": "Endpoint is live and explicitly rejected the fake client_id."
+      },
+      "pages": [
+        {
+          "url": "https://developer.salesforce.com/signup",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://developer.salesforce.com/signup",
+          "redirected": false,
+          "behind_login": false,
+          "title": "Developer Edition with Agentforce and Data 360 | Salesforce | Developer",
+          "snippet": "Developer Edition with Agentforce and Data 360 | Salesforce | Developer Oops, something went wrong. Please try again later.",
+          "ms": 126
+        }
+      ]
+    },
+    "instagram": {
+      "discovery": [
+        {
+          "checked": [
+            {
+              "url": "https://www.facebook.com/.well-known/openid-configuration",
+              "status": 200
+            },
+            {
+              "url": "https://www.facebook.com/.well-known/oauth-authorization-server",
+              "status": 404
+            },
+            {
+              "url": "https://www.facebook.com/.well-known/oauth-protected-resource",
+              "status": 404
+            }
+          ],
+          "found": [
+            "https://www.facebook.com/.well-known/openid-configuration"
+          ],
+          "issuer": "https://www.facebook.com",
+          "authorization_endpoint": "https://facebook.com/dialog/oauth/",
+          "registration_endpoint": null,
+          "supports_dynamic_client_registration": false,
+          "pkce_methods": null,
+          "grant_types": null,
+          "scopes_supported_count": null,
+          "scopes_sample": null
+        }
+      ],
+      "authorize_probe": {
+        "url": "https://www.facebook.com/v21.0/dialog/oauth",
+        "scope": "instagram_basic",
+        "reachable": true,
+        "final_status": 200,
+        "hops": [
+          "200 www.facebook.com/v21.0/dialog/oauth"
+        ],
+        "error_params": {},
+        "error_text": null,
+        "page_title": "Facebook",
+        "ms": 567,
+        "rejected_fake_client": false,
+        "interpretation": "Endpoint is live and returned a page without an explicit client error (may validate the client client-side or after login)."
+      },
+      "pages": [
+        {
+          "url": "https://developers.facebook.com/apps/",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://developers.facebook.com/apps/",
+          "redirected": false,
+          "behind_login": false,
+          "title": "Page Not Found - Meta for Developers",
+          "snippet": "Page Not Found - Meta for Developers -->",
+          "ms": 839
+        },
+        {
+          "url": "https://developers.facebook.com/docs/app-review",
+          "ok": true,
+          "status": 200,
+          "final_url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review",
+          "redirected": true,
+          "behind_login": false,
+          "title": "",
+          "snippet": "# App Review process - Responsible Platform Initiatives App Review is an important part of the [app development](https://developers.facebook.com/docs/apps) process. It enables Meta to verify that your app uses our products and APIs in an approved manner. If your app will be used by anyone without a ",
+          "ms": 1272
+        }
+      ]
+    }
+  }
+}

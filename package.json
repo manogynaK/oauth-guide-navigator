@@ -1,0 +1,21 @@
+{
+  "name": "oauth-guide-navigator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Look up an app, see how hard it is to get a production OAuth app approved, and follow a shareable guide. Unknown apps are researched live by an agent.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "probe": "node scripts/probe-library.mjs",
+    "generate": "node scripts/generate.mjs",
+    "check": "node scripts/validate-guides.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "zod": "^4.6.7"
+  }
+}

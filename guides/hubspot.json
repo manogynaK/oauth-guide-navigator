@@ -1,0 +1,500 @@
+{
+  "id": "hubspot",
+  "app": "HubSpot",
+  "provider": "HubSpot",
+  "website": "https://www.hubspot.com",
+  "category": "CRM",
+  "summary": "Building and testing a HubSpot OAuth app is self-serve in about an hour, but new apps must now be built as CLI-based projects on the developer platform (legacy public apps cannot be created since June 23, 2026). The deciding factor is scale: an unlisted marketplace-distribution app is capped at 25 customer installs until it passes Marketplace review, which itself needs 3 active installs from unaffiliated accounts.",
+  "verdict": {
+    "difficulty": "moderate",
+    "headline": "Self-serve for your first 25 customer accounts; beyond that you need a Marketplace listing and its review",
+    "time_to_first_connection": "30-60 min; CLI install, project upload, test-account install",
+    "time_to_production": "Same day, up to 25 installs; unlimited installs only after Marketplace approval (initial review within 10 business days, full feedback cycle up to 60 days)",
+    "hands_on_effort": "2-4 hours for a working unlisted app; plus 1-2 days for listing, setup docs and review fixes",
+    "approval_wait": "None up to 25 installs; Marketplace: initial review within 10 business days, up to 60 days from first feedback",
+    "cost": "Free; some scopes only work on the installing customer's paid HubSpot tier",
+    "decided_by": "Whether you will have more than 25 customer accounts connected (the unlisted install cap)"
+  },
+  "own_app": {
+    "managed_option": "Yes. Composio's HubSpot toolkit lists Composio-managed OAuth. Its page notes the default Composio HubSpot app is still awaiting HubSpot approval, so users may see HubSpot's unverified-app warning, and with managed auth you can remove optional scopes but not add new ones.",
+    "when_you_need_your_own": "When you need scopes the managed app does not include, your own name on the consent screen, no shared unverified-app warning, or control over the app's install count and listing. Your own app is subject to the same 25-install cap until listed."
+  },
+  "prerequisites": [
+    {
+      "item": "A HubSpot developer account (free)",
+      "why": "Apps and their projects live in a developer account; developer test accounts are used for testing"
+    },
+    {
+      "item": "Node.js and HubSpot CLI v7.6.0 or later",
+      "why": "Apps on platform versions 2025.2 / 2026.03 are created and uploaded with the CLI (hs project create / upload)"
+    },
+    {
+      "item": "HTTPS callback URL (yours or Composio's)",
+      "why": "Redirect URLs must use HTTPS; only http://localhost is allowed for testing"
+    },
+    {
+      "item": "Live Terms of Service, Privacy Policy, setup docs and a support contact (Marketplace only)",
+      "why": "Required by the Marketplace listing requirements"
+    },
+    {
+      "item": "3 active installs in unaffiliated production accounts (Marketplace only)",
+      "why": "Minimum to submit a listing"
+    }
+  ],
+  "phases": [
+    {
+      "name": "Set up the developer account and CLI",
+      "duration": "15-20 min",
+      "gate": "CLI authenticated against your developer account",
+      "steps": [
+        {
+          "title": "Create or sign in to a developer account",
+          "detail": "Sign up for a free HubSpot developer account (or use an existing one) and optionally create a configurable developer test account for isolated testing.",
+          "owner": "you",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+          "evidence": [
+            "e5"
+          ]
+        },
+        {
+          "title": "Install and authenticate the CLI",
+          "detail": "Run npm install -g @hubspot/cli@latest (v7.6.0+), then hs account auth and paste the personal access key from the browser. The agent can run the commands; you have to approve the key in your account.",
+          "owner": "shared",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+          "evidence": [
+            "e5"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Create and configure the app project",
+      "duration": "20-40 min",
+      "gate": "App built on the developer platform with client ID and secret",
+      "steps": [
+        {
+          "title": "Scaffold the project",
+          "detail": "Run hs project create, choose App, distribution 'marketplace' (needed to go beyond 10 allowlisted accounts or list later) and auth 'oauth'. Features like cards or webhooks are optional.",
+          "owner": "agent",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+          "evidence": [
+            "e5",
+            "e6"
+          ]
+        },
+        {
+          "title": "Fill in app-hsmeta.json",
+          "detail": "Set a unique uid (do not change it after the first upload), name, redirectUrls (HTTPS, up to 20, http://localhost only for tests) and scopes. Keep requiredScopes minimal (Composio recommends just 'oauth') and put tool scopes in optionalScopes, because an installer who lacks a required scope's permission cannot install.",
+          "owner": "agent",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/app-configuration",
+          "evidence": [
+            "e6",
+            "e7",
+            "e10"
+          ]
+        },
+        {
+          "title": "Upload and copy credentials",
+          "detail": "Run hs project upload to build, then hs project open > your app > Auth tab and copy the Client ID and Client secret into your backend or Composio auth config.",
+          "owner": "shared",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+          "evidence": [
+            "e5"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Test with your own accounts",
+      "duration": "15-30 min",
+      "gate": "Works in your developer test accounts",
+      "steps": [
+        {
+          "title": "Install into a developer test account",
+          "detail": "Open the install URL (https://app.hubspot.com/oauth/authorize?client_id=...&scope=oauth&optional_scope=...&redirect_uri=...&state=...), pick the test account, review the scopes and click Connect app. Developer test accounts do not count toward install limits.",
+          "owner": "shared",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+          "evidence": [
+            "e8",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "title": "Exchange the code and handle 30-minute tokens",
+          "detail": "POST form-encoded grant_type=authorization_code to https://api.hubapi.com/oauth/v3/token; access tokens expire after 1800 seconds and each refresh returns a new refresh token. Store the new refresh token every time (Composio does this for you).",
+          "owner": "agent",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/oauth-quickstart-guide",
+          "evidence": [
+            "e4",
+            "e1"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Open it to customers (unlisted, up to 25 accounts)",
+      "duration": "10 min hands-on, no wait",
+      "gate": "Any HubSpot account can install via your link, up to 25 accounts",
+      "steps": [
+        {
+          "title": "Begin publishing and sign the AUP",
+          "detail": "On the app's Distribution tab click Begin publishing and sign the Acceptable Use Policy; until then it installs only in developer test accounts. You can close the listing panel and keep using the sample install URL.",
+          "owner": "you",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+          "evidence": [
+            "e8"
+          ]
+        },
+        {
+          "title": "Prepare customers for the unverified-app warning",
+          "detail": "Until HubSpot verifies the app, installers see a warning and must type 'I accept the risk'. Installers must be Super Admins or have Marketplace access plus permissions for each scope group requested. Put this in your onboarding docs.",
+          "owner": "agent",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+          "evidence": [
+            "e8"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Get listed on the HubSpot Marketplace",
+      "duration": "1-2 days hands-on; initial review within 10 business days, up to 60 days total",
+      "gate": "Unlimited installs, verified app, Marketplace listing",
+      "steps": [
+        {
+          "title": "Reach 3 active unaffiliated installs",
+          "detail": "Get at least three unique production HubSpot accounts, not affiliated with your organization, with successful app activity in the past 30 days. The 25-install cap leaves room to do this.",
+          "owner": "you",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+          "evidence": [
+            "e9"
+          ]
+        },
+        {
+          "title": "Prepare listing, docs and scope cleanup",
+          "detail": "Write public setup documentation for the HubSpot integration, listing copy and support contacts, link live Terms and Privacy Policy, and remove any scope the app does not use (all requested scopes must be used; OAuth must be the only auth method).",
+          "owner": "shared",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+          "evidence": [
+            "e9"
+          ]
+        },
+        {
+          "title": "Submit and respond to review",
+          "detail": "Submit the listing from your developer account. HubSpot's Ecosystem Quality team does an initial review within 10 business days; the full feedback process should take no more than 60 days from when feedback is shared. The 25-install cap lifts automatically on approval.",
+          "owner": "you",
+          "link": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+          "evidence": [
+            "e9",
+            "e2"
+          ]
+        }
+      ]
+    }
+  ],
+  "scopes": [
+    {
+      "scope": "oauth",
+      "purpose": "Basic OAuth access; Composio's recommended only required scope",
+      "tier": "basic",
+      "note": "Keep required scopes minimal so installs do not fail on user permissions"
+    },
+    {
+      "scope": "crm.objects.contacts.read / crm.objects.contacts.write",
+      "purpose": "Read and update contacts",
+      "tier": "basic",
+      "note": "Access is account-wide, not limited to the installing user's records"
+    },
+    {
+      "scope": "crm.objects.companies.read / crm.objects.deals.read",
+      "purpose": "Read companies and deals for agent context",
+      "tier": "basic",
+      "note": "Add .write variants only if the agent edits them"
+    },
+    {
+      "scope": "crm.objects.custom.read",
+      "purpose": "Read custom objects",
+      "tier": "paid",
+      "note": "Custom objects are Enterprise-only; HubSpot's docs suggest making it optional"
+    },
+    {
+      "scope": "automation.sequences.read",
+      "purpose": "Read sales sequences",
+      "tier": "paid",
+      "note": "Sales Hub or Service Hub Professional/Enterprise only"
+    }
+  ],
+  "review": {
+    "required": "No review to build, test or install in up to 25 customer accounts (marketplace distribution, unlisted) or 10 allowlisted accounts (private distribution). Review is required to list on the Marketplace, which is the only documented way to exceed 25 installs.",
+    "process": "Meet the minimums (3 active unaffiliated installs, live Terms/Privacy, support contact, public setup docs, OAuth-only), build the listing in your developer account and submit. HubSpot's Ecosystem Quality team reviews and sends feedback; approval lists the app, removes the unverified warning and lifts the install cap.",
+    "typical_wait": "Initial review within 10 business days; full review and feedback no more than 60 days from when feedback is shared",
+    "reviewers_check": [
+      "At least 3 active, unique, unaffiliated production installs in the past 30 days",
+      "Every requested scope is used; unused scopes removed",
+      "OAuth is the sole authorization method",
+      "Live Terms of Service and Privacy Policy URLs",
+      "Public, HubSpot-specific setup documentation and at least one support contact"
+    ]
+  },
+  "limits_before_approval": [
+    "Marketplace-distribution OAuth app before listing: up to 25 installs (developer test accounts not counted); enforced since September 22, 2025",
+    "Private-distribution OAuth app: up to 10 allowlisted accounts (100 for Solution Partners per the changelog)",
+    "Static-token app: 1 standard account at a time plus up to 10 developer test accounts",
+    "Installs show an unverified-app warning until HubSpot verifies the app",
+    "Before signing the AUP, installs work only in developer test accounts",
+    "Access tokens expire after 30 minutes regardless of approval status"
+  ],
+  "config": {
+    "authorize_url": "https://app.hubspot.com/oauth/authorize (params: client_id, scope, optional_scope, redirect_uri, state)",
+    "token_url": "https://api.hubapi.com/oauth/v3/token per the current quickstart (the provider's OAuth metadata still advertises https://api.hubapi.com/oauth/v1/token)",
+    "redirect_uri_rules": "At least 1 and at most 20 redirectUrls in app-hsmeta.json; must use HTTPS except http://localhost for testing; the redirect_uri you send must be one of them.",
+    "pkce": "Supported: HubSpot's OAuth metadata advertises S256. Not required for server-side apps in the quickstart. The HubSpot remote MCP server requires PKCE.",
+    "refresh_tokens": "Yes. Access tokens expire after 1800 seconds; POST grant_type=refresh_token to the token endpoint; the response includes a new refresh token.",
+    "dynamic_client_registration": "No. Neither app.hubspot.com nor mcp.hubspot.com advertises a registration_endpoint in our probe. Even the remote MCP server needs an MCP auth app created in your HubSpot account."
+  },
+  "gotchas": [
+    {
+      "title": "25-install cap until you are listed",
+      "detail": "Since September 22, 2025, marketplace-distribution apps created on or migrated to the developer platform stop at 25 installs until the Marketplace listing is approved. HubSpot community staff say there is no exception process. Start the listing work before you reach ~20 customers.",
+      "severity": "blocker",
+      "evidence": [
+        "e2",
+        "e8",
+        "e11"
+      ]
+    },
+    {
+      "title": "Legacy public apps can no longer be created",
+      "detail": "As of June 23, 2026, new apps must use the CLI-based developer platform (projects with app-hsmeta.json). Older tutorials that click 'Create app' in the developer UI and set scopes there are out of date.",
+      "severity": "warning",
+      "evidence": [
+        "e12",
+        "e5"
+      ]
+    },
+    {
+      "title": "Required scopes can block installs",
+      "detail": "The installing user must have access to every required scope, or installation fails. Make tool scopes optional (optional_scope) and keep required to 'oauth'. Composio's managed app also only lets you remove optional scopes, not add new ones.",
+      "severity": "warning",
+      "evidence": [
+        "e4",
+        "e7",
+        "e10"
+      ]
+    },
+    {
+      "title": "Composio scope lists must mirror the HubSpot app",
+      "detail": "Scopes in the Composio auth config's scopes must be Required or Conditionally required in HubSpot, and optional_scopes must be Optional in HubSpot. After changing scopes, reconnect existing accounts; they keep their original grants.",
+      "severity": "warning",
+      "evidence": [
+        "e10"
+      ]
+    },
+    {
+      "title": "Tokens are account-wide",
+      "detail": "Access tokens reflect the app's scopes, not the installing user's visibility: a contacts-read token can see all contacts in the account. Consider this when an agent acts for a single user.",
+      "severity": "info",
+      "evidence": [
+        "e4"
+      ]
+    },
+    {
+      "title": "Do not change the app uid after the first upload",
+      "detail": "Changing a uid makes the platform treat the component as new, which can break the existing app.",
+      "severity": "info",
+      "evidence": [
+        "e5"
+      ]
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "Install fails or the user cannot click Connect app",
+      "cause": "The installing user lacks Super Admin / Marketplace access or the permission behind a required (or conditionally required) scope, or the account's tier lacks the feature.",
+      "fix": "Move the scope to optionalScopes, or have a Super Admin install. Use optional scopes for tier-dependent features like custom objects."
+    },
+    {
+      "symptom": "Redirect URL mismatch error on the HubSpot authorize page",
+      "cause": "redirect_uri is not one of redirectUrls in app-hsmeta.json, or uses http on a non-localhost host.",
+      "fix": "Add the exact URL (for Composio, your auth config's oauth_redirect_uri) to redirectUrls and run hs project upload again."
+    },
+    {
+      "symptom": "New customers cannot install after about 25 accounts",
+      "cause": "The unlisted marketplace-distribution install cap.",
+      "fix": "Submit the Marketplace listing; uninstalling stale test or churned accounts may free slots (not confirmed in docs)."
+    },
+    {
+      "symptom": "401 errors about 30 minutes after connecting",
+      "cause": "The access token expired and was not refreshed, or an old refresh token was reused.",
+      "fix": "Refresh before expiry and persist the new refresh token from each response."
+    },
+    {
+      "symptom": "App installs only in developer test accounts",
+      "cause": "The Acceptable Use Policy has not been signed for a marketplace-distribution app.",
+      "fix": "Distribution tab > Begin publishing > sign the AUP."
+    }
+  ],
+  "handoff": {
+    "agent_can": [
+      "Scaffold the project and write app-hsmeta.json with minimal required and optional scopes",
+      "Run hs project upload once the CLI is authenticated",
+      "Build install URLs and the token exchange/refresh code",
+      "Map each tool your agent uses to the scopes it needs and flag tier-limited scopes",
+      "Draft setup documentation and listing copy for Marketplace review"
+    ],
+    "you_must": [
+      "Create the developer account and approve the CLI's personal access key",
+      "Sign the Acceptable Use Policy and accept HubSpot's terms",
+      "Copy the client secret into your secrets store or Composio",
+      "Recruit 3 unaffiliated active customers and submit the listing",
+      "Publish Terms of Service and Privacy Policy and answer reviewer feedback"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "app-hsmeta.json for an AI agent (developer platform project)",
+      "language": "json",
+      "content": "{\n  \"uid\": \"acme_agent_app\",\n  \"type\": \"app\",\n  \"config\": {\n    \"description\": \"AI agent that reads and updates CRM records on behalf of your team.\",\n    \"name\": \"Acme Agent\",\n    \"distribution\": \"marketplace\",\n    \"auth\": {\n      \"type\": \"oauth\",\n      \"redirectUrls\": [\n        \"https://backend.composio.dev/api/v1/auth-apps/add\",\n        \"http://localhost:3000/oauth-callback\"\n      ],\n      \"requiredScopes\": [\"oauth\"],\n      \"optionalScopes\": [\n        \"crm.objects.contacts.read\",\n        \"crm.objects.contacts.write\",\n        \"crm.objects.companies.read\",\n        \"crm.objects.deals.read\"\n      ],\n      \"conditionallyRequiredScopes\": []\n    },\n    \"permittedUrls\": {\n      \"fetch\": [\"https://api.hubapi.com\"],\n      \"iframe\": [],\n      \"img\": []\n    },\n    \"support\": {\n      \"supportEmail\": \"support@example.com\",\n      \"documentationUrl\": \"https://example.com/docs/hubspot\",\n      \"supportUrl\": \"https://example.com/support\"\n    }\n  }\n}\n"
+    },
+    {
+      "name": "CLI commands",
+      "language": "bash",
+      "content": "npm install -g @hubspot/cli@latest   # needs v7.6.0+\nhs account auth                      # approve the personal access key in your browser\nhs project create                    # choose: App, distribution=marketplace, auth=oauth\n# edit src/app/app-hsmeta.json (see artifact above)\nhs project upload                    # builds the app\nhs project open                      # app > Auth tab > copy Client ID / Client secret\n\n# Test install (browser):\n# https://app.hubspot.com/oauth/authorize?client_id=$CLIENT_ID&scope=oauth&optional_scope=crm.objects.contacts.read%20crm.objects.contacts.write&redirect_uri=http%3A%2F%2Flocalhost%3A3000%2Foauth-callback&state=RANDOM\n\n# Exchange the code:\ncurl -s -X POST https://api.hubapi.com/oauth/v3/token \\\n  -H 'Content-Type: application/x-www-form-urlencoded' \\\n  -d grant_type=authorization_code -d client_id=\"$CLIENT_ID\" -d client_secret=\"$CLIENT_SECRET\" \\\n  -d redirect_uri=http://localhost:3000/oauth-callback -d code=\"$CODE\"\n"
+    },
+    {
+      "name": "Values for your Composio auth config",
+      "language": "text",
+      "content": "Toolkit: hubspot (auth scheme OAUTH2)\nOption A - Composio managed: create a HubSpot auth config, choose Composio Managed. Users may see HubSpot's unverified-app warning; you can remove optional scopes but not add new ones.\nOption B - your own app:\n  Client ID:     <hs project open > app > Auth tab>\n  Client Secret: <same place>\n  oauth_redirect_uri: https://backend.composio.dev/api/v1/auth-apps/add\n    (shown on Composio's HubSpot page; Composio's custom-auth doc lists https://backend.composio.dev/api/v3/toolkits/auth/callback as the current callback. Put exactly what your auth config shows into redirectUrls and re-upload.)\n  scopes:          oauth            (must be Required/Conditionally required in HubSpot)\n  optional_scopes: crm.objects.contacts.read, crm.objects.contacts.write, ...  (must be Optional in HubSpot)\n  After any scope change: reconnect existing accounts.\n"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "kind": "tested",
+      "title": "Probe: HubSpot OAuth authorization-server metadata",
+      "url": "https://app.hubspot.com/.well-known/oauth-authorization-server",
+      "finding": "Returned 200 with issuer https://app.hubspot.com, authorization_endpoint /oauth/authorize, token_endpoint https://api.hubapi.com/oauth/v1/token, PKCE S256 and no registration_endpoint. openid-configuration and oauth-protected-resource returned 404.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e2",
+      "kind": "docs",
+      "title": "Changelog: New marketplace distribution app install limits",
+      "url": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits",
+      "finding": "From September 22, 2025, apps created on or migrated to platform 2025.2 are capped at 25 installs until listed; private OAuth apps reach 10 customers (100 for Solution Partners); cap removed when listing is approved.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e3",
+      "kind": "tested",
+      "title": "Probe: authorize endpoint with a fake client_id",
+      "url": "https://app.hubspot.com/oauth/authorize",
+      "finding": "Returned a 200 page titled 'HubSpot OAuth' with no redirect or error parameters for scope crm.objects.contacts.read, so the page loads before validating the client; client validation was not observed.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e4",
+      "kind": "docs",
+      "title": "OAuth quickstart guide",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/oauth-quickstart-guide",
+      "finding": "Authorize at app.hubspot.com/oauth/authorize with scope/optional_scope; exchange at api.hubapi.com/oauth/v3/token; access tokens expire after 1800 seconds; refresh returns a new refresh token; installer must have access to all requested scopes; tokens see all records allowed by the scopes; HTTPS required for production redirects.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e5",
+      "kind": "docs",
+      "title": "Create a new app using the CLI",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-an-app",
+      "finding": "Apps on platform versions 2025.2 and 2026.03 are created with HubSpot CLI v7.6.0+: hs account auth, hs project create, edit app-hsmeta.json, hs project upload, hs project open for client credentials; changing uids after upload creates a new component.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e6",
+      "kind": "docs",
+      "title": "App configuration reference",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/app-configuration",
+      "finding": "distribution is 'marketplace' or 'private'; redirectUrls 1-20, HTTPS only except http://localhost for testing; requiredScopes, optionalScopes and conditionallyRequiredScopes; support URLs must be HTTPS.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e7",
+      "kind": "docs",
+      "title": "Scopes reference",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/scopes",
+      "finding": "Defines required, conditionally required and optional scopes; suggests optional scopes for tier-limited features such as Enterprise-only custom objects; many scopes are limited to Professional/Enterprise tiers.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e8",
+      "kind": "docs",
+      "title": "Manage apps in HubSpot",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
+      "finding": "Install limits: static 1 account (+10 test), private OAuth 10, marketplace before listing 25, after listing unlimited; must sign the AUP via Begin publishing before non-test installs; unverified apps show a warning requiring 'I accept the risk'; installers need Super Admin or Marketplace access plus scope permissions.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e9",
+      "kind": "docs",
+      "title": "App Marketplace listing requirements",
+      "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+      "finding": "At least three active unique installs from unaffiliated production accounts in the past 30 days; live Terms and Privacy Policy; support contact; public setup docs; all requested scopes used; OAuth only; initial review within 10 business days and up to 60 days from feedback.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e10",
+      "kind": "docs",
+      "title": "Composio HubSpot toolkit",
+      "url": "https://docs.composio.dev/toolkits/hubspot",
+      "finding": "OAuth2 and API key; Composio-managed OAuth available but its app awaits HubSpot approval (unverified warning); own-app redirect https://backend.composio.dev/api/v1/auth-apps/add must match oauth_redirect_uri; recommended required scope 'oauth' with tool scopes as optional; reconnect after scope changes.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e11",
+      "kind": "community",
+      "title": "HubSpot Community: New Marketplace Distribution App Install Limits",
+      "url": "https://community.hubspot.com/t/new-marketplace-distribution-app-install-limits/139886",
+      "finding": "Community discussion of the 25-install cap; HubSpot staff indicate the limit is removed only when the listing is approved and there is no exception process.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e12",
+      "kind": "docs",
+      "title": "Legacy public apps overview",
+      "url": "https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview",
+      "finding": "As of June 23, 2026, legacy public apps can no longer be created; existing ones remain supported without the latest features.",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e13",
+      "kind": "tested",
+      "title": "Probe: HubSpot remote MCP server OAuth metadata",
+      "url": "https://mcp.hubspot.com/.well-known/oauth-authorization-server",
+      "finding": "Returned 200 with issuer https://mcp.hubspot.com, PKCE S256, grant types including authorization_code, refresh_token and client_credentials, and no registration_endpoint (no dynamic client registration).",
+      "checked_at": "2026-12-22"
+    },
+    {
+      "id": "e14",
+      "kind": "docs",
+      "title": "Composio custom auth configs",
+      "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs",
+      "finding": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback; older v1 auth-apps/add remains supported; must exactly match oauth_redirect_uri.",
+      "checked_at": "2026-12-22"
+    }
+  ],
+  "uncertainties": [
+    "Token endpoint version: the quickstart uses /oauth/v3/token while HubSpot's live OAuth metadata advertises /oauth/v1/token; we did not exchange a real code to confirm both work.",
+    "Whether the community statement that there is no exception to the 25-install cap is still current.",
+    "Whether uninstalled accounts free up slots under the 25-install cap.",
+    "Real-world Marketplace review times; we only have HubSpot's stated targets (10 business days initial, 60 days max).",
+    "Which Composio callback your auth config shows (v1 vs v3); both are documented as supported.",
+    "Sensitive-data scopes and their extra requirements were not researched.",
+    "We did not create a developer account or app; live checks were OAuth metadata discovery (app and MCP hosts), an unauthenticated authorize request and the docs page."
+  ],
+  "confidence": "high",
+  "meta": {
+    "generated_by": "library",
+    "generated_at": "2026-12-22",
+    "verification": "Probed HubSpot's OAuth metadata (app and MCP hosts) and authorize endpoint on 2026-12-22, and checked app creation, configuration, install limits, listing requirements and the legacy-app sunset against developers.hubspot.com, plus Composio's HubSpot toolkit page."
+  }
+}

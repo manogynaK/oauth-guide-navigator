@@ -1,0 +1,101 @@
+[
+  {
+    "id": "github",
+    "app": "GitHub",
+    "provider": "GitHub",
+    "category": "Developer tools",
+    "difficulty": "easy",
+    "headline": "Self-serve in 15 minutes with no GitHub review; org owners must approve access to private org repos",
+    "time_to_first_connection": "10-20 min",
+    "time_to_production": "Same day (no review); per-organization approval depends on each org owner",
+    "website": "https://github.com"
+  },
+  {
+    "id": "linkedin",
+    "app": "LinkedIn",
+    "provider": "LinkedIn (Microsoft)",
+    "category": "Social / professional network",
+    "difficulty": "easy",
+    "headline": "Self-serve in about 30 minutes for profile, email and posting as the member; company Page features need a multi-week partner application",
+    "time_to_first_connection": "20-40 min; you need a LinkedIn Page to create the app",
+    "time_to_production": "Same day for member scopes; openid/profile/email/w_member_social. Company Pages (Community Management): weeks to months, no published SLA",
+    "website": "https://www.linkedin.com"
+  },
+  {
+    "id": "notion",
+    "app": "Notion",
+    "provider": "Notion Labs",
+    "category": "Docs & knowledge",
+    "difficulty": "easy",
+    "headline": "Self-serve in about 15 minutes and usable by any workspace right away; Marketplace listing is optional",
+    "time_to_first_connection": "10-20 min",
+    "time_to_production": "Same day (no review needed); Marketplace listing adds 5-10 business days if you want it",
+    "website": "https://www.notion.com"
+  },
+  {
+    "id": "hubspot",
+    "app": "HubSpot",
+    "provider": "HubSpot",
+    "category": "CRM",
+    "difficulty": "moderate",
+    "headline": "Self-serve for your first 25 customer accounts; beyond that you need a Marketplace listing and its review",
+    "time_to_first_connection": "30-60 min; CLI install, project upload, test-account install",
+    "time_to_production": "Same day, up to 25 installs; unlimited installs only after Marketplace approval (initial review within 10 business days, full feedback cycle up to 60 days)",
+    "website": "https://www.hubspot.com"
+  },
+  {
+    "id": "microsoft-outlook",
+    "app": "Microsoft Outlook (Graph)",
+    "provider": "Microsoft Entra ID (Microsoft identity platform)",
+    "category": "Email & Calendar",
+    "difficulty": "moderate",
+    "headline": "Self-serve in 20 minutes with no Microsoft review; enterprise customers' consent policies are the real gate",
+    "time_to_first_connection": "15-30 min",
+    "time_to_production": "Same day to days; same day for personal accounts and permissive tenants. Publisher verification takes minutes with a verified Microsoft partner account, otherwise days. Each customer's admin consent varies from minutes to weeks",
+    "website": "https://outlook.office.com"
+  },
+  {
+    "id": "slack",
+    "app": "Slack",
+    "provider": "Slack (Salesforce)",
+    "category": "Communication",
+    "difficulty": "moderate",
+    "headline": "Any workspace can install it the same day; full message-history rate limits and commercial distribution need the Slack Marketplace, which is a long review",
+    "time_to_first_connection": "15-30 min",
+    "time_to_production": "Same day for unlisted distribution (with reduced history limits); Marketplace adds time to reach 10 active workspaces plus up to 10 business days preliminary and up to 10 weeks functional review",
+    "website": "https://slack.com"
+  },
+  {
+    "id": "instagram",
+    "app": "Instagram",
+    "provider": "Meta for Developers",
+    "category": "Social media",
+    "difficulty": "hard",
+    "headline": "Testing with your own accounts in under an hour; any other user needs App Review and Business Verification (weeks)",
+    "time_to_first_connection": "30-60 min (accounts with a role on your app only)",
+    "time_to_production": "2-8 weeks, mostly waiting on Business Verification and App Review. Meta says review 'may take up to several weeks'",
+    "website": "https://www.instagram.com"
+  },
+  {
+    "id": "salesforce",
+    "app": "Salesforce",
+    "provider": "Salesforce",
+    "category": "CRM",
+    "difficulty": "hard",
+    "headline": "An hour for your own org. Other companies' orgs need a packaged External Client App, or a customer admin to install the managed app",
+    "time_to_first_connection": "30-60 min, plus up to 30 min for a new External Client App to become usable",
+    "time_to_production": "Same day inside your own org; days to weeks for customer orgs (packaging, then each customer admin installs); add weeks for the AppExchange security review only if you list publicly",
+    "website": "https://www.salesforce.com"
+  },
+  {
+    "id": "gmail",
+    "app": "Gmail",
+    "provider": "Google Cloud (Google Auth Platform)",
+    "category": "Email",
+    "difficulty": "very_hard",
+    "headline": "Testing works in 30 minutes; reading mail for public users means restricted-scope review plus an annual paid security assessment",
+    "time_to_first_connection": "20-40 min",
+    "time_to_production": "6-12 weeks to read mail; restricted scopes need review + a CASA security assessment, longer if it finds issues. Send-only (gmail.send, sensitive): about 1-2 weeks",
+    "website": "https://mail.google.com"
+  }
+]

@@ -1,0 +1,278 @@
+{
+  "id": "notion",
+  "app": "Notion",
+  "provider": "Notion Labs",
+  "website": "https://www.notion.com",
+  "category": "Docs & knowledge",
+  "summary": "Easy: a public connection (Notion's name for a public OAuth integration) is self-serve and any Notion workspace can authorize it as soon as you add a redirect URI, with no review. The decisions that matter are made once at creation (installation scope and development workspace cannot be changed) and the fact that users choose which pages your agent can see.",
+  "verdict": {
+    "difficulty": "easy",
+    "headline": "Self-serve in about 15 minutes and usable by any workspace right away; Marketplace listing is optional",
+    "time_to_first_connection": "10-20 min",
+    "time_to_production": "Same day (no review needed); Marketplace listing adds 5-10 business days if you want it",
+    "hands_on_effort": "30-60 min",
+    "approval_wait": "None; optional Marketplace listing review: Notion says expect a reply in 5-10 business days",
+    "cost": "Free",
+    "decided_by": "Choosing 'Any workspace' as the installation scope at creation, since it cannot be changed later"
+  },
+  "own_app": {
+    "managed_option": "Yes. Composio's Notion toolkit lists Composio-managed OAuth (and API key for internal integrations). With managed auth, actions are attributed to the integration named 'Composio' rather than your product.",
+    "when_you_need_your_own": "When you want your own name and logo on the consent screen and on edits in Notion, or for production isolation: Composio's page says reconnecting can invalidate the older refresh token and recommends your own app so your users' tokens are isolated. Also when you need specific capabilities (e.g. user emails)."
+  },
+  "prerequisites": [
+    { "item": "A Notion workspace to act as the development workspace", "why": "The workspace you are in when you create the connection becomes its permanent development workspace; the connection only appears in the portal from there" },
+    { "item": "An HTTPS callback URL (yours or Composio's)", "why": "Users are redirected there with the authorization code" },
+    { "item": "Listing name, description, images and logo (Marketplace only)", "why": "Needed only if you submit a Marketplace listing" }
+  ],
+  "phases": [
+    {
+      "name": "Create the public connection",
+      "duration": "5-10 min",
+      "gate": "Client ID and secret exist",
+      "steps": [
+        {
+          "title": "Switch to the right workspace first",
+          "detail": "In Notion, switch to the workspace that should own the connection before creating it; it becomes the development workspace and cannot be changed.",
+          "owner": "you",
+          "link": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview",
+          "evidence": ["e4"]
+        },
+        {
+          "title": "Create a new OAuth connection",
+          "detail": "Open the Developer portal (app.notion.com/developers/connections), choose New connection, enter a name, set Authentication method to OAuth, add your redirect URI(s), set Installable in to 'Any workspace' (permanent) and create it.",
+          "owner": "you",
+          "link": "https://app.notion.com/developers/connections",
+          "evidence": ["e4", "e3"]
+        },
+        {
+          "title": "Choose minimal capabilities and copy credentials",
+          "detail": "On the Configuration tab pick only the capabilities you need (Read/Update/Insert content, Read/Insert comments, user info level), then copy the OAuth client ID and client secret. Changing capabilities later forces existing users to re-authenticate.",
+          "owner": "shared",
+          "link": "https://developers.notion.com/reference/capabilities",
+          "evidence": ["e4", "e7"]
+        }
+      ]
+    },
+    {
+      "name": "Connect and test",
+      "duration": "10-20 min",
+      "gate": "Works for you and for any Notion user who authorizes it",
+      "steps": [
+        {
+          "title": "Register the exact redirect URI",
+          "detail": "Add your callback under the connection's OAuth redirect URIs. For Composio use the value in your auth config's oauth_redirect_uri (Composio's Notion page shows https://backend.composio.dev/api/v1/auth-apps/add: HTTPS, no trailing slash, no fragments or wildcards).",
+          "owner": "shared",
+          "link": "https://docs.composio.dev/toolkits/notion",
+          "evidence": ["e8", "e9"]
+        },
+        {
+          "title": "Run the authorize flow",
+          "detail": "Send the user to https://api.notion.com/v1/oauth/authorize?client_id=...&response_type=code&owner=user&redirect_uri=...&state=... ; they pick which pages to share in the page picker. Exchange the code at https://api.notion.com/v1/oauth/token using HTTP Basic auth (client_id:client_secret).",
+          "owner": "shared",
+          "link": "https://developers.notion.com/guides/authorization/overview",
+          "evidence": ["e5", "e2"]
+        },
+        {
+          "title": "Store the full token response and handle refresh",
+          "detail": "Persist access_token, refresh_token, bot_id and workspace fields per authorization; use expires_in when present and refresh with grant_type=refresh_token, which returns a new access and refresh token. Since June 8, 2026, new public connections mint fresh tokens per authorization.",
+          "owner": "agent",
+          "link": "https://developers.notion.com/reference/create-a-token",
+          "evidence": ["e5", "e6", "e10"]
+        },
+        {
+          "title": "Handle 'no pages shared'",
+          "detail": "Your agent only sees pages the user selected (and their children). Detect empty search results and send the user back through authorization or tell them to share pages with the connection from the page menu.",
+          "owner": "agent",
+          "link": "https://developers.notion.com/guides/authorization/overview",
+          "evidence": ["e5"]
+        }
+      ]
+    },
+    {
+      "name": "Decide REST connection vs Notion MCP",
+      "duration": "15 min to decide",
+      "gate": "Right integration path for your agent",
+      "steps": [
+        {
+          "title": "Check whether Notion's hosted MCP server fits",
+          "detail": "If your agent is an MCP client, it can connect to mcp.notion.com without any portal setup: the server advertises dynamic client registration (and CIMD), with PKCE S256 required. Tokens from it work only with Notion MCP, not the REST API, and Notion calls itself the tool provider. If you use Composio's Notion toolkit or the REST API, you still need the public connection above.",
+          "owner": "agent",
+          "link": "https://developers.notion.com/guides/mcp/build-mcp-client",
+          "evidence": ["e1", "e11", "e12"]
+        }
+      ]
+    },
+    {
+      "name": "List on the Notion Marketplace (optional)",
+      "duration": "1-2 hours hands-on, 5-10 business days wait",
+      "gate": "Discoverability in Notion's Marketplace; not required for any user to connect",
+      "steps": [
+        {
+          "title": "Draft the listing",
+          "detail": "Under Listings > Connections, prepare name, description, category, tags, images and logo, and link the 'Any workspace' public connection. Only connections created with 'Any workspace' scope are eligible.",
+          "owner": "shared",
+          "link": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+          "evidence": ["e13", "e4"]
+        },
+        {
+          "title": "Submit for review",
+          "detail": "Submit the draft for Notion review and track it in the Submitted section; Notion says to expect an email reply within 5-10 business days and resubmit after addressing feedback.",
+          "owner": "you",
+          "link": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing",
+          "evidence": ["e13"]
+        }
+      ]
+    }
+  ],
+  "scopes": [
+    { "scope": "Read content", "purpose": "Read pages, databases and blocks the user shared", "tier": "basic", "note": "Notion uses capabilities, not OAuth scopes; leave scopes empty in the Composio auth config" },
+    { "scope": "Update content", "purpose": "Edit existing pages and database entries", "tier": "basic", "note": "Request only if your agent writes" },
+    { "scope": "Insert content", "purpose": "Create pages and append blocks", "tier": "basic", "note": "" },
+    { "scope": "Read comments / Insert comments", "purpose": "Read or post comments", "tier": "basic", "note": "" },
+    { "scope": "User information with email addresses", "purpose": "Map Notion users to your users by email", "tier": "basic", "note": "Fewer capabilities make workspace-admin approval more likely; pick 'without email' if you can" }
+  ],
+  "review": {
+    "required": "No review to create a public connection or for any workspace to authorize it. Review applies only if you submit a Notion Marketplace listing.",
+    "process": "Draft a listing under Listings > Connections, submit it, and Notion's team reviews it; they email feedback or a rejection reason, and you can resubmit. Notion's overview mentions a security review for listed connections; we found no published checklist for it.",
+    "typical_wait": "5-10 business days for a reply, per Notion's listing FAQ",
+    "reviewers_check": [
+      "Listing details complete and accurate (name, description, category, images, logo)",
+      "Connection uses 'Any workspace' installation scope",
+      "Security review of the connection (criteria not published in the pages we read)"
+    ]
+  },
+  "limits_before_approval": [
+    "None tied to approval: unlisted public connections can be authorized by any workspace",
+    "Each user authorizes separately and only sees what they shared; other members must run the flow themselves",
+    "Installation scope and development workspace are fixed at creation",
+    "Changing capabilities forces existing users to re-authenticate"
+  ],
+  "config": {
+    "authorize_url": "https://api.notion.com/v1/oauth/authorize (params: client_id, redirect_uri, response_type=code, owner=user, state)",
+    "token_url": "https://api.notion.com/v1/oauth/token (HTTP Basic auth with client_id:client_secret, JSON body)",
+    "redirect_uri_rules": "Must be registered on the connection. redirect_uri is required in the token request if it was in the authorize URL or the connection has more than one redirect URI; it is not allowed if there is exactly one registered URI and none was sent. Composio advises HTTPS, no trailing slash, no fragments or wildcards.",
+    "pkce": "REST API: not documented on the authorization or token pages we read. Notion MCP (mcp.notion.com): required, S256.",
+    "refresh_tokens": "Yes. The token response includes refresh_token (string or null) and the token-exchange response includes expires_in; refreshing returns a new access token and a new refresh token. REST access-token lifetime is not documented in the pages we read. Notion MCP tokens last about 8 hours; MCP refresh tokens max 180 days and rotate on every refresh.",
+    "dynamic_client_registration": "REST API: no (api.notion.com returned 400 for all well-known metadata paths in our probe). Notion MCP: yes; mcp.notion.com advertises registration_endpoint https://mcp.notion.com/register, and Notion added Client ID Metadata Document support on 2026-04-17."
+  },
+  "gotchas": [
+    {
+      "title": "Installation scope is permanent",
+      "detail": "If you create the connection for selected workspaces and later want to serve everyone or list on the Marketplace, you must create a new connection (new client ID), and users re-authorize.",
+      "severity": "warning",
+      "evidence": ["e4", "e5"]
+    },
+    {
+      "title": "Users pick the pages, so your agent may see nothing",
+      "detail": "Access is limited to pages the user selects in the page picker (plus children). If they click Allow but the flow is not completed, the connection gets no access to the selected pages.",
+      "severity": "warning",
+      "evidence": ["e5"]
+    },
+    {
+      "title": "MCP's dynamic client registration is not a shortcut for the REST API",
+      "detail": "mcp.notion.com lets any MCP client register itself and get a user token without creating a connection. That token works only with Notion MCP; Composio's Notion toolkit and your own REST calls still need a public connection's client ID and secret.",
+      "severity": "info",
+      "evidence": ["e1", "e11"]
+    },
+    {
+      "title": "Reconnecting can invalidate the previous refresh token",
+      "detail": "Composio recommends one active connection per user per Notion app; for production, use your own app so tokens are isolated from other Composio customers.",
+      "severity": "info",
+      "evidence": ["e8"]
+    },
+    {
+      "title": "Edits show the integration's name",
+      "detail": "Notion attributes actions to the integration, so with Composio-managed auth edits show 'Composio'. A custom connection lets you show your own name and logo.",
+      "severity": "info",
+      "evidence": ["e8"]
+    }
+  ],
+  "troubleshooting": [
+    {
+      "symptom": "error=invalid_request or redirect_uri mismatch when exchanging the code",
+      "cause": "redirect_uri sent when it should not be (single registered URI, none in authorize URL) or omitted when required, or the value differs from the registered one.",
+      "fix": "Send redirect_uri in the token request exactly as in the authorize URL; register the exact Composio oauth_redirect_uri value with no trailing slash."
+    },
+    {
+      "symptom": "API returns object_not_found or search returns no results after connecting",
+      "cause": "The user did not share those pages with the connection in the page picker.",
+      "fix": "Ask the user to re-run authorization and select the pages, or add the connection to the page via its Connections menu."
+    },
+    {
+      "symptom": "Connection not visible in the Developer portal",
+      "cause": "You are in a different workspace from the connection's development workspace.",
+      "fix": "Switch to the development workspace in the sidebar."
+    },
+    {
+      "symptom": "invalid_grant on refresh",
+      "cause": "The refresh token was already used or replaced (each refresh returns a new one), or the user reconnected.",
+      "fix": "Store the new refresh token atomically after every refresh; if it persists, send the user through authorization again."
+    },
+    {
+      "symptom": "'Invalid redirect_uri for OAuth client' from mcp.notion.com",
+      "cause": "An MCP client reused a stale or static registration rather than registering its current redirect URI.",
+      "fix": "Persist DCR credentials per issuer with the right redirect URIs, or re-register; reported in a public issue tracker, not confirmed by Notion."
+    }
+  ],
+  "handoff": {
+    "agent_can": [
+      "Generate the authorize URL and token-exchange code, including Basic auth",
+      "Choose a minimal capability set for your agent's actions",
+      "Write refresh and re-authorization handling",
+      "Register as an MCP client with mcp.notion.com via DCR if you use MCP",
+      "Draft Marketplace listing copy"
+    ],
+    "you_must": [
+      "Create the connection in the Developer portal while logged into the right workspace",
+      "Pick 'Any workspace' at creation",
+      "Copy the client secret into your secrets store or Composio",
+      "Submit the Marketplace listing, if you want one"
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "Values for your Composio auth config",
+      "language": "text",
+      "content": "Toolkit: notion (auth scheme OAUTH2; API key only for internal integrations)\nOption A - Composio managed: create a Notion auth config, choose Composio Managed. Edits show 'Composio'.\nOption B - your own public connection:\n  Client ID:     <Developer portal > your connection > Configuration > OAuth client ID>\n  Client Secret: <Configuration > OAuth client secret>\n  oauth_redirect_uri: https://backend.composio.dev/api/v1/auth-apps/add\n    (shown on Composio's Notion page; Composio's custom-auth doc lists https://backend.composio.dev/api/v3/toolkits/auth/callback as the current callback. Register exactly what your auth config shows. HTTPS, no trailing slash.)\n  Scopes: leave empty (Notion uses capabilities set on the connection).\n"
+    },
+    {
+      "name": "Test the OAuth flow by hand",
+      "language": "bash",
+      "content": "# 1) Open in a browser:\n# https://api.notion.com/v1/oauth/authorize?client_id=$NOTION_CLIENT_ID&response_type=code&owner=user&redirect_uri=https%3A%2F%2Fapp.example.com%2Fnotion%2Fcallback&state=RANDOM\n\n# 2) Exchange the code (Basic auth):\ncurl -s https://api.notion.com/v1/oauth/token \\\n  -u \"$NOTION_CLIENT_ID:$NOTION_CLIENT_SECRET\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"grant_type\":\"authorization_code\",\"code\":\"'\"$CODE\"'\",\"redirect_uri\":\"https://app.example.com/notion/callback\"}'\n\n# 3) Refresh later:\ncurl -s https://api.notion.com/v1/oauth/token \\\n  -u \"$NOTION_CLIENT_ID:$NOTION_CLIENT_SECRET\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"grant_type\":\"refresh_token\",\"refresh_token\":\"'\"$REFRESH\"'\"}'\n"
+    },
+    {
+      "name": "REST connection vs Notion MCP: which to use",
+      "language": "text",
+      "content": "Use a public connection + REST API (or Composio's Notion toolkit) when:\n  - you call Notion from your backend or Composio tools\n  - you want your own name/logo and control over capabilities\n  - you need tokens usable with api.notion.com\nUse Notion's hosted MCP server (https://mcp.notion.com/mcp) when:\n  - your agent is an MCP client and Notion's tool set is enough\n  - you want zero portal setup: the client self-registers (DCR at https://mcp.notion.com/register, or CIMD)\n  - you can implement PKCE S256, ~8h access tokens and rotating refresh tokens (max 180 days)\nNot interchangeable: an MCP access token works only with Notion MCP, not the REST API.\n"
+    }
+  ],
+  "evidence": [
+    { "id": "e1", "kind": "tested", "title": "Probe: Notion MCP OAuth metadata", "url": "https://mcp.notion.com/.well-known/oauth-authorization-server", "finding": "Returned 200 with issuer https://mcp.notion.com, authorize/token endpoints, registration_endpoint https://mcp.notion.com/register (dynamic client registration), PKCE S256, grant types authorization_code, refresh_token and jwt-bearer; oauth-protected-resource also 200.", "checked_at": "2026-12-22" },
+    { "id": "e2", "kind": "tested", "title": "Probe: REST authorize endpoint with a fake client_id", "url": "https://api.notion.com/v1/oauth/authorize", "finding": "Returned 302 to app.notion.com/install-integration, which served a 200 page with no error parameters, so the page loads before the client is validated. api.notion.com returned 400 for all three well-known metadata paths (no discovery, no DCR for REST).", "checked_at": "2026-12-22" },
+    { "id": "e3", "kind": "tested", "title": "Probe: integrations console page", "url": "https://www.notion.so/profile/integrations", "finding": "Redirected to app.notion.com/profile/integrations and returned a JavaScript-only shell; the probe could not tell whether the content requires login.", "checked_at": "2026-12-22" },
+    { "id": "e4", "kind": "docs", "title": "Public integrations overview", "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview", "finding": "Create via Developer portal > New connection, OAuth, redirect URIs, Installable in 'Any workspace'; copy client ID/secret from Configuration; development workspace and installation scope cannot be changed; listing optional; each user authorizes individually.", "checked_at": "2026-12-22" },
+    { "id": "e5", "kind": "docs", "title": "Notion API authorization", "url": "https://developers.notion.com/guides/authorization/overview", "finding": "Authorize at api.notion.com/v1/oauth/authorize with owner=user; token at /v1/oauth/token with Basic auth; users choose pages in a page picker; authorization can start once credentials and redirect URI are configured; no review needed.", "checked_at": "2026-12-22" },
+    { "id": "e6", "kind": "docs", "title": "Create a token (API reference)", "url": "https://developers.notion.com/reference/create-a-token", "finding": "redirect_uri is required if it was in the authorize URL or multiple URIs are registered, and not allowed otherwise; responses include refresh_token (string or null) and expires_in on token exchange; Basic auth; no PKCE parameters documented.", "checked_at": "2026-12-22" },
+    { "id": "e7", "kind": "docs", "title": "Capabilities", "url": "https://developers.notion.com/reference/capabilities", "finding": "Capabilities: Read/Update/Insert content, Read/Insert comments, three user-information levels; changing a public connection's capabilities requires users to re-authenticate; fewer capabilities make admin installation more likely.", "checked_at": "2026-12-22" },
+    { "id": "e8", "kind": "docs", "title": "Composio Notion toolkit", "url": "https://docs.composio.dev/toolkits/notion", "finding": "OAuth2 and API key; Composio-managed OAuth available; own app redirect https://backend.composio.dev/api/v1/auth-apps/add (HTTPS, no trailing slash) matching oauth_redirect_uri; leave scopes empty; actions show 'Composio'; reconnecting can invalidate the older refresh token.", "checked_at": "2026-12-22" },
+    { "id": "e9", "kind": "docs", "title": "Composio custom auth configs", "url": "https://docs.composio.dev/docs/auth-configuration/custom-auth-configs", "finding": "Register https://backend.composio.dev/api/v3/toolkits/auth/callback; older v1 auth-apps/add remains supported; must exactly match oauth_redirect_uri.", "checked_at": "2026-12-22" },
+    { "id": "e10", "kind": "docs", "title": "Notion developer changelog (2026)", "url": "https://developers.notion.com/page/changelog", "finding": "May 12, 2026: new Developer portal; June 8, 2026: new public connections mint a fresh access and refresh token per authorization; July 14, 2026: Notion MCP access tokens last about 8 hours; April 17, 2026: MCP OAuth supports Client ID Metadata Documents.", "checked_at": "2026-12-22" },
+    { "id": "e11", "kind": "docs", "title": "Build an MCP client for Notion", "url": "https://developers.notion.com/guides/mcp/build-mcp-client", "finding": "Use the advertised registration_endpoint (DCR) or CIMD; PKCE mandatory; access tokens about 8 hours, refresh tokens rotate and max 180 days; an MCP access token works only with Notion MCP.", "checked_at": "2026-12-22" },
+    { "id": "e12", "kind": "community", "title": "Claude Code issue: Notion MCP 'Invalid redirect_uri for OAuth client'", "url": "https://github.com/anthropics/claude-code/issues/52961", "finding": "A user reports an Invalid redirect_uri error authenticating to mcp.notion.com, suspected to come from reusing a stale client registration. Unconfirmed by Notion.", "checked_at": "2026-12-22" },
+    { "id": "e13", "kind": "docs", "title": "Marketplace listing", "url": "https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing", "finding": "Draft listing under Listings > Connections and submit for Notion review; FAQ says expect to hear back within 5-10 business days; only 'Any workspace' connections can be listed.", "checked_at": "2026-12-22" }
+  ],
+  "uncertainties": [
+    "REST access-token lifetime: expires_in exists in the token response, but the pages we read give no duration.",
+    "Whether the REST OAuth flow accepts PKCE: not documented.",
+    "What Notion's Marketplace security review checks: no published criteria found.",
+    "Whether the Developer portal asks for company/privacy/terms fields for public connections; Notion's pages list name, auth method, redirect URIs and installation scope.",
+    "Which Composio callback your auth config shows (v1 vs v3); both are documented as supported.",
+    "We did not create a connection or complete an authorization; live checks were metadata discovery, an unauthenticated authorize request and the console URL."
+  ],
+  "confidence": "high",
+  "meta": {
+    "generated_by": "library",
+    "generated_at": "2026-12-22",
+    "verification": "Probed api.notion.com and mcp.notion.com OAuth metadata, the authorize endpoint and the console URL on 2026-12-22, and checked setup, token, capability, Marketplace and MCP details against developers.notion.com (including the 2026 changelog) and Composio's Notion toolkit page."
+  }
+}
