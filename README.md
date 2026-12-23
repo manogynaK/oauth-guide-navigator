@@ -17,11 +17,14 @@ Apps outside the library go to a **live research agent**. It searches the provid
 
 ```bash
 npm install
-cp .env.example .env.local      # add ANTHROPIC_API_KEY to enable live generation
+cp .env.example .env.local      # add GROQ_API_KEY (free) or ANTHROPIC_API_KEY to enable live generation
 npm start                       # http://localhost:3000
 ```
 
-The library works without a key. Live generation needs `ANTHROPIC_API_KEY`. A run takes 1–4 minutes and costs roughly $0.30–1.00 in API usage (Claude Opus 5.5, medium effort, up to 8 searches and 6 page reads).
+The library works without a key. Live generation has two backends:
+
+- **Groq, free (default when `GROQ_API_KEY` is set):** `openai/gpt-oss-120b` with Groq's built-in browser search. The free tier allows about 8K tokens per minute, so the pipeline is staged: research → a source check (we download every cited page and confirm the fact's numbers appear on it) → live probes → three small strict-JSON writing calls, paced under the limit. A run takes 2–4 minutes and uses about 35K tokens, so the free daily quota (200K) covers about 5 guides a day.
+- **Claude (when only `ANTHROPIC_API_KEY` is set, or `LLM_PROVIDER=anthropic`):** a single agentic loop with web search/fetch and the probes as tools. It gives deeper guides, takes 1–4 minutes and costs roughly $0.30–1.00 per run.
 
 Other scripts:
 
@@ -33,14 +36,16 @@ Other scripts:
 
 ## Deploy (Vercel)
 
-`npx vercel deploy --prod`, then set `ANTHROPIC_API_KEY` in the project's environment variables. Static files are served as-is. `api/generate.js` is a Node function with `maxDuration: 300` that streams NDJSON progress events.
+`npx vercel deploy --prod`, then set `GROQ_API_KEY` (or `ANTHROPIC_API_KEY`) in the project's environment variables. Static files are served as-is. `api/generate.js` is a Node function with `maxDuration: 300` that streams NDJSON progress events.
 
 ## Layout
 
 ```
 index.html, assets/        single-page UI (vanilla JS, no build step)
 api/generate.js            POST {app} -> streamed progress events, then the guide
-api/_lib/agent.js          the research agent (Claude + web search/fetch + live probes + submit_guide)
+api/_lib/providers.js      picks the backend (Groq if GROQ_API_KEY, else Claude)
+api/_lib/groq-agent.js     free pipeline: research (browser_search) -> source check -> probes -> 3 strict-JSON writes
+api/_lib/agent.js          Claude agent: one tool loop (web search/fetch + live probes + submit_guide)
 api/_lib/probes.js         live checks: OAuth/OIDC discovery (incl. dynamic client registration), authorize-endpoint probe, URL check
 api/_lib/schema.js         the guide schema (zod): validates library files and agent output, and doubles as the agent's tool schema
 guides/*.json              curated library
@@ -56,7 +61,7 @@ scripts/                   probe, validate and generate CLIs
 3. **Agents test what they can.** OIDC/OAuth discovery, dynamic client registration and authorize-endpoint probes are labelled "Tested". Everything else is labelled by source type, and what we couldn't verify is listed in the guide.
 4. **Show the agent/human boundary per step.** That tells developers what to delegate and what to schedule time for.
 5. **No database.** Library guides are static JSON. Live guides are shared by putting the compressed guide in the URL, and progress is saved in the browser.
-6. **Claude Messages API with a manual tool loop**, hosted in a Vercel function. It streams progress, and the only setup is an API key. Server-side refusal fallbacks are turned on.
+6. **Free by default, with the evidence checked by code, not the model.** On Groq's free tier, a weaker model with a small token budget makes more mistakes, so the server downloads every cited page and downgrades facts whose numbers aren't on it, or whose page doesn't exist. In testing this caught a made-up rate-limit page and a wrong token expiry for Calendly. The Claude backend is there for deeper research.
 
 ## Limitations
 

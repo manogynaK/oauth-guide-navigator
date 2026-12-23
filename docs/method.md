@@ -23,7 +23,17 @@ The insight that shaped the product: **there are two clocks.** The time until th
 
 **Library guides.** Three research agents, three apps each, worked from official provider docs and Composio's toolkit docs. They had to cite a source for every step and every gotcha, label each source honestly (Tested, Docs, Community, Inferred), and put anything they couldn't confirm under "What we couldn't verify". A schema validator rejects dangling citations, and every library step cites at least one source. A **separate verification agent**, which didn't write the guides, then re-checked the highest-stakes claims in a sample (see below).
 
-**Live guides.** The agent ([api/_lib/agent.js](../api/_lib/agent.js)) runs on Claude with server-side web search and web fetch, plus three tools of our own that **actually exercise the provider**:
+**Live guides.** There are two backends. Both write the same schema and run the same live probes.
+
+*Free (Groq, the default).* The free tier allows about 8K tokens per minute, which is too little for a whole guide in one call, so [groq-agent.js](../api/_lib/groq-agent.js) is a staged pipeline:
+1. One research call with Groq's built-in browser search returns 10–16 facts, each with its source URL, plus the provider's OAuth endpoints.
+2. **A source check by code, not the model:** we download every cited page and confirm that each fact's numbers appear on it. Facts that fail, or whose page doesn't exist, are downgraded to "Inferred" and the writer is told not to state them as fact.
+3. The live probes run.
+4. Three small strict-JSON calls (overview, steps, nuances) cite one shared evidence list, paced to stay under the limit.
+
+On Calendly the source check caught two bad facts: a token expiry ("30 days") that wasn't on the cited page, and a rate-limit claim citing a page that returns 404. Both ended up under "What we couldn't verify", not in the guide body. A weaker free model makes this kind of check essential.
+
+*Claude (optional, deeper).* The agent ([api/_lib/agent.js](../api/_lib/agent.js)) runs on Claude with server-side web search and web fetch, plus three tools of our own that **actually exercise the provider**:
 
 - `discover_oauth_metadata` reads `/.well-known/openid-configuration`, `oauth-authorization-server` and `oauth-protected-resource`, and reports endpoints, PKCE methods and **whether dynamic client registration is advertised**. If it is, an agent can register a client itself and the developer may not need an OAuth app at all.
 - `probe_authorize_endpoint` calls the authorize URL with a fake `client_id` and records exactly how the provider responds.
@@ -81,3 +91,4 @@ Each corrected guide records the fact-check in its "Verification" note. The othe
 - Composio specifics (managed-app scopes, whether the managed Salesforce app needs installing per org) come from Composio's docs and weren't tested.
 - Live guides are shared by putting the compressed guide in the URL (about 10 KB). That works in browsers, but some chat apps truncate long links; Markdown export is the fallback.
 - Rate limiting is best-effort and per instance. A public deployment should add a real quota store.
+- On Groq's free tier, a live guide uses about 35K of the 200K daily tokens, so about 5 live guides a day. The source check only verifies numbers; a fact without numbers that misreads its source can still get through.

@@ -8,7 +8,7 @@
 import Groq from "groq-sdk";
 import { z } from "zod";
 import { GuideSchema } from "./schema.js";
-import { discover, probeAuthorize, checkUrl } from "./probes.js";
+import { discover, probeAuthorize, checkUrl, fetchText } from "./probes.js";
 
 const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 const TPM = Number(process.env.GROQ_TPM || 8000);
@@ -95,6 +95,8 @@ const PART_C = GuideSchema.pick({ scopes: true, gotchas: true, troubleshooting: 
 const WRITER_SYSTEM = `You write OAuth-app setup guides for developers building AI agents. Be concrete and honest.
 - Separate time to the developer's own first connection from time until ANY user can connect (including approval waits).
 - Cite evidence ids from the catalog for every step and gotcha. Only use ids that exist. Ids starting with "t" are live checks we ran ("tested"); others are web sources.
+- Evidence marked [inferred] starting "Not found on the cited page" or "Cited page does not exist" failed our source check: do not state it as fact; mention it only as unconfirmed and list it in uncertainties.
+- Never put evidence ids inside prose fields; use the evidence arrays.
 - Never invent numbers, dates or URLs. If the catalog doesn't support something, say "unknown" or leave it to uncertainties.
 - Avoid absolute words ("always", "never") unless a source uses them; include conditions that change a number.
 - owner: agent = an AI agent can do it without the developer's accounts (draft manifests, justifications, scripts, config values, endpoint checks); you = needs login, legal entity, payment, domain/business verification or a screencast; shared = agent drafts, developer submits.
@@ -130,9 +132,11 @@ export async function generateGuideGroq(query, emit, { signal } = {}) {
   const msg = r1.choices[0]?.message || {};
   for (const t of msg.executed_tools || []) {
     stats.searches++;
-    let q = "";
-    try { const a = JSON.parse(t.arguments || "{}"); q = a.query || a.q || a.url || ""; } catch {}
-    emit({ type: "search", label: `Searched: ${q || t.type || "web"}` });
+    let a = {};
+    try { a = JSON.parse(t.arguments || "{}"); } catch {}
+    const q = a.query || a.q || "";
+    if (q) emit({ type: "search", label: `Searched: ${q}` });
+    else emit({ type: "fetch", label: `Opened ${a.url || "a search result"}` });
     const results = t.search_results?.results || [];
     if (results.length) emit({ type: "search_result", label: `${results.length} results: ${results.slice(0, 3).map((x) => host(x.url)).join(", ")}` });
   }
@@ -145,15 +149,37 @@ export async function generateGuideGroq(query, emit, { signal } = {}) {
   const facts = research.facts.filter((f) => f.claim && /^https?:\/\//.test(f.source_url)).slice(0, 16);
   emit({ type: "note", label: `Collected ${facts.length} sourced facts from ${new Set(facts.map((f) => host(f.source_url))).size} sites.` });
 
-  // 2. live probes (no tokens)
-  const evidence = facts.map((f, i) => ({
-    id: `e${i + 1}`,
-    kind: f.kind === "community" ? "community" : "docs",
-    title: f.source_title || host(f.source_url),
-    url: f.source_url,
-    finding: f.claim,
-    checked_at: today(),
-  }));
+  // 2a. source check (no tokens): do the numbers in each fact appear on the cited page?
+  emit({ type: "status", label: `Checking ${new Set(facts.map((f) => f.source_url)).size} cited pages against the facts…` });
+  const pages = {};
+  await Promise.all([...new Set(facts.map((f) => f.source_url))].map(async (u) => { pages[u] = await fetchText(u); }));
+  let unconfirmed = 0, unreadable = 0;
+  const evidence = facts.map((f, i) => {
+    const page = pages[f.source_url];
+    const text = (page?.text || "").toLowerCase().replace(/,/g, "");
+    const nums = [...new Set((f.claim.match(/\d[\d,.]*/g) || []).map((n) => n.replace(/,/g, "").replace(/\.+$/, "")).filter((n) => n.length >= 2))];
+    let kind = f.kind === "community" ? "community" : "docs";
+    let finding = f.claim;
+    if (page && (page.status === 404 || page.status === 410)) {
+      unconfirmed++;
+      kind = "inferred";
+      finding = `Cited page does not exist (HTTP ${page.status}): ${f.claim}`;
+    } else if (!page?.ok || text.length < 400) {
+      unreadable++;
+      finding += " (Source page could not be read by our checker, e.g. rendered by JavaScript; not machine-verified.)";
+    } else if (nums.length && !nums.every((n) => text.includes(n))) {
+      unconfirmed++;
+      kind = "inferred";
+      const missing = nums.filter((n) => !text.includes(n));
+      finding = `Not found on the cited page: ${f.claim} (${missing.join(", ")} do not appear in the source text).`;
+    }
+    return { id: `e${i + 1}`, kind, title: f.source_title || host(f.source_url), url: f.source_url, finding, checked_at: today() };
+  });
+  emit({ type: "probe_result", label: `Source check: ${facts.length - unconfirmed - unreadable} facts consistent with their pages, ${unconfirmed} not found (downgraded to inferred), ${unreadable} on pages we couldn't read.` });
+  stats.unconfirmed = unconfirmed;
+  stats.unreadable = unreadable;
+
+  // 2b. live probes (no tokens)
   const probeLines = [];
   const discHosts = [...new Set(research.discovery_hosts.filter(Boolean))].slice(0, 2);
   let ti = 1;
@@ -236,7 +262,7 @@ export async function generateGuideGroq(query, emit, { signal } = {}) {
     meta: {
       generated_by: "live-agent",
       generated_at: today(),
-      verification: `Generated live on Groq's free tier (${MODEL}) in ${Math.round((Date.now() - started) / 1000)}s: ${stats.searches} web searches, ${facts.length} sourced facts, ${stats.probes} live endpoint checks, ${stats.calls} model calls (${stats.tokens} tokens). Not reviewed by a human; treat "docs" and "community" citations as leads to confirm.`,
+      verification: `Generated live on Groq's free tier (${MODEL}) in ${Math.round((Date.now() - started) / 1000)}s: ${stats.searches} web searches, ${facts.length} sourced facts, ${stats.unconfirmed} facts failed our source check and were downgraded, ${stats.probes} live endpoint checks, ${stats.calls} model calls (${stats.tokens} tokens). Not reviewed by a human; treat "docs" and "community" citations as leads to confirm.`,
     },
   };
   const parsed = GuideSchema.safeParse(guide);

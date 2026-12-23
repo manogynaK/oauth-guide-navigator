@@ -194,3 +194,19 @@ export async function probeAuthorize(authorizeUrl, scope = "") {
     return { reachable: false, error: String(e.message || e), ms: Date.now() - started };
   }
 }
+
+// Full readable text of a page (for checking that a cited fact appears in its source).
+export async function fetchText(url) {
+  try {
+    const { res, body } = await safeFetch(url, { accept: "text/html,text/plain,*/*" });
+    if (res.status >= 400) return { ok: false, status: res.status, text: "" };
+    const text = body
+      .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'")
+      .replace(/\s+/g, " ");
+    return { ok: true, status: res.status, text };
+  } catch (e) {
+    return { ok: false, error: String(e.message || e), text: "" };
+  }
+}
