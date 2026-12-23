@@ -14,7 +14,7 @@ for (const f of [".env.local", ".env"]) {
     if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
   }
 }
-const { generateGuide } = await import("../api/_lib/agent.js");
+const { generateGuide } = await import("../api/_lib/providers.js");
 
 const args = process.argv.slice(2);
 const toLibrary = args.includes("--library");

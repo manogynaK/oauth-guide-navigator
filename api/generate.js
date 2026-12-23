@@ -1,6 +1,6 @@
 // POST /api/generate  { "app": "Calendly" }  ->  NDJSON stream of progress events,
 // ending in {"type":"guide", guide} or {"type":"error", message}.
-import { generateGuide } from "./_lib/agent.js";
+import { generateGuide, activeProvider } from "./_lib/providers.js";
 
 export const config = { maxDuration: 300 };
 
@@ -36,9 +36,9 @@ export default async function handler(req, res) {
     res.statusCode = 400;
     return res.end(JSON.stringify({ error: "Give an app name or website." }));
   }
-  if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
+  if (!activeProvider()) {
     res.statusCode = 503;
-    return res.end(JSON.stringify({ error: "Live generation is not configured on this deployment (no ANTHROPIC_API_KEY)." }));
+    return res.end(JSON.stringify({ error: "Live generation is not configured on this deployment (set GROQ_API_KEY or ANTHROPIC_API_KEY)." }));
   }
   const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "?").split(",")[0].trim();
   if (limited(ip)) {
@@ -60,7 +60,7 @@ export default async function handler(req, res) {
     emit({ type: "guide", guide, stats });
   } catch (err) {
     console.error("generate failed:", err);
-    const msg = err?.status === 401 ? "The server's API key was rejected." : err?.status === 429 ? "The model is rate-limited right now; try again in a minute." : String(err?.message || err).slice(0, 300);
+    const msg = err?.status === 401 ? "The server's API key was rejected." : err?.status === 429 ? "The free model quota is used up for the moment; try again in a minute (or tomorrow if the daily limit was hit)." : err?.status === 413 ? "The request was too large for the free tier's token limit." : String(err?.message || err).slice(0, 300);
     emit({ type: "error", message: msg });
   } finally {
     clearInterval(heartbeat);

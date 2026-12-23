@@ -28,4 +28,4 @@ http.createServer(async (req, res) => {
   if (!fs.existsSync(file)) file = path.join(root, "index.html"); // SPA fallback
   res.setHeader("content-type", TYPES[path.extname(file)] || "application/octet-stream");
   fs.createReadStream(file).pipe(res);
-}).listen(PORT, () => console.log(`OAuth Guide Navigator on http://localhost:${PORT}  (live generation ${process.env.ANTHROPIC_API_KEY ? "ON" : "OFF: set ANTHROPIC_API_KEY in .env.local"})`));
+}).listen(PORT, () => console.log(`OAuth Guide Navigator on http://localhost:${PORT}  (live generation: ${process.env.GROQ_API_KEY ? "Groq" : process.env.ANTHROPIC_API_KEY ? "Claude" : "OFF, set GROQ_API_KEY in .env.local"})`));

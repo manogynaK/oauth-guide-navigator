@@ -101,7 +101,7 @@ async function runTool(name, input, emit) {
   }
 }
 
-export async function generateGuide(query, emit, { signal } = {}) {
+export async function generateGuideClaude(query, emit, { signal } = {}) {
   const client = new Anthropic();
   const started = Date.now();
   const stats = { searches: 0, fetches: 0, probes: 0, turns: 0 };
