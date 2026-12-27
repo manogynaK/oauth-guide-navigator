@@ -37,6 +37,7 @@ The library works without a key. Optionally, `ANTHROPIC_API_KEY` (with `LLM_PROV
 | `node scripts/verify-quotes.mjs` | Downloads every cited page and checks each quote is on it |
 | `node scripts/recheck.mjs` | Fingerprints every cited page; on later runs, flags pages that changed or lost a quote |
 | `node scripts/dcr-test.mjs` | Tests whether MCP servers' automatic client registration accepts a hosted callback |
+| `node scripts/catalog-scan.mjs [--register 30]` | Reads Composio's whole toolkit catalog, locates each `_MCP` server, checks its registration metadata, and optionally registers a test client on a sample |
 | `npm run probe` | Re-runs the live OAuth endpoint probes for library apps |
 | `npm run generate -- "Calendly"` | Runs the live pipeline from the terminal |
 
@@ -59,6 +60,8 @@ Protections on the live link: per-IP rate limits, a cache by app and use case (s
 - **Live agent scorecard:** two Calendly runs, every claim hand-checked. The 120b run had 0 wrong claims in 18 (9 correct, 4 partly, 5 unsupported). The run that fell back to the small 20b model had 4 wrong claims in 22. That check also showed our quote matcher was rejecting true facts written in Markdown; that is fixed, and Composio facts are now read by code ([scorecard-live.md](docs/scorecard-live.md)).
 - **Tested by us:** live OAuth probes for every library app ([probe-results.json](docs/probe-results.json)), plus real automatic-registration tests with our hosted callback. **Notion, Linear, Atlassian and Sentry MCP accepted it. Vercel and Intercom MCP rejected it but accepted localhost**, so "no app needed" breaks exactly when you ship ([dcr-results.json](docs/dcr-results.json)).
 
+- **The brief's 930 / 685 hypothesis, tested on Composio's live catalog** ([catalog-findings.md](docs/catalog-findings.md)): the numbers match exactly. Of 2,580 toolkits, 930 are bring-your-own and 685 of those are `_MCP`. 678 of the 685 are listed as automatic registration. Of their servers, 458 were located, and all of them advertise automatic registration. But in a registration test across 35 servers, **3 rejected a hosted callback and accepted only localhost** (Vercel, Intercom, Typeform). So guide effort belongs on the 245 classic OAuth apps, and the risk for MCP entries is the callback allowlist.
+
 ## Key decisions
 
 1. **Use case before app.** The same app can be a same-day job or a three-month one depending on scopes and audience, so the verdict follows the developer's answers.
@@ -69,7 +72,7 @@ Protections on the live link: per-IP rate limits, a cache by app and use case (s
 
 ## Left out
 
-Accounts, a database, a polished landing page, numeric scores, and 100 shallow guides. **No provider review was submitted and no full OAuth flow was completed;** durations come from provider statements and community reports. The "930 BYO apps / 685 `_MCP`" list from the brief wasn't available to me, so I couldn't test that hypothesis on it.
+Accounts, a database, a polished landing page, numeric scores, and 100 shallow guides. **No provider review was submitted and no full OAuth flow was completed;** durations come from provider statements and community reports.
 
 ## Getting to 100 apps
 

@@ -1,5 +1,25 @@
 [
   {
+    "id": "plausible-analytics",
+    "app": "Plausible Analytics",
+    "difficulty": "easy",
+    "headline": "Self‑serve in minutes; users must be team members",
+    "capability": "read site traffic stats for weekly reports",
+    "recorded_at": "2026-12-27",
+    "seconds": 189,
+    "fallback": true
+  },
+  {
+    "id": "zoom",
+    "app": "Zoom",
+    "difficulty": "moderate",
+    "headline": "Self‑serve in 15‑30 min; review 1‑2 weeks if scopes are minimal",
+    "capability": "create meetings and read cloud recording transcripts",
+    "recorded_at": "2026-12-27",
+    "seconds": 248,
+    "fallback": true
+  },
+  {
     "id": "calendly",
     "app": "Calendly",
     "difficulty": "moderate",
@@ -8,25 +28,5 @@
     "recorded_at": "2026-12-23",
     "seconds": 127,
     "fallback": false
-  },
-  {
-    "id": "zoom",
-    "app": "Zoom",
-    "difficulty": "moderate",
-    "headline": "Self‑serve in 30‑60 min; review needed for external launch",
-    "capability": "create meetings and read cloud recording transcripts",
-    "recorded_at": "2026-12-23",
-    "seconds": 247,
-    "fallback": true
-  },
-  {
-    "id": "plausible-analytics",
-    "app": "Plausible Analytics",
-    "difficulty": "easy",
-    "headline": "Self‑serve in minutes; no review needed",
-    "capability": "read site traffic stats for weekly reports",
-    "recorded_at": "2026-12-23",
-    "seconds": 247,
-    "fallback": true
   }
 ]

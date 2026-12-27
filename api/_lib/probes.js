@@ -145,6 +145,8 @@ export async function discover(domainOrIssuer) {
     grant_types: meta.grant_types_supported || null,
     scopes_supported_count: Array.isArray(meta.scopes_supported) ? meta.scopes_supported.length : null,
     scopes_sample: Array.isArray(meta.scopes_supported) ? meta.scopes_supported.slice(0, 25) : null,
+    client_id_metadata_document_supported: Boolean(meta.client_id_metadata_document_supported),
+    protected_resource: found.some((r) => /oauth-protected-resource/.test(r.url)),
   };
 }
 

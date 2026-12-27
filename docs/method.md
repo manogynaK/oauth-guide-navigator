@@ -71,6 +71,8 @@ What the probes found:
 | **Intercom** | ❌ "not in the allowlist, reach out to Intercom Customer Support" | ✅ accepted |
 | Asana | no OAuth metadata at the paths checked | n/a |
 
+**Scaled up on 2026-12-27** across Composio's whole catalog: the brief's 930 BYO / 685 `_MCP` numbers match exactly, 458 MCP servers were located (all advertise registration), and a 30-server sample found one more hosted-callback rejection (Typeform). Details: [catalog-findings.md](catalog-findings.md).
+
 So for Vercel and Intercom, an MCP client works on a laptop but a hosted agent is blocked until the provider allowlists its callback. That is easy to miss if you test only on localhost.
 
 ## What we learned (things older guides get wrong)
@@ -114,6 +116,18 @@ What the errors had in common: **missing conditions rather than wrong facts**, *
 - **Live agent** ([scorecard-live.md](scorecard-live.md)): two Calendly runs. The 120b run had 0 wrong claims in 18. The run that fell back to the 20b model had 4 wrong in 22, and two of the four were flagged by the pipeline but still put into the verdict. The checker traced the main cause to our quote matcher: it rejected true quotes written with Markdown backticks, so it threw out Composio's "managed OAuth: Yes". Fixes: Markdown-aware matching with a strict fuzzy fallback (tested against altered quotes), Composio toolkit facts read by code, and writer rules that keep unknowns out of the verdict and require write scopes for write actions.
 
 Each corrected guide records the fact-check in its "Verification" note. The other five library guides (Outlook, Notion, LinkedIn, Salesforce, Instagram) were checked only by the agents that wrote them.
+
+## Edge cases tested (live pipeline)
+
+| Input | Result |
+|---|---|
+| Misspelled: "Calendy" | ✅ Resolved to Calendly and produced a full guide |
+| Ambiguous: "Mercury" | ✅ Asked: Mercury (banking API) or another Mercury |
+| Common name: "Zoom" | ✅ No question asked (an early version wrongly asked "Zoom or ZoomInfo?"; fixed) |
+| Same name, one obvious meaning: "Drift" | Treated as Salesloft's Drift without asking. That's reasonable, but it shows the name check only asks when two products are comparably known |
+| Website URL: "https://www.typeform.com/" | ✅ Resolved, researched, quotes checked, probed. The writing step then hit the free daily quota |
+| OAuth only through MCP: "Plausible Analytics" | ✅ Found that its REST API uses API keys while its MCP server uses OAuth 2.1 (quotes found, metadata probed); Composio's toolkit uses an API key |
+| API-key-only and no-OAuth apps (Postmark, Hacker News), tiny app (SavvyCal) | Not run: both free models' daily quotas were used up. The early-stop path ("this app doesn't use OAuth") is built but hasn't been seen on a real run |
 
 ## Limitations
 

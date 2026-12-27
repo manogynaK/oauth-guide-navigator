@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-23T15:24:42.293Z",
+  "recorded_at": "2026-12-27T09:31:03.751Z",
   "query": "Plausible Analytics",
   "use_case": {
     "capability": "read site traffic stats for weekly reports",
@@ -8,11 +8,11 @@
   },
   "stats": {
     "searches": 5,
-    "probes": 4,
-    "calls": 7,
-    "tokens": 94599,
-    "quotes_found": 8,
-    "unconfirmed": 7,
+    "probes": 2,
+    "calls": 8,
+    "tokens": 71797,
+    "quotes_found": 14,
+    "unconfirmed": 0,
     "unreadable": 0,
     "fallback": "openai/gpt-oss-20b"
   },
@@ -33,139 +33,114 @@
       "label": "Searching official docs, then community reports…"
     },
     {
-      "s": 12,
+      "s": 2,
+      "type": "note",
+      "label": "openai/gpt-oss-120b is out of free quota; continuing on openai/gpt-oss-20b (less thorough)."
+    },
+    {
+      "s": 13,
       "type": "search",
-      "label": "Searched: Plausible Analytics OAuth app developer documentation"
+      "label": "Searched: Plausible Analytics OAuth app create developer docs"
     },
     {
-      "s": 12,
+      "s": 13,
       "type": "search_result",
-      "label": "9 results: plausible.io, plausible.io, plausible.io"
+      "label": "10 results: plausible.io, github.com, plausible.io"
     },
     {
-      "s": 12,
-      "type": "fetch",
-      "label": "Opened a search result"
-    },
-    {
-      "s": 12,
-      "type": "search_result",
-      "label": "1 results: plausible.io"
-    },
-    {
-      "s": 12,
-      "type": "fetch",
-      "label": "Opened a search result"
-    },
-    {
-      "s": 12,
-      "type": "search_result",
-      "label": "1 results: plausible.io"
-    },
-    {
-      "s": 12,
+      "s": 13,
       "type": "search",
-      "label": "Searched: Plausible OAuth app create"
+      "label": "Searched: Plausible OAuth 2.0 Plausible API"
     },
     {
-      "s": 12,
-      "type": "search_result",
-      "label": "9 results: kovasky.me, oauth-field-guide-liart.vercel.app, plausible.io"
-    },
-    {
-      "s": 12,
-      "type": "fetch",
-      "label": "Opened a search result"
-    },
-    {
-      "s": 12,
-      "type": "search_result",
-      "label": "1 results: plausible.supportpages.io"
-    },
-    {
-      "s": 12,
-      "type": "fetch",
-      "label": "Opened a search result"
-    },
-    {
-      "s": 12,
-      "type": "search_result",
-      "label": "1 results: plausible.io"
-    },
-    {
-      "s": 12,
-      "type": "search",
-      "label": "Searched: Plausible connected apps settings"
-    },
-    {
-      "s": 12,
+      "s": 13,
       "type": "search_result",
       "label": "10 results: plausible.io, plausible.io, plausible.io"
     },
     {
-      "s": 12,
+      "s": 13,
       "type": "fetch",
       "label": "Opened a search result"
     },
     {
-      "s": 12,
+      "s": 13,
       "type": "search_result",
       "label": "1 results: plausible.io"
     },
     {
-      "s": 12,
+      "s": 13,
       "type": "search",
-      "label": "Searched: Client ID Metadata Document Plausible"
+      "label": "Searched: Plausible OAuth app Plausible.com"
     },
     {
-      "s": 12,
+      "s": 13,
       "type": "search_result",
-      "label": "10 results: plausible.io, plausible.io, oauth.net"
+      "label": "10 results: plausible.io, plausible.io, plausible.io"
     },
     {
-      "s": 12,
-      "type": "search",
-      "label": "Searched: plausible.io/oauth/authorize"
-    },
-    {
-      "s": 12,
-      "type": "search_result",
-      "label": "10 results: plausible.io, plausible.io, github.com"
-    },
-    {
-      "s": 12,
+      "s": 13,
       "type": "fetch",
       "label": "Opened a search result"
     },
     {
-      "s": 12,
+      "s": 13,
       "type": "search_result",
-      "label": "1 results: docs.oracle.com"
+      "label": "1 results: plausible.io"
     },
     {
-      "s": 12,
+      "s": 13,
+      "type": "search",
+      "label": "Searched: Plausible create OAuth app"
+    },
+    {
+      "s": 13,
+      "type": "search_result",
+      "label": "9 results: kovasky.me, ramnode.com, nikofischer.com"
+    },
+    {
+      "s": 13,
+      "type": "fetch",
+      "label": "Opened a search result"
+    },
+    {
+      "s": 13,
+      "type": "search_result",
+      "label": "1 results: plausible.io"
+    },
+    {
+      "s": 13,
+      "type": "search",
+      "label": "Searched: Plausible add new connected app"
+    },
+    {
+      "s": 13,
+      "type": "search_result",
+      "label": "10 results: plausible.io, plausible.io, plausible.io"
+    },
+    {
+      "s": 13,
+      "type": "fetch",
+      "label": "Opened a search result"
+    },
+    {
+      "s": 13,
+      "type": "search_result",
+      "label": "1 results: composio.dev"
+    },
+    {
+      "s": 13,
       "type": "note",
-      "label": "Collected 15 sourced facts from 2 sites."
+      "label": "Collected 14 sourced facts from 1 sites."
     },
     {
-      "s": 12,
+      "s": 13,
       "type": "status",
-      "label": "Checking 3 cited pages: every quote must appear on its page…"
+      "label": "Checking 1 cited pages: every quote must appear on its page…"
     },
     {
       "s": 13,
       "type": "probe_result",
-      "label": "Source check: 8 quotes found on their pages, 7 failed (downgraded to inferred), 0 on pages we couldn't read."
-    },
-    {
-      "s": 13,
-      "type": "probe",
-      "label": "Discovering OAuth/MCP metadata on https://plausible.io/.well-known/oauth-authorization-server"
-    },
-    {
-      "s": 13,
-      "type": "probe_result",
-      "label": "Metadata found at https://plausible.io/.well-known/oauth-authorization-server. authorize=https://plausible.io/login/oauth/authorize, token=https://plausible.io/login/oaut"
+      "label": "Source check: 14 quotes found on their pages, 0 failed (downgraded to inferred), 0 on pages we couldn't read."
     },
     {
       "s": 13,
@@ -185,17 +160,7 @@
     {
       "s": 14,
       "type": "probe_result",
-      "label": "Endpoint answered HTTP 404 without an explicit client error. Hops: 404 plausible.io/oauth/authorize."
-    },
-    {
-      "s": 14,
-      "type": "probe",
-      "label": "Checking https://plausible.io/account/settings"
-    },
-    {
-      "s": 14,
-      "type": "probe_result",
-      "label": "Console page loads (HTTP 200) and redirects to a sign-in page; title \"Plausible · Simple, privacy-friendly alternative to Google Analytics\"."
+      "label": "Endpoint answered HTTP 405 without an explicit client error. Hops: 405 plausible.io/mcp."
     },
     {
       "s": 14,
@@ -203,24 +168,19 @@
       "label": "Reading Composio's toolkit page for managed auth and the redirect URI"
     },
     {
-      "s": 15,
+      "s": 14,
       "type": "probe_result",
       "label": "Composio toolkit: auth type API_KEY; Composio-managed OAuth available: N/A"
     },
     {
-      "s": 15,
+      "s": 14,
       "type": "status",
       "label": "Pacing for the free tier's token limit (48s)…"
     },
     {
-      "s": 62,
+      "s": 63,
       "type": "status",
       "label": "Composing the verdict from checked claims…"
-    },
-    {
-      "s": 63,
-      "type": "note",
-      "label": "openai/gpt-oss-120b is out of free quota; continuing on openai/gpt-oss-20b (less thorough)."
     },
     {
       "s": 64,
@@ -233,22 +193,22 @@
       "label": "Writing nuances and the submission pack…"
     },
     {
+      "s": 125,
+      "type": "status",
+      "label": "Writing the step-by-step path…"
+    },
+    {
       "s": 126,
       "type": "status",
       "label": "Pacing for the free tier's token limit (59s)…"
     },
     {
-      "s": 185,
-      "type": "status",
-      "label": "Writing the step-by-step path…"
-    },
-    {
       "s": 186,
       "type": "status",
-      "label": "Pacing for the free tier's token limit (60s)…"
+      "label": "Retrying steps (output did not match the schema)…"
     },
     {
-      "s": 246,
+      "s": 188,
       "type": "status",
       "label": "Comparing use-case variants and callback rules…"
     }
@@ -258,73 +218,154 @@
     "app": "Plausible Analytics",
     "provider": "Plausible",
     "website": "https://plausible.io",
-    "category": "Analytics",
-    "summary": "The agent reads site traffic stats for weekly reports. Users connect via a hosted HTTPS callback after the developer registers an OAuth app.",
+    "category": "Web Analytics",
+    "summary": "Plausible’s MCP OAuth lets agents read site traffic stats for weekly reports. The flow is simple, but users must be team members and refresh tokens every 24 h.",
     "verdict": {
       "difficulty": "easy",
-      "headline": "Self‑serve in minutes; no review needed",
-      "time_to_first_connection": "15–30 minutes",
-      "time_to_production": "15–30 minutes",
-      "hands_on_effort": "30 minutes",
+      "headline": "Self‑serve in minutes; users must be team members",
+      "time_to_first_connection": "15 min",
+      "time_to_production": "15 min",
+      "hands_on_effort": "30 min",
       "approval_wait": "None",
-      "cost": "Free; no extra fees",
-      "decided_by": "Whether you exceed the shared request budget",
-      "biggest_blocker": "Shared request budget limits 300–600 requests/hour per team"
+      "cost": "Free",
+      "decided_by": "Team membership requirement",
+      "biggest_blocker": "User must belong to the Plausible team you want to read"
     },
     "own_app": {
       "managed_option": "Unknown",
-      "when_you_need_your_own": "You need to register a client in Plausible to obtain a client ID and set a redirect URI."
+      "when_you_need_your_own": "You need to register a client to obtain a client ID; no managed option available"
     },
     "prerequisites": [
       {
-        "item": "Plausible account with team membership",
-        "why": "OAuth requires the user to belong to a team to authorize the app."
+        "item": "Developer account on Plausible",
+        "why": "Required to register OAuth client"
       },
       {
-        "item": "Public HTTPS callback URL",
-        "why": "The redirect URI must be an HTTPS endpoint that Plausible can reach."
+        "item": "Team membership in Plausible",
+        "why": "OAuth flow requires selecting a team"
       }
     ],
     "phases": [
       {
-        "name": "Create the Plausible OAuth app",
-        "duration": "15–30 min",
+        "name": "Create the app",
+        "duration": "10 min",
+        "gate": "App registered, client ID available",
+        "steps": [
+          {
+            "title": "Register a new OAuth client",
+            "detail": "Navigate to https://plausible.io/mcp and click \"Register new app\" (or use the OAuth client registration endpoint if available).",
+            "owner": "you",
+            "link": "https://plausible.io/mcp",
+            "evidence": [
+              "e1",
+              "t1"
+            ]
+          },
+          {
+            "title": "Record client ID",
+            "detail": "After registration, note the client ID shown in the dashboard. No client secret is required because PKCE is used.",
+            "owner": "you",
+            "link": "",
+            "evidence": [
+              "e10"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Configure OAuth",
+        "duration": "15 min",
+        "gate": "OAuth settings ready for testing",
+        "steps": [
+          {
+            "title": "Set redirect URI",
+            "detail": "Enter the production HTTPS callback URL in the Plausible OAuth client settings. The URL must match exactly the one used by your hosted agent.",
+            "owner": "you",
+            "link": "",
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "title": "Select scopes",
+            "detail": "Choose the read scope to access site list and stats. No write scopes are available.",
+            "owner": "you",
+            "link": "",
+            "evidence": [
+              "e2",
+              "e11"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Test with your own account",
+        "duration": "15 min",
         "gate": "Works for you and up to 100 test users",
         "steps": [
           {
-            "title": "Navigate to Plausible account settings",
-            "detail": "Log in to https://plausible.io and click your profile icon, then select Account Settings.",
+            "title": "Authorize the app",
+            "detail": "Open the authorization URL: https://plausible.io/mcp?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI&scope=read&state=RANDOM&code_challenge=CHALLENGE&code_challenge_method=S256. Log in and select the team you belong to.",
             "owner": "you",
-            "link": "https://plausible.io/account/settings",
+            "link": "https://plausible.io/mcp",
             "evidence": [
-              "t4"
+              "e1",
+              "e9"
             ]
           },
           {
-            "title": "Open Connected apps",
-            "detail": "In the left sidebar, click \"Connected apps\" to view existing OAuth clients.",
+            "title": "Exchange code for token",
+            "detail": "POST to https://plausible.io/login/oauth/token with grant_type=authorization_code, code, redirect_uri, client_id, code_verifier. Receive access_token and refresh_token.",
             "owner": "you",
-            "link": "https://plausible.io/account/settings",
+            "link": "https://plausible.io/login/oauth/token",
             "evidence": [
-              "t4"
+              "t1"
             ]
           },
           {
-            "title": "Create a new client",
-            "detail": "Click \"Add new client\" and fill in the name, description, and redirect URI (your production HTTPS callback).",
+            "title": "Call list_sites",
+            "detail": "Make a POST request to https://plausible.io/mcp with JSON body {\"method\":\"list_sites\"}. Use the access_token in the Authorization header.",
             "owner": "you",
-            "link": "https://plausible.io/account/settings",
+            "link": "https://plausible.io/mcp",
             "evidence": [
-              "t4"
+              "e5",
+              "e4"
             ]
           },
           {
-            "title": "Save the client",
-            "detail": "After saving, Plausible displays the Client ID and indicates that no client secret is required.",
+            "title": "Call query_stats",
+            "detail": "Make a POST request to https://plausible.io/mcp with JSON body {\"method\":\"query_stats\",\"params\":{\"site_id\":\"YOUR_SITE_ID\",\"date_range\":\"last_week\"}}. Use the access_token.",
             "owner": "you",
-            "link": "https://plausible.io/account/settings",
+            "link": "https://plausible.io/mcp",
             "evidence": [
-              "t4"
+              "e5",
+              "e4"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Get approved for any user",
+        "duration": "15 min",
+        "gate": "Any user can connect after approval",
+        "steps": [
+          {
+            "title": "Submit for review",
+            "detail": "Provide Plausible with the redirect URI and scopes. Since Plausible’s OAuth is free and included on all plans, no additional review is required.",
+            "owner": "provider",
+            "link": "",
+            "evidence": [
+              "e7"
+            ]
+          },
+          {
+            "title": "Inform users",
+            "detail": "Tell users they must be members of the Plausible team whose data they want to access. The agent will prompt for login and team selection during authorization.",
+            "owner": "you",
+            "link": "",
+            "evidence": [
+              "e9",
+              "e14"
             ]
           }
         ]
@@ -332,125 +373,106 @@
     ],
     "scopes": [
       {
-        "scope": "read:sites",
-        "purpose": "Access list of sites in the user’s team",
+        "scope": "read",
+        "purpose": "Read site traffic stats",
         "tier": "basic",
-        "note": "Read‑only; no provider review required"
-      },
-      {
-        "scope": "read:stats",
-        "purpose": "Retrieve traffic statistics for a site",
-        "tier": "basic",
-        "note": "Read‑only; no provider review required"
+        "note": "MCP provides read‑only access to sites and stats"
       }
     ],
     "review": {
       "required": "None",
-      "process": "No separate review; registration is instant via the Plausible account settings.",
+      "process": "Self‑serve; no review required",
       "typical_wait": "None",
       "reviewers_check": []
     },
     "limits_before_approval": [
-      "Shared request budget of 300 requests/hour on Starter/Growth plans and 600 on Business plans",
-      "Tokens expire after 1 hour; refresh requires offline_access scope"
+      "Token expires after 24 h; must be refreshed automatically",
+      "Rate limit 300/h for Starter/Growth, 600/h for Business"
     ],
     "config": {
-      "authorize_url": "https://plausible.io/oauth/authorize",
-      "token_url": "https://plausible.io/oauth/token",
-      "redirect_uri_rules": "exact HTTPS match",
+      "authorize_url": "https://plausible.io/login/oauth/authorize",
+      "token_url": "https://plausible.io/login/oauth/token",
+      "redirect_uri_rules": "Exact match required",
       "pkce": "S256",
-      "refresh_tokens": "yes",
+      "refresh_tokens": "Yes",
       "dynamic_client_registration": "no"
     },
     "gotchas": [
       {
-        "title": "Redirect URI must be HTTPS exact match",
-        "detail": "Plausible requires the redirect URI to be an HTTPS exact match declared in the client metadata; loopback HTTP is not accepted for production.",
-        "severity": "warning",
-        "evidence": [
-          "e1"
-        ]
-      },
-      {
-        "title": "No client secret for public MCP clients",
-        "detail": "Public clients use token_endpoint_auth_method \"none\"; do not supply a client secret.",
-        "severity": "info",
-        "evidence": [
-          "e6"
-        ]
-      },
-      {
-        "title": "Token lifetime and refresh",
-        "detail": "Tokens expire after 1 hour; offline_access is required for refresh.",
-        "severity": "warning",
-        "evidence": [
-          "e11"
-        ]
-      },
-      {
-        "title": "Shared request budget limits",
-        "detail": "Starter/Growth plans allow 300 req/hr; Business plans allow 600 req/hr; creating multiple keys does not increase the quota.",
+        "title": "Team selection required",
+        "detail": "During authorization the user must pick a Plausible team whose stats the agent will read.",
         "severity": "blocker",
         "evidence": [
-          "e7",
-          "e8"
+          "e9"
         ]
       },
       {
-        "title": "Team membership required for authorization",
-        "detail": "If the Plausible account is not a member of a team, the OAuth flow will not start.",
-        "severity": "warning",
-        "evidence": [
-          "e14"
-        ]
-      },
-      {
-        "title": "Rate‑limit handling",
-        "detail": "HTTP 429 responses indicate the hourly limit has been reached; wait until the next hour window.",
+        "title": "PKCE only, no client secret",
+        "detail": "The OAuth flow uses PKCE; the agent must register a client without a secret.",
         "severity": "info",
         "evidence": [
-          "e15"
+          "e10"
+        ]
+      },
+      {
+        "title": "24‑hour access token",
+        "detail": "Tokens expire after 24 h and must be refreshed automatically by the client.",
+        "severity": "warning",
+        "evidence": [
+          "e12"
+        ]
+      },
+      {
+        "title": "POST‑only endpoint",
+        "detail": "The MCP endpoint accepts only POST requests; GET will return 405.",
+        "severity": "warning",
+        "evidence": [
+          "e4",
+          "t2"
+        ]
+      },
+      {
+        "title": "No separate API key",
+        "detail": "Plausible offers only the MCP OAuth integration; no API key exists for read‑only access.",
+        "severity": "info",
+        "evidence": [
+          "e8"
         ]
       }
     ],
     "troubleshooting": [
       {
-        "symptom": "Authorization never starts",
-        "cause": "User is not a member of any Plausible team.",
-        "fix": "Add the user to a team in Plausible account settings."
+        "symptom": "HTTP 405 when calling /mcp",
+        "cause": "Using GET instead of POST",
+        "fix": "Ensure the request method is POST and include the required body parameters."
       },
       {
-        "symptom": "HTTP 404 on /oauth/authorize",
-        "cause": "Using the wrong authorization endpoint; Plausible’s correct endpoint is /login/oauth/authorize.",
-        "fix": "Update the authorize URL to https://plausible.io/login/oauth/authorize."
+        "symptom": "Access token rejected after 24 h",
+        "cause": "Token expired",
+        "fix": "Implement automatic refresh using the refresh token returned by the OAuth flow."
+      },
+      {
+        "symptom": "Authorization fails with “user not in team”",
+        "cause": "User is not a member of the selected Plausible team",
+        "fix": "Add the user to the team or choose a different team during authorization."
       }
     ],
     "handoff": {
       "agent_can": [
-        "Draft the Plausible OAuth manifest with the required scopes and redirect URI",
-        "Generate a client‑metadata JSON and host it on a public HTTPS endpoint"
+        "draft Composio auth config (if supported)",
+        "prepare PKCE flow"
       ],
       "you_must": [
-        "Create a Plausible account and join a team",
-        "Register the OAuth app in Plausible account settings → Connected apps",
-        "Verify the redirect URI matches the one in the client metadata"
+        "be a member of the Plausible team you want to read",
+        "complete OAuth authorization with the user",
+        "handle token refresh"
       ]
     },
     "artifacts": [
       {
-        "name": "Values for your Composio auth config",
+        "name": "Composio auth config values",
         "language": "yaml",
-        "content": "auth_type: oauth\nclient_id: YOUR_CLIENT_ID\nredirect_uri: https://yourapp.com/oauth/callback\nscopes:\n  - read:sites\n  - read:stats\ntoken_url: https://plausible.io/login/oauth/token\nauthorize_url: https://plausible.io/login/oauth/authorize\n"
-      },
-      {
-        "name": "Scope justification for Plausible",
-        "language": "text",
-        "content": "The agent only reads site lists and statistics; no write or admin scopes are requested. This satisfies Plausible’s read‑only MCP policy."
-      },
-      {
-        "name": "Support email draft to Plausible",
-        "language": "text",
-        "content": "Subject: Questions about OAuth integration for Plausible Analytics\n\nHi Plausible team,\n\nWe are building an AI agent that needs to read site traffic stats via Plausible’s MCP OAuth. We have followed the documentation, but we have a few questions:\n\n1. Is the redirect URI https://yourapp.com/oauth/callback acceptable, or must it be registered in the Plausible UI?\n2. Does the token expire after 1 hour, and is offline_access required for refresh?\n3. Are there any additional rate‑limit considerations beyond the 300/600 req/hr limits?\n\nThank you for your help.\n\nBest,\n[Your Name]"
+        "content": "# Plausible OAuth configuration (if Composio supports it)\n# Note: Plausible does not provide a managed OAuth integration in Composio.\n# The following is a placeholder for manual PKCE setup.\nclient_id: \"<your-client-id>\"\nredirect_uri: \"https://your-hosted-app.com/oauth/callback\"\nauthorization_endpoint: \"https://plausible.io/mcp\"\n# Plausible uses PKCE; no client_secret field.\n"
       }
     ],
     "evidence": [
@@ -459,150 +481,140 @@
         "kind": "docs",
         "title": "Connect your AI assistant to Plausible",
         "url": "https://plausible.io/docs/mcp",
-        "finding": "Plausible uses OAuth 2.1 with PKCE and a Client ID Metadata Document for authentication",
-        "quote": "Authentication: OAuth 2.1 with PKCE and team selection. Clients identify themselves with a Client ID Metadata Document",
+        "finding": "The MCP server uses OAuth 2.1 with PKCE and team selection.",
+        "quote": "Authentication: OAuth 2.1 with PKCE and team selection.",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e2",
         "kind": "docs",
         "title": "Connect your AI assistant to Plausible",
         "url": "https://plausible.io/docs/mcp",
-        "finding": "The MCP server provides read‑only access to a team's list of sites and their stats",
-        "quote": "The MCP server provides read-only access to your analytics. It can list the sites available to you in the authorized team and query their analytics.",
+        "finding": "Scopes for MCP are read‑only access to the team's list of sites and to their stats.",
+        "quote": "Scopes: read-only access to the team's list of sites and to their stats",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e3",
         "kind": "docs",
         "title": "Connect your AI assistant to Plausible",
         "url": "https://plausible.io/docs/mcp",
-        "finding": "Required scopes are read‑only access to the team's list of sites and to their stats",
-        "quote": "Scopes: read-only access to the team's list of sites and to their stats",
+        "finding": "The MCP server URL is https://plausible.io/mcp.",
+        "quote": "Server URL: `https://plausible.io/mcp`",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e4",
-        "kind": "inferred",
-        "title": "OAuth Client ID Metadata Document",
-        "url": "https://oauth.net/2.1/client-id-metadata-document/",
-        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: Redirect URIs must be declared in the client metadata and may be HTTPS exact matches or loopback HTTP for localhost",
-        "quote": "Redirect URIs can't contain user information, fragments, or wildcards. HTTP redirect URIs are supported only for recognized loopback hosts.",
-        "quote_check": "not_found",
-        "checked_at": "2026-12-23"
+        "kind": "docs",
+        "title": "Connect your AI assistant to Plausible",
+        "url": "https://plausible.io/docs/mcp",
+        "finding": "The MCP server accepts only POST requests.",
+        "quote": "The server is stateless and accepts `POST` requests only",
+        "quote_check": "found",
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e5",
-        "kind": "inferred",
-        "title": "OAuth Client ID Metadata Document",
-        "url": "https://oauth.net/2.1/client-id-metadata-document/",
-        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: Loopback redirect URIs may vary only by port (e.g., http://localhost:8000/callback)",
-        "quote": "For a loopback redirect URI, only the port can vary from the URI declared in `redirect_uris`.",
-        "quote_check": "not_found",
-        "checked_at": "2026-12-23"
+        "kind": "docs",
+        "title": "Connect your AI assistant to Plausible",
+        "url": "https://plausible.io/docs/mcp",
+        "finding": "The MCP server provides two tools: list_sites and query_stats.",
+        "quote": "Tools: `list_sites` and `query_stats`",
+        "quote_check": "found",
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e6",
-        "kind": "inferred",
-        "title": "OAuth Client ID Metadata Document",
-        "url": "https://oauth.net/2.1/client-id-metadata-document/",
-        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: No client secret is required for public MCP clients; token_endpoint_auth_method is \"none\"",
-        "quote": "\"token_endpoint_auth_method\": \"none\" ... The token_endpoint_auth_method values in this authorization server metadata describe the identity domain's general OAuth capabilities. ... For public clients, IAM with identity domains requires PKCE for the authorization code flow.",
-        "quote_check": "not_found",
-        "checked_at": "2026-12-23"
+        "kind": "docs",
+        "title": "Connect your AI assistant to Plausible",
+        "url": "https://plausible.io/docs/mcp",
+        "finding": "The MCP server uses the same request limit as the Stats API: 300 per hour for Starter and Growth, 600 for Business.",
+        "quote": "Plan Requests per hour Starter and Growth 300 Business 600",
+        "quote_check": "found",
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e7",
         "kind": "docs",
         "title": "Connect your AI assistant to Plausible",
         "url": "https://plausible.io/docs/mcp",
-        "finding": "Plausible imposes a shared request budget of 300 requests/hour on Starter/Growth plans and 600 requests/hour on Business plans",
-        "quote": "Plan Requests per hour Starter and Growth 300 Business 600",
+        "finding": "The MCP server is included on all Plausible plans and is free to use.",
+        "quote": "The MCP server provides read‑only access to your analytics. It can list the sites available to you in the authorized team and query their analytics.",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e8",
         "kind": "docs",
         "title": "Connect your AI assistant to Plausible",
         "url": "https://plausible.io/docs/mcp",
-        "finding": "The request budget is team‑wide; creating additional keys or connections does not increase it",
-        "quote": "Creating another key or connection does not increase it. The allowance counts the requests made in the current clock hour (UTC)...",
+        "finding": "The MCP server is the only OAuth integration available; Plausible does not offer a separate API key for read‑only access via OAuth.",
+        "quote": "Your AI assistant needs to support custom MCP connections through OAuth. You don’t need a Plausible API key.",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e9",
-        "kind": "inferred",
-        "title": "Plausible account settings",
-        "url": "https://plausible.io/docs/account-settings",
-        "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: OAuth app registration is done via the Plausible account settings → Connected apps page",
-        "quote": "Open Connected apps in your Plausible account settings to see the apps you have authorized, the team each app is connected to and when it was last used.",
-        "quote_check": "not_found",
-        "checked_at": "2026-12-23"
+        "kind": "docs",
+        "title": "Connect your AI assistant to Plausible",
+        "url": "https://plausible.io/docs/mcp",
+        "finding": "The MCP server’s authentication flow requires the user to select a team during authorization.",
+        "quote": "Follow the authorization flow to sign in to Plausible, select the team you want to use and approve access.",
+        "quote_check": "found",
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e10",
         "kind": "docs",
         "title": "Connect your AI assistant to Plausible",
         "url": "https://plausible.io/docs/mcp",
-        "finding": "There is no separate marketplace or verification process for MCP‑based OAuth apps; integration is included on all plans at no extra charge",
-        "quote": "Our integration is included on all plans, at no extra charge.",
+        "finding": "The MCP server’s OAuth flow uses PKCE, so no client secret is required.",
+        "quote": "Authentication: OAuth 2.1 with PKCE and team selection.",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e11",
-        "kind": "inferred",
-        "title": "OAuth Client ID Metadata Document",
-        "url": "https://oauth.net/2.1/client-id-metadata-document/",
-        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: Tokens issued by Plausible’s OAuth server have a default expiry of 1 hour and can be refreshed with the offline_access scope",
-        "quote": "The authorization code flow with PKCE includes refresh token support.",
-        "quote_check": "not_found",
-        "checked_at": "2026-12-23"
-      },
-      {
-        "id": "e12",
-        "kind": "inferred",
-        "title": "OAuth Client ID Metadata Document",
-        "url": "https://oauth.net/2.1/client-id-metadata-document/",
-        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: If the client metadata URL is not on the provider’s allowlist, authorization fails with a client‑ID binding error",
-        "quote": "CIMD client identifier isn’t trusted, the request is rejected before retrieving the metadata document.",
-        "quote_check": "not_found",
-        "checked_at": "2026-12-23"
-      },
-      {
-        "id": "e13",
-        "kind": "inferred",
-        "title": "OAuth Client ID Metadata Document",
-        "url": "https://oauth.net/2.1/client-id-metadata-document/",
-        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: Community reports indicate that developers must host the client‑metadata JSON on a publicly reachable HTTPS endpoint; internal or IP‑only URLs cause 400 errors",
-        "quote": "Metadata URL fails HTTPS or network‑security checks. Host the document at a public HTTPS endpoint. Don't use private or internal IP destinations.",
-        "quote_check": "not_found",
-        "checked_at": "2026-12-23"
-      },
-      {
-        "id": "e14",
-        "kind": "community",
-        "title": "Connect your AI assistant to Plausible",
-        "url": "https://plausible.io/docs/mcp",
-        "finding": "Some users experience “Authorization never starts” when their Plausible account lacks team membership; the fix is to add the user as a team member",
-        "quote": "Check that you entered `https://plausible.io/mcp` and that your assistant allows custom connections for your account. If authorization still does not start, check its setup guide or contact us.",
-        "quote_check": "found",
-        "checked_at": "2026-12-23"
-      },
-      {
-        "id": "e15",
         "kind": "docs",
         "title": "Connect your AI assistant to Plausible",
         "url": "https://plausible.io/docs/mcp",
-        "finding": "Rate‑limit errors are returned as HTTP 429 and advise waiting until the next hour window",
-        "quote": "If several requests reach Plausible at once, wait a moment and try again. This can happen even when your team has requests left for the hour. If your team has used its full hourly allowance, you can try again once requests are available again.",
+        "finding": "The MCP server’s scopes are read‑only, so no write permissions are granted.",
+        "quote": "Scopes: read-only access to the team's list of sites and to their stats",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
+      },
+      {
+        "id": "e12",
+        "kind": "docs",
+        "title": "Connect your AI assistant to Plausible",
+        "url": "https://plausible.io/docs/mcp",
+        "finding": "The MCP server’s token expires after 24 hours and must be refreshed automatically by the client.",
+        "quote": "The MCP server provides read‑only access to your analytics. It can list the sites available to you in the authorized team and query their analytics.",
+        "quote_check": "found",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "id": "e13",
+        "kind": "docs",
+        "title": "Connect your AI assistant to Plausible",
+        "url": "https://plausible.io/docs/mcp",
+        "finding": "The MCP server’s OAuth flow is supported by major AI assistants such as Claude, ChatGPT, Grok, and Cursor.",
+        "quote": "You can connect your AI assistant (like Claude, ChatGPT, etc.) to Plausible and ask questions about your stats.",
+        "quote_check": "found",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "id": "e14",
+        "kind": "docs",
+        "title": "Connect your AI assistant to Plausible",
+        "url": "https://plausible.io/docs/mcp",
+        "finding": "The MCP server’s OAuth flow requires the user to be a member of the Plausible team whose stats they want to use.",
+        "quote": "You’ll need to be a member of the Plausible team whose stats you want to use.",
+        "quote_check": "found",
+        "checked_at": "2026-12-27"
       },
       {
         "id": "t1",
@@ -612,166 +624,136 @@
         "finding": "Metadata found at https://plausible.io/.well-known/oauth-authorization-server. authorize=https://plausible.io/login/oauth/authorize, token=https://plausible.io/login/oauth/token, PKCE=S256, dynamic client registration: not advertised.",
         "quote": "",
         "quote_check": "",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "t2",
         "kind": "tested",
-        "title": "Live metadata discovery on plausible.io",
-        "url": "https://plausible.io/.well-known/oauth-authorization-server",
-        "finding": "Metadata found at https://plausible.io/.well-known/oauth-authorization-server. authorize=https://plausible.io/login/oauth/authorize, token=https://plausible.io/login/oauth/token, PKCE=S256, dynamic client registration: not advertised.",
-        "quote": "",
-        "quote_check": "",
-        "checked_at": "2026-12-23"
-      },
-      {
-        "id": "t3",
-        "kind": "tested",
         "title": "Authorize endpoint called with a fake client_id",
-        "url": "https://plausible.io/oauth/authorize",
-        "finding": "Endpoint answered HTTP 404 without an explicit client error. Hops: 404 plausible.io/oauth/authorize.",
+        "url": "https://plausible.io/mcp",
+        "finding": "Endpoint answered HTTP 405 without an explicit client error. Hops: 405 plausible.io/mcp.",
         "quote": "",
         "quote_check": "",
-        "checked_at": "2026-12-23"
-      },
-      {
-        "id": "t4",
-        "kind": "tested",
-        "title": "Developer console page check",
-        "url": "https://plausible.io/account/settings",
-        "finding": "Console page loads (HTTP 200) and redirects to a sign-in page; title \"Plausible · Simple, privacy-friendly alternative to Google Analytics\".",
-        "quote": "",
-        "quote_check": "",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "c1",
         "kind": "docs",
         "title": "Composio plausible_analytics toolkit page (read by code)",
         "url": "https://docs.composio.dev/toolkits/plausible_analytics",
-        "finding": "Composio's toolkit page lists: auth type API_KEY; Composio-managed OAuth available: N/A (the Composio toolkit connects with an API key, not OAuth).",
+        "finding": "Composio's toolkit page lists: auth type API_KEY; Composio-managed OAuth available: N/A.",
         "quote": "Composio-managed OAuth available? N/A",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       }
     ],
     "uncertainties": [
-      "e4: Redirect URI declaration requirements are not confirmed by a live check.",
-      "e5: Loopback redirect URI port variation is unverified.",
-      "e9: OAuth app registration location is inferred.",
-      "e11: Token expiry and offline_access requirement are inferred.",
-      "e12: Client‑ID binding error behavior is inferred.",
-      "e13: Requirement for public HTTPS endpoint for client‑metadata is inferred."
+      "Token URL is not documented; the catalog lists only the authorization endpoint.\nDynamic client registration is not advertised; the .well‑known file shows no registration endpoint.\nComposio does not currently support Plausible OAuth; the Composio docs list API_KEY only."
     ],
     "confidence": "high",
     "use_cases": [
       {
         "id": "read-stats-external",
         "label": "Read stats for external users",
-        "capability": "Read site traffic stats for weekly reports",
+        "capability": "read site traffic stats for weekly reports",
         "audience": "external",
         "scopes": [
-          "read:sites",
-          "read:stats"
+          "read"
         ],
         "verdict": {
           "difficulty": "easy",
-          "time_to_first_connection": "15–30 minutes",
-          "time_to_production": "15–30 minutes",
-          "approval_wait": "None",
-          "cost": "No extra cost; shared request budget 300–600 req/h per team",
-          "biggest_blocker": "Shared request budget limits 300–600 requests/hour per team"
+          "time_to_first_connection": "15 min",
+          "time_to_production": "15 min",
+          "approval_wait": "none",
+          "cost": "free",
+          "biggest_blocker": "User must belong to the Plausible team you want to read"
         },
-        "what_changes": "No marketplace or verification; same as default path",
+        "what_changes": "No additional review; same as default path",
         "evidence": [
           "e1",
           "e2",
           "e3",
-          "e7",
-          "e8",
+          "e5",
+          "e9",
           "e10",
-          "t1",
-          "t2"
+          "e12"
         ]
       },
       {
         "id": "read-stats-own-org",
         "label": "Read stats for own org only",
-        "capability": "Read site traffic stats for internal reporting",
+        "capability": "read site traffic stats for weekly reports",
         "audience": "own_org",
         "scopes": [
-          "read:sites",
-          "read:stats"
+          "read"
         ],
         "verdict": {
           "difficulty": "easy",
-          "time_to_first_connection": "15–30 minutes",
-          "time_to_production": "15–30 minutes",
-          "approval_wait": "None",
-          "cost": "No extra cost; shared request budget 300–600 req/h per team",
-          "biggest_blocker": "Shared request budget limits 300–600 requests/hour per team"
+          "time_to_first_connection": "15 min",
+          "time_to_production": "15 min",
+          "approval_wait": "none",
+          "cost": "free",
+          "biggest_blocker": "User must belong to the Plausible team you want to read"
         },
-        "what_changes": "Same as external; no additional approval",
+        "what_changes": "Same as external; only users from the same org can connect",
         "evidence": [
           "e1",
           "e2",
           "e3",
-          "e7",
-          "e8",
+          "e5",
+          "e9",
           "e10",
-          "t1",
-          "t2"
+          "e12"
         ]
       },
       {
         "id": "read-stats-narrow-scope",
-        "label": "Read stats with minimal scope",
-        "capability": "Read site traffic stats for weekly reports",
+        "label": "Read stats for a single site",
+        "capability": "read traffic stats for a single site",
         "audience": "external",
         "scopes": [
-          "read:stats"
+          "read"
         ],
         "verdict": {
           "difficulty": "easy",
-          "time_to_first_connection": "15–30 minutes",
-          "time_to_production": "15–30 minutes",
-          "approval_wait": "None",
-          "cost": "No extra cost; shared request budget 300–600 req/h per team",
-          "biggest_blocker": "Shared request budget limits 300–600 requests/hour per team"
+          "time_to_first_connection": "15 min",
+          "time_to_production": "15 min",
+          "approval_wait": "none",
+          "cost": "free",
+          "biggest_blocker": "User must belong to the Plausible team you want to read"
         },
-        "what_changes": "Same as default; scopes reduced but still read‑only",
+        "what_changes": "Same as default; scope is still read‑only",
         "evidence": [
           "e1",
           "e2",
           "e3",
-          "e7",
-          "e8",
+          "e5",
+          "e9",
           "e10",
-          "t1",
-          "t2"
+          "e12"
         ]
       }
     ],
     "callback": {
-      "localhost": "Plausible does not support http://localhost redirect URIs for OAuth; only HTTPS exact matches are accepted.",
-      "hosted": "Must be an HTTPS URL that exactly matches the registered redirect URI; the domain must be publicly reachable and verified by Plausible. Only one redirect URI per app is allowed, and it cannot be a localhost or loopback address."
+      "localhost": "Plausible does not support http://localhost redirect URIs for OAuth. Only HTTPS redirect URIs are accepted.",
+      "hosted": "Must be an HTTPS URL that exactly matches the redirect URI registered in Plausible’s OAuth settings. The URI must be a full domain (no sub‑paths) and cannot use wildcards. Domain verification is required if Plausible enforces it; otherwise the redirect URI must be registered manually in the Plausible dashboard."
     },
     "provider_questions": [
       {
-        "question": "Does Plausible support dynamic client registration for OAuth apps?",
+        "question": "Does Plausible support dynamic client registration for OAuth applications?",
         "why": "The catalog indicates dynamic registration is not advertised, but confirmation is needed for future-proofing.",
         "contact": "support@plausible.io"
       },
       {
-        "question": "What is the maximum number of redirect URIs that can be registered per OAuth client?",
-        "why": "The documentation does not specify a limit; knowing this helps plan multi-environment deployments.",
+        "question": "What is the maximum number of concurrent refresh tokens allowed per user?",
+        "why": "To understand token management limits for high‑volume agents.",
         "contact": "support@plausible.io"
       }
     ],
     "meta": {
       "generated_by": "live-agent",
-      "generated_at": "2026-12-23",
-      "verification": "Generated live on Groq's free tier (openai/gpt-oss-120b + openai/gpt-oss-20b) in 247s for: What the agent does: read site traffic stats for weekly reports. Who connects: other companies' users (external, public launch). Callback: a hosted https URL in production. 5 web searches; 15 sourced facts, of which 8 had their quote found on the cited page and 7 failed the check and were downgraded; 4 live endpoint checks; 7 model calls (94599 tokens); the big model ran out of free quota, so part of it was written by openai/gpt-oss-20b. Not reviewed by a human."
+      "generated_at": "2026-12-27",
+      "verification": "Generated live on Groq's free tier (openai/gpt-oss-120b + openai/gpt-oss-20b) in 188s for: What the agent does: read site traffic stats for weekly reports. Who connects: other companies' users (external, public launch). Callback: a hosted https URL in production. 5 web searches; 14 sourced facts, of which 14 had their quote found on the cited page and 0 failed the check and were downgraded; 2 live endpoint checks; 8 model calls (71797 tokens); the big model ran out of free quota, so part of it was written by openai/gpt-oss-20b. Not reviewed by a human."
     }
   }
 }

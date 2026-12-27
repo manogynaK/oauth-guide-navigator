@@ -1,0 +1,337 @@
+{
+  "a7s_mcp": {
+    "endpoint": "https://a7s.ai/api/auth/oauth2/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "aistlabs_mcp": {
+    "endpoint": "https://aistlabs.ai/api/v1/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "apphandoff_mcp": {
+    "endpoint": "https://api.apphandoff.com/api/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "ayhire_mcp": {
+    "endpoint": "https://ayhire.com/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "blipsmith_mcp": {
+    "endpoint": "https://blipsmith.ai/api/auth/oauth2/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "canva_mcp": {
+    "endpoint": "https://mcp.canva.com/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "clickup_mcp": {
+    "endpoint": "https://mcp.clickup.com/oauth/register",
+    "hosted": {
+      "status": 200,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "corvio_mcp": {
+    "endpoint": "https://api.corvio.ai/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "descript_mcp": {
+    "endpoint": "https://api.stytch.com/v1/public/project-live-ecb24d2f-9e61-422b-b168-571539b9acc5/oauth2/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "edgaze_mcp": {
+    "endpoint": "https://server.edgaze.ai/auth/v1/oauth/clients/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "everway_mcp": {
+    "endpoint": "https://everway.ai/api/auth/oauth2/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "findlocal_mcp": {
+    "endpoint": "https://mcp.findlocal.community/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "foodphoto_mcp": {
+    "endpoint": "https://foodphoto.ai/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "genfeed_mcp": {
+    "endpoint": "https://api.genfeed.ai/v1/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "guidemark_mcp": {
+    "endpoint": "https://guidemark.co/api/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "hypaware_mcp": {
+    "endpoint": "https://app.hypaware.ai/v1/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "klaviyo_mcp": {
+    "endpoint": "https://mcp.klaviyo.com/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "linear_mcp": {
+    "endpoint": "https://mcp.linear.app/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "manto_mcp": {
+    "endpoint": "https://mcp.manto.ai/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "getmontage_mcp": {
+    "endpoint": "https://app.getmontage.ai/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "onepin_mcp": {
+    "endpoint": "https://clerk.onepin.ai/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "park_graph_mcp": {
+    "endpoint": "https://parkgraph.com/api/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "posthog_mcp": {
+    "endpoint": "https://oauth.posthog.com/oauth/register/",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "rankcycle_mcp": {
+    "endpoint": "https://rankcycle.ai/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "savedthat_mcp": {
+    "endpoint": "https://igsmkyifxygxogpeagjp.supabase.co/auth/v1/oauth/clients/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "simplio3d_mcp": {
+    "endpoint": "https://app.simplio3d.ai/mcp/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "strawpoll_mcp": {
+    "endpoint": "https://strawpoll.com/api/auth/oauth2/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "theirstack_mcp": {
+    "endpoint": "https://api.theirstack.com/mcp/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  },
+  "typeform_mcp": {
+    "endpoint": "https://api.typeform.com/oauth/register",
+    "hosted": {
+      "status": 400,
+      "accepted": false,
+      "error": null,
+      "error_description": "{\"code\":\"invalid_client_metadata\",\"description\":\"redirect_uri domain not allowed: https://oauth-guide-navigator.vercel.app/callback\",\"help\":\"https://datatracker.ietf.org/doc/html/rfc7591\"}\n"
+    },
+    "localhost": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "tested_at": "2026-12-27"
+  },
+  "veriphone_mcp": {
+    "endpoint": "https://mcp.veriphone.io/oauth/register",
+    "hosted": {
+      "status": 201,
+      "accepted": true,
+      "error": null,
+      "error_description": ""
+    },
+    "localhost": null,
+    "tested_at": "2026-12-27"
+  }
+}

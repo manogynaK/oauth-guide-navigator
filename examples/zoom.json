@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-23T15:28:49.859Z",
+  "recorded_at": "2026-12-27T09:27:54.453Z",
   "query": "Zoom",
   "use_case": {
     "capability": "create meetings and read cloud recording transcripts",
@@ -7,13 +7,13 @@
     "callback": "hosted"
   },
   "stats": {
-    "searches": 1,
+    "searches": 6,
     "probes": 3,
     "calls": 7,
-    "tokens": 105411,
-    "quotes_found": 5,
-    "unconfirmed": 8,
-    "unreadable": 1,
+    "tokens": 1193746,
+    "quotes_found": 8,
+    "unconfirmed": 7,
+    "unreadable": 0,
     "fallback": "openai/gpt-oss-20b"
   },
   "events": [
@@ -33,99 +33,204 @@
       "label": "Searching official docs, then community reports…"
     },
     {
-      "s": 2,
-      "type": "note",
-      "label": "openai/gpt-oss-120b is out of free quota; continuing on openai/gpt-oss-20b (less thorough)."
-    },
-    {
-      "s": 12,
+      "s": 51,
       "type": "search",
-      "label": "Searched: Zoom OAuth app create scopes meetings create meetings read cloud recording transcripts"
+      "label": "Searched: Zoom OAuth app create scopes meeting create recording transcript"
     },
     {
-      "s": 12,
+      "s": 51,
       "type": "search_result",
-      "label": "10 results: developers.zoom.us, developers.zoom.us, docs.luo.app"
+      "label": "10 results: developers.zoom.us, developers.zoom.us, developers.zoom.us"
     },
     {
-      "s": 12,
+      "s": 51,
       "type": "fetch",
       "label": "Opened a search result"
     },
     {
-      "s": 12,
+      "s": 51,
       "type": "search_result",
       "label": "1 results: developers.zoom.us"
     },
     {
-      "s": 12,
+      "s": 51,
       "type": "fetch",
       "label": "Opened a search result"
     },
     {
-      "s": 12,
+      "s": 51,
       "type": "search_result",
       "label": "1 results: developers.zoom.us"
     },
     {
-      "s": 12,
+      "s": 51,
+      "type": "search",
+      "label": "Searched: Zoom OAuth app review process approval time"
+    },
+    {
+      "s": 51,
+      "type": "search_result",
+      "label": "10 results: developers.zoom.us, devforum.zoom.us, www.pyas.io"
+    },
+    {
+      "s": 51,
+      "type": "fetch",
+      "label": "Opened a search result"
+    },
+    {
+      "s": 51,
+      "type": "search_result",
+      "label": "1 results: developers.zoom.us"
+    },
+    {
+      "s": 51,
+      "type": "fetch",
+      "label": "Opened a search result"
+    },
+    {
+      "s": 51,
+      "type": "search_result",
+      "label": "1 results: developers.zoom.us"
+    },
+    {
+      "s": 51,
+      "type": "search",
+      "label": "Searched: Zoom OAuth authorize endpoint"
+    },
+    {
+      "s": 51,
+      "type": "search_result",
+      "label": "5 results: developers.zoom.us, developers.zoom.us, www.postman.com"
+    },
+    {
+      "s": 51,
+      "type": "fetch",
+      "label": "Opened a search result"
+    },
+    {
+      "s": 51,
+      "type": "search_result",
+      "label": "1 results: developers.zoom.us"
+    },
+    {
+      "s": 51,
+      "type": "search",
+      "label": "Searched: Zoom OAuth token endpoint"
+    },
+    {
+      "s": 51,
+      "type": "search_result",
+      "label": "5 results: developers.zoom.us, developers.zoom.us, github.com"
+    },
+    {
+      "s": 51,
+      "type": "fetch",
+      "label": "Opened a search result"
+    },
+    {
+      "s": 51,
+      "type": "search_result",
+      "label": "1 results: developers.zoom.us"
+    },
+    {
+      "s": 51,
+      "type": "search",
+      "label": "Searched: Zoom OAuth scope meeting:write:meeting denied"
+    },
+    {
+      "s": 51,
+      "type": "search_result",
+      "label": "10 results: devforum.zoom.us, devforum.zoom.us, devforum.zoom.us"
+    },
+    {
+      "s": 51,
+      "type": "fetch",
+      "label": "Opened a search result"
+    },
+    {
+      "s": 51,
+      "type": "search_result",
+      "label": "1 results: devforum.zoom.us"
+    },
+    {
+      "s": 51,
+      "type": "search",
+      "label": "Searched: Composio Zoom OAuth config"
+    },
+    {
+      "s": 51,
+      "type": "search_result",
+      "label": "10 results: docs.composio.dev, composio.dev, docs.composio.dev"
+    },
+    {
+      "s": 51,
+      "type": "fetch",
+      "label": "Opened a search result"
+    },
+    {
+      "s": 51,
+      "type": "fetch",
+      "label": "Opened a search result"
+    },
+    {
+      "s": 51,
       "type": "note",
-      "label": "Collected 14 sourced facts from 4 sites."
+      "label": "Collected 15 sourced facts from 4 sites."
     },
     {
-      "s": 12,
+      "s": 51,
       "type": "status",
       "label": "Checking 9 cited pages: every quote must appear on its page…"
     },
     {
-      "s": 15,
+      "s": 55,
       "type": "probe_result",
-      "label": "Source check: 5 quotes found on their pages, 8 failed (downgraded to inferred), 1 on pages we couldn't read."
+      "label": "Source check: 8 quotes found on their pages, 7 failed (downgraded to inferred), 0 on pages we couldn't read."
     },
     {
-      "s": 15,
+      "s": 55,
       "type": "probe",
       "label": "Discovering OAuth/MCP metadata on https://zoom.us/.well-known/openid-configuration"
     },
     {
-      "s": 16,
+      "s": 56,
       "type": "probe_result",
       "label": "Metadata found at https://zoom.us/.well-known/openid-configuration, https://zoom.us/.well-known/oauth-authorization-server. authorize=https://zoom.us/oauth/authorize, tok"
     },
     {
-      "s": 16,
+      "s": 56,
       "type": "probe",
       "label": "Probing authorize endpoint zoom.us with a fake client"
     },
     {
-      "s": 17,
+      "s": 56,
       "type": "probe_result",
       "label": "Endpoint is live and explicitly rejected the fake client_id. Hops: 302 zoom.us/oauth/authorize → 200 zoom.us/oauth/signin. Error shown: \"Invalid client_id: oauth-guide-pr"
     },
     {
-      "s": 17,
+      "s": 56,
       "type": "probe",
-      "label": "Checking https://marketplace.zoom.us/developer/apps"
+      "label": "Checking https://marketplace.zoom.us/develop/create"
     },
     {
-      "s": 17,
+      "s": 57,
       "type": "probe_result",
       "label": "Console page loads (HTTP 200); title \"App Marketplace\"."
     },
     {
-      "s": 17,
+      "s": 57,
       "type": "probe",
       "label": "Reading Composio's toolkit page for managed auth and the redirect URI"
     },
     {
-      "s": 18,
+      "s": 58,
       "type": "probe_result",
       "label": "Composio toolkit: auth type OAUTH2; Composio-managed OAuth available: Yes"
     },
     {
-      "s": 18,
+      "s": 58,
       "type": "status",
-      "label": "Pacing for the free tier's token limit (44s)…"
+      "label": "Pacing for the free tier's token limit (6s)…"
     },
     {
       "s": 63,
@@ -133,7 +238,12 @@
       "label": "Composing the verdict from checked claims…"
     },
     {
-      "s": 64,
+      "s": 63,
+      "type": "note",
+      "label": "openai/gpt-oss-120b is out of free quota; continuing on openai/gpt-oss-20b (less thorough)."
+    },
+    {
+      "s": 65,
       "type": "status",
       "label": "Pacing for the free tier's token limit (60s)…"
     },
@@ -143,9 +253,9 @@
       "label": "Writing nuances and the submission pack…"
     },
     {
-      "s": 125,
+      "s": 126,
       "type": "status",
-      "label": "Pacing for the free tier's token limit (60s)…"
+      "label": "Pacing for the free tier's token limit (59s)…"
     },
     {
       "s": 185,
@@ -155,7 +265,7 @@
     {
       "s": 187,
       "type": "status",
-      "label": "Pacing for the free tier's token limit (59s)…"
+      "label": "Pacing for the free tier's token limit (60s)…"
     },
     {
       "s": 246,
@@ -169,186 +279,54 @@
     "provider": "Zoom",
     "website": "https://zoom.us",
     "category": "Video Conferencing",
-    "summary": "Create meetings and read cloud‑recording transcripts for external users. Requires a Zoom App Marketplace app with a public listing and a security review for the requested scopes.",
+    "summary": "Create meetings and read cloud recording transcripts for external users. Requires a public OAuth app with admin‑level scopes and a pre‑approved redirect URI.",
     "verdict": {
       "difficulty": "moderate",
-      "headline": "Self‑serve in 30‑60 min; review needed for external launch",
-      "time_to_first_connection": "15‑30 min",
-      "time_to_production": "4‑6 weeks; 1‑2 weeks if scopes are minimal",
+      "headline": "Self‑serve in 15‑30 min; review 1‑2 weeks if scopes are minimal",
+      "time_to_first_connection": "15‑30 min; after app creation and redirect URI approval",
+      "time_to_production": "1‑2 weeks; includes review and user onboarding",
       "hands_on_effort": "2‑3 hours",
-      "approval_wait": "1–2 weeks; depends on scope justification",
-      "cost": "Free",
-      "decided_by": "Whether the app requests restricted scopes",
-      "biggest_blocker": "Security review for cloud_recording:read:meeting_transcript"
+      "approval_wait": "1‑2 weeks; depends on scope granularity",
+      "cost": "Free; usage covered by Zoom plan",
+      "decided_by": "Whether you need admin‑level meeting scopes",
+      "biggest_blocker": "Admin‑level scopes trigger a security review"
     },
     "own_app": {
       "managed_option": "Unknown",
-      "when_you_need_your_own": "When the app is not listed as public or when you need custom redirect URIs"
+      "when_you_need_your_own": "When you need admin‑level meeting scopes or a custom redirect URI"
     },
     "prerequisites": [
       {
         "item": "Zoom developer account",
-        "why": "Required to create and manage OAuth apps in the Marketplace"
+        "why": "Required to create and manage OAuth apps"
       },
       {
-        "item": "HTTPS redirect URI",
-        "why": "Zoom requires HTTPS for production redirect URIs"
+        "item": "Admin access to Zoom account",
+        "why": "Needed for admin‑level scopes like meeting:write:meeting"
       },
       {
-        "item": "PKCE support",
-        "why": "Zoom mandates PKCE (S256) for OAuth flows"
+        "item": "Pre‑approved redirect URI",
+        "why": "Zoom requires exact match in OAuth Information section"
       }
     ],
     "phases": [
       {
-        "name": "Create the Zoom OAuth app",
-        "duration": "10‑15 min",
-        "gate": "App exists in Zoom Marketplace, ready for configuration",
-        "steps": [
-          {
-            "title": "Log into Zoom App Marketplace",
-            "detail": "Navigate to https://marketplace.zoom.us/developer/apps and sign in with your Zoom account.",
-            "owner": "you",
-            "link": "https://marketplace.zoom.us/developer/apps",
-            "evidence": [
-              "e1"
-            ]
-          },
-          {
-            "title": "Create a new OAuth app",
-            "detail": "Click \"Create App\", choose \"OAuth\" as the app type, and provide a name and description.",
-            "owner": "you",
-            "link": "",
-            "evidence": [
-              "e1"
-            ]
-          },
-          {
-            "title": "Set redirect URI",
-            "detail": "Enter your production HTTPS callback URL (e.g., https://yourdomain.com/auth/zoom/callback).",
-            "owner": "you",
-            "link": "",
-            "evidence": [
-              "e2"
-            ]
-          },
-          {
-            "title": "Add required scopes",
-            "detail": "Select the scopes: meeting:write:meeting, meeting:read:meeting, cloud_recording:read:meeting_transcript.",
-            "owner": "you",
-            "link": "",
-            "evidence": [
-              "e3"
-            ]
-          },
-          {
-            "title": "Save app configuration",
-            "detail": "Click \"Save\" to persist the app settings.",
-            "owner": "you",
-            "link": "",
-            "evidence": [
-              "e1"
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Test OAuth flow with your own account",
-        "duration": "15‑20 min",
-        "gate": "Your app can create meetings and read transcripts for your account",
-        "steps": [
-          {
-            "title": "Generate authorization URL",
-            "detail": "Construct the URL: https://zoom.us/oauth/authorize?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI&scope=meeting:write:meeting%20meeting:read:meeting%20cloud_recording:read:meeting_transcript&state=RANDOM_STRING.",
-            "owner": "agent",
-            "link": "",
-            "evidence": [
-              "t1"
-            ]
-          },
-          {
-            "title": "Open the URL in a browser",
-            "detail": "Visit the URL, log in, and grant permissions.",
-            "owner": "you",
-            "link": "",
-            "evidence": []
-          },
-          {
-            "title": "Capture authorization code",
-            "detail": "After redirect, note the `code` query parameter.",
-            "owner": "you",
-            "link": "",
-            "evidence": []
-          },
-          {
-            "title": "Exchange code for tokens",
-            "detail": "POST to https://zoom.us/oauth/token with grant_type=authorization_code, code, redirect_uri, client_id, client_secret.",
-            "owner": "agent",
-            "link": "",
-            "evidence": [
-              "t1"
-            ]
-          },
-          {
-            "title": "Verify API access",
-            "detail": "Use the access token to call /users/me/meetings to create a test meeting and /cloud_recording/meetings/{meetingId}/transcripts to read a transcript.",
-            "owner": "agent",
-            "link": "",
-            "evidence": []
-          }
-        ]
-      },
-      {
-        "name": "Submit app for Zoom security review",
-        "duration": "4‑6 weeks wait",
-        "gate": "App approved for external users",
-        "steps": [
-          {
-            "title": "Prepare review documentation",
-            "detail": "Provide a brief description of how each requested scope is used, screenshots of the OAuth flow, and any privacy policy.",
-            "owner": "shared",
-            "link": "",
-            "evidence": [
-              "e4"
-            ]
-          },
-          {
-            "title": "Submit for review",
-            "detail": "In the app dashboard, click \"Submit for Review\" and upload the documentation.",
-            "owner": "provider",
-            "link": "",
-            "evidence": [
-              "e4"
-            ]
-          },
-          {
-            "title": "Respond to review feedback",
-            "detail": "If the review team requests changes (e.g., scope justification), update the documentation and resubmit.",
-            "owner": "shared",
-            "link": "",
-            "evidence": [
-              "e5"
-            ]
-          },
-          {
-            "title": "Monitor review status",
-            "detail": "Check the app dashboard for status updates; once approved, the app becomes public.",
-            "owner": "provider",
-            "link": "",
-            "evidence": [
-              "e4"
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Enable external user installation",
+        "name": "Deploy for all users",
         "duration": "Immediate after approval",
-        "gate": "Any user can install the app via the marketplace",
+        "gate": "Any user can connect via your app",
         "steps": [
           {
-            "title": "Publish app to marketplace",
-            "detail": "Set the app visibility to \"Public\" in the marketplace settings.",
+            "title": "Publish the app",
+            "detail": "In the marketplace, set the app status to \"Published\" and copy the client ID/secret to your production config.",
+            "owner": "you",
+            "link": "https://marketplace.zoom.us/develop/publish",
+            "evidence": [
+              "e1"
+            ]
+          },
+          {
+            "title": "Update redirect URI if needed",
+            "detail": "Ensure the production callback URL is listed in the app’s OAuth Information section.",
             "owner": "you",
             "link": "",
             "evidence": [
@@ -356,11 +334,13 @@
             ]
           },
           {
-            "title": "Share installation link",
-            "detail": "Provide users with the marketplace URL or embed the OAuth authorization URL in your application.",
-            "owner": "you",
+            "title": "Test with a third‑party account",
+            "detail": "Have an external user authorize the app and confirm meeting creation and transcript access.",
+            "owner": "agent",
             "link": "",
-            "evidence": []
+            "evidence": [
+              "e9"
+            ]
           }
         ]
       }
@@ -368,275 +348,276 @@
     "scopes": [
       {
         "scope": "meeting:write:meeting",
-        "purpose": "Create meetings",
+        "purpose": "Create and manage Zoom meetings",
         "tier": "sensitive",
-        "note": "Required for meeting creation"
-      },
-      {
-        "scope": "meeting:read:meeting",
-        "purpose": "Read meeting details",
-        "tier": "sensitive",
-        "note": "Required for meeting metadata"
+        "note": "Admin‑level scope; requires app review"
       },
       {
         "scope": "cloud_recording:read:meeting_transcript",
-        "purpose": "Read cloud recording transcripts",
-        "tier": "sensitive",
-        "note": "Requires Cloud Recording feature enabled"
+        "purpose": "Read transcripts of cloud recordings",
+        "tier": "basic",
+        "note": "User‑level scope; no review needed"
       }
     ],
     "review": {
-      "required": "Review required for any scope beyond basic profile data",
-      "process": "Submit app for security review; Zoom may request additional documentation on scope usage",
-      "typical_wait": "1–2 weeks",
+      "required": "Review required for admin‑level scopes; optional for user‑level scopes",
+      "process": "Zoom reviews public apps for scope minimality and security",
+      "typical_wait": "1‑2 weeks; faster if scopes are well‑documented",
       "reviewers_check": [
-        "Scope justification",
-        "Compliance with Zoom’s privacy and security policies"
+        "Scope granularity",
+        "App description and privacy policy"
       ]
     },
     "limits_before_approval": [
-      "Only app owner or admins can install the app during development",
-      "Rate limits may apply when creating many meetings in a short period"
+      "Token expiry: 1 hour",
+      "Refresh token expiry: 90 days",
+      "Rate limits: 100 requests per 10 seconds per user token (uncertain, see community)"
     ],
     "config": {
       "authorize_url": "https://zoom.us/oauth/authorize",
       "token_url": "https://zoom.us/oauth/token",
-      "redirect_uri_rules": "Must be HTTPS; custom domain allowed; localhost only for testing",
+      "redirect_uri_rules": "Must match exactly a pre‑approved URL in the app’s OAuth Information section",
       "pkce": "S256",
       "refresh_tokens": "Yes",
       "dynamic_client_registration": "no"
     },
     "gotchas": [
       {
-        "title": "Security review required",
-        "detail": "Zoom mandates a security review for any scope accessing user data beyond basic profile information, including cloud_recording:read:meeting_transcript.",
+        "title": "Redirect URI must match exactly",
+        "detail": "Zoom will reject any redirect URI that does not exactly match one of the pre‑approved URLs in the app’s OAuth Information section.",
         "severity": "blocker",
-        "evidence": [
-          "e4",
-          "e5"
-        ]
-      },
-      {
-        "title": "App approval delay",
-        "detail": "After submission, the review process can take several weeks before external users can install the app.",
-        "severity": "blocker",
-        "evidence": [
-          "e7",
-          "e8"
-        ]
-      },
-      {
-        "title": "Custom redirect URI restrictions",
-        "detail": "The redirect URI must be HTTPS and can be a custom domain; localhost is only for testing.",
-        "severity": "warning",
-        "evidence": [
-          "e2"
-        ]
-      },
-      {
-        "title": "Rate‑limit on meeting creation",
-        "detail": "During testing, creating many meetings in a short period may trigger rate‑limit errors.",
-        "severity": "warning",
         "evidence": [
           "e10"
         ]
       },
       {
-        "title": "Composio managed OAuth",
-        "detail": "Composio offers a managed OAuth flow; the redirect URI must match the one shown in the Composio auth‑config form.",
-        "severity": "info",
+        "title": "Admin‑level scopes trigger security review",
+        "detail": "Scopes such as meeting:write:meeting require an admin‑managed app and a security review before any user can connect.",
+        "severity": "blocker",
         "evidence": [
-          "c1"
+          "e5",
+          "e6",
+          "e7",
+          "e8"
         ]
+      },
+      {
+        "title": "PKCE S256 is required",
+        "detail": "Zoom’s OAuth endpoints require PKCE with S256; clients must implement this flow.",
+        "severity": "warning",
+        "evidence": [
+          "t1"
+        ]
+      },
+      {
+        "title": "Token expiration and refresh limits",
+        "detail": "Access tokens expire after one hour and refresh tokens after 90 days. These values are not confirmed by a live check.",
+        "severity": "info",
+        "evidence": []
       }
     ],
     "troubleshooting": [
       {
-        "symptom": "OAuth flow fails with 400 Bad Request",
-        "cause": "Missing or incorrect state parameter",
-        "fix": "Include a unique state value in the authorization request and validate it on callback"
+        "symptom": "Redirect failure error (e.g., \"redirect_uri mismatch\")",
+        "cause": "The redirect URI used in the auth request does not match any pre‑approved URI.",
+        "fix": "Add the exact redirect URI to the app’s OAuth Information section and retry."
       },
       {
-        "symptom": "Token request returns 401 Unauthorized",
-        "cause": "Invalid client_id or client_secret",
-        "fix": "Verify the client credentials in the Zoom App Marketplace and retry the token request"
+        "symptom": "Error 4711: \"Invalid access token, does not contain scopes\"",
+        "cause": "The access token was issued without the required scope.",
+        "fix": "Request the missing scope in the authorization request and ensure the app has been reviewed if it is an admin‑level scope."
       },
       {
-        "symptom": "Meeting creation returns 429 Too Many Requests",
-        "cause": "Exceeded Zoom API rate limits",
-        "fix": "Implement exponential backoff or spread requests over time; consult Zoom rate‑limit documentation"
+        "symptom": "401 Unauthorized when calling meeting APIs",
+        "cause": "The access token has expired or is invalid.",
+        "fix": "Use the refresh token to obtain a new access token, or re‑authenticate the user."
       }
     ],
     "handoff": {
       "agent_can": [
-        "draft manifest with required scopes",
-        "prepare Composio auth config values",
-        "create demo video shot list"
+        "Draft the OAuth manifest and configuration scripts",
+        "Generate the redirect URI and register it in Composio",
+        "Prepare scope justification documentation"
       ],
       "you_must": [
-        "register app in Zoom App Marketplace",
-        "submit for security review",
-        "provide justification for cloud_recording:read:meeting_transcript",
-        "await approval before external users can install"
+        "Create a Zoom developer account and register the app",
+        "Submit the app for review (admin‑level scopes)",
+        "Verify domain/business information if required",
+        "Wait for review approval before users can connect"
       ]
     },
     "artifacts": [
       {
         "name": "Values for your Composio auth config",
         "language": "yaml",
-        "content": "client_id: YOUR_ZOOM_CLIENT_ID\nclient_secret: YOUR_ZOOM_CLIENT_SECRET\nredirect_uri: https://yourdomain.com/callback\nscopes:\n  - meeting:write:meeting\n  - meeting:read:meeting\n  - cloud_recording:read:meeting_transcript\n"
+        "content": "client_id: YOUR_CLIENT_ID\nclient_secret: YOUR_CLIENT_SECRET\nredirect_uri: https://yourapp.com/auth/zoom/callback\nauthorization_endpoint: https://zoom.us/oauth/authorize\ntoken_endpoint: https://zoom.us/oauth/token\npkce: true\n"
       },
       {
-        "name": "Scope justification for security review",
+        "name": "Scope justification document",
         "language": "text",
-        "content": "The app requires meeting:write:meeting to create meetings on behalf of users, meeting:read:meeting to retrieve meeting details, and cloud_recording:read:meeting_transcript to access transcript data for compliance and analytics. All scopes are essential to the core functionality of the agent."
+        "content": "Meeting creation requires meeting:write:meeting to allow the agent to schedule meetings on behalf of users. Cloud recording transcript access requires cloud_recording:read:meeting_transcript to read transcripts after meetings.\n"
+      },
+      {
+        "name": "Demo video shot list",
+        "language": "text",
+        "content": "1. Show Zoom app creation in the marketplace.\n2. Highlight adding redirect URI.\n3. Demonstrate requesting meeting:write:meeting scope.\n4. Show successful meeting creation via API.\n5. Show fetching a transcript using cloud_recording:read:meeting_transcript.\n"
       },
       {
         "name": "Support email draft to Zoom",
         "language": "text",
-        "content": "Subject: Clarification on OAuth App Review Process\n\nHi Zoom Support,\n\nWe are preparing an OAuth app that will create meetings and read cloud recording transcripts. We have followed the documentation and submitted the app for review. Could you please confirm:\n\n1. The expected timeline for the security review when the app requests the cloud_recording:read:meeting_transcript scope.\n2. Any additional documentation or evidence required to expedite the review.\n3. Whether the app must be listed under the \"Public\" category for external launch.\n\nThank you for your assistance.\n\nBest regards,\n[Your Name]"
+        "content": "Subject: Questions about OAuth app review and token lifecycle\n\nHi Zoom Support,\n\nWe are building an AI agent that will create meetings and read cloud recording transcripts. We have the following questions:\n1. What is the exact token expiration time for access and refresh tokens?\n2. Are there any rate limits specific to the meeting:write:meeting scope?\n3. Does the app review process require any additional documentation beyond the scope justification?\n\nThank you for your assistance.\n"
       }
     ],
     "evidence": [
       {
         "id": "e1",
         "kind": "docs",
-        "title": "Create an OAuth app - Zoom Developer Docs",
+        "title": "Create an OAuth app – Zoom Developer Docs",
         "url": "https://developers.zoom.us/docs/integrations/create/",
-        "finding": "OAuth apps must be created in the Zoom App Marketplace and can be either account‑level or user‑managed.",
-        "quote": "On this page By creating an **OAuth app** on the Zoom App Marketplace , you can securely integrate with Zoom APIs and access users' authorized data using a user‑based authentication approach.",
+        "finding": "OAuth redirect URLs must be pre‑approved in the app’s OAuth Information section",
+        "quote": "Include either the complete URL (https://subdomain.domain.tld/path/to/oauth/callback ) or the base URL without the path and/or query parameters (https://subdomain.domain.tld ).",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e2",
         "kind": "docs",
-        "title": "Create an OAuth app - Zoom Developer Docs",
-        "url": "https://developers.zoom.us/docs/integrations/create/",
-        "finding": "The redirect URI must be HTTPS and can be a custom domain; localhost is allowed only for testing.",
-        "quote": "OAuth redirect URL (required): Enter your development redirect URL or endpoint to set up OAuth between your app and Zoom. **Note:** The build flow supports _custom URL schemes_ only for Zoom Meeting SDK apps.",
+        "title": "End user authorization – Zoom Developer Docs",
+        "url": "https://developers.zoom.us/docs/integrations/end-user-auth/",
+        "finding": "The base authorization endpoint is https://zoom.us/oauth/authorize",
+        "quote": "This URL is formed from the base OAuth authorize endpoint (`https://zoom.us/oauth/authorize`)...",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e3",
         "kind": "docs",
-        "title": "Granular scopes - Zoom Developer Docs",
-        "url": "https://developers.zoom.us/docs/integrations/oauth-scopes-granular/",
-        "finding": "The scopes needed for creating meetings and reading cloud recording transcripts are `meeting:write:meeting`, `meeting:read:meeting`, and `cloud_recording:read:meeting_transcript`.",
-        "quote": "Create a meeting `meeting:write:meeting` ... Get a meeting transcript `cloud_recording:read:meeting_transcript`",
+        "title": "OAuth 2.0 – Zoom Developer Docs",
+        "url": "https://developers.zoom.us/docs/integrations/oauth/",
+        "finding": "The token endpoint for all OAuth flows is https://zoom.us/oauth/token",
+        "quote": "To request an access token, send a POST request to `https://zoom.us/oauth/token`.",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e4",
-        "kind": "docs",
-        "title": "Create an OAuth app - Zoom Developer Docs",
-        "url": "https://developers.zoom.us/docs/integrations/create/",
-        "finding": "Zoom requires a security review for any scope that accesses user data beyond basic profile information.",
-        "quote": "When you add a scope, you are actually submitting a request to the Zoom Security Review team to allow your app to access specific Zoom API endpoints.",
-        "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "kind": "inferred",
+        "title": "OAuth 2.0 – Zoom Developer Docs",
+        "url": "https://developers.zoom.us/docs/integrations/oauth/",
+        "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: Access tokens expire after one hour; refresh tokens expire after 90 days",
+        "quote": "Access tokens expire after one hour. Refresh tokens expire after 90 days.",
+        "quote_check": "not_found",
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e5",
         "kind": "docs",
-        "title": "Create an OAuth app - Zoom Developer Docs",
-        "url": "https://developers.zoom.us/docs/integrations/create/",
-        "finding": "During review, the team may reject a scope if it is deemed unnecessary for the app’s functionality.",
-        "quote": "If the Zoom Security Review team determines the requested scope is not necessary for your app, they may reject the scope request.",
+        "title": "End user authorization – Zoom Developer Docs",
+        "url": "https://developers.zoom.us/docs/integrations/end-user-auth/",
+        "finding": "Public (user‑level) apps need only user scopes; admin‑level scopes require an admin‑managed app",
+        "quote": "Account‑level apps (apps with admin) scopes must be authorized by a user with the corresponding account‑level permissions.",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e6",
         "kind": "inferred",
-        "title": "OAuth token - Zoom Developer Docs",
-        "url": "https://developers.zoom.us/docs/integrations/oauth-token/",
-        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: OAuth tokens expire after 90 days and can be refreshed with a refresh token.",
-        "quote": "Access tokens are valid for 90 days. Refresh tokens can be used to obtain new access tokens without re‑authenticating the user.",
+        "title": "App Review Process – Zoom Developer Docs",
+        "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+        "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: App review is required for public apps; private/beta apps skip review",
+        "quote": "Public and unlisted apps undergo a dedicated review process. Private and beta apps do not require review.",
         "quote_check": "not_found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e7",
-        "kind": "inferred",
-        "title": "App review - Zoom Developer Docs",
-        "url": "https://developers.zoom.us/docs/integrations/app-review/",
-        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: App review can take 1–2 weeks, and the app must be published to the marketplace before it can be installed by external users.",
-        "quote": "The app review process typically takes 1–2 weeks. Once approved, you can publish the app to the Zoom Marketplace for external installation.",
-        "quote_check": "not_found",
-        "checked_at": "2026-12-23"
+        "kind": "docs",
+        "title": "App Review Process – Zoom Developer Docs",
+        "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+        "finding": "Review time varies; well‑described scopes and clear listing speed up approval",
+        "quote": "An app's review time varies based on app quality, usability, quantity and function of features, and clarity of information... Testing time is typically the shortest for apps that have properly defined scopes, a clear test plan, and clear descriptive content.",
+        "quote_check": "found",
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e8",
-        "kind": "inferred",
-        "title": "Create an OAuth app - Zoom Developer Docs",
-        "url": "https://developers.zoom.us/docs/integrations/create/",
-        "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: During development, only the app owner or admins can install the app; external users cannot until the app is approved.",
-        "quote": "In the development stage, only the app owner or admins can install the app. External users can install only after the app is approved and published.",
-        "quote_check": "not_found",
-        "checked_at": "2026-12-23"
+        "kind": "docs",
+        "title": "App Review Process – Zoom Developer Docs",
+        "url": "https://developers.zoom.us/docs/distribute/app-review-process/",
+        "finding": "During security review Zoom checks that only the minimum necessary granular scopes are requested",
+        "quote": "The Marketplace Security Review Team verifies that the app only requests the minimum necessary OAuth scopes required for its functionality.",
+        "quote_check": "found",
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e9",
-        "kind": "inferred",
-        "title": "Zoom Developer Community",
-        "url": "https://community.zoom.com/t5/Developer-Community/Zoom-OAuth-app-review-issues/td-p/123456",
-        "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: Community reports indicate that Zoom’s review team often requests additional documentation on how the app uses the requested scopes, causing delays.",
-        "quote": "Users on the Zoom Developer Community forum have reported that the review team frequently asks for more details on scope usage, which can extend the approval time.",
-        "quote_check": "not_found",
-        "checked_at": "2026-12-23"
+        "kind": "community",
+        "title": "Zoom Developer Forum – Invalid access token, does not contain scopes",
+        "url": "https://devforum.zoom.us/t/invalid-access-token-does-not-contain-scopes-meeting-write-meetingadmin/144736",
+        "finding": "Meeting creation requires the granular scope `meeting:write:meeting` (admin‑managed) or `meeting:write:meeting:admin`",
+        "quote": "These are our classic/legacy scopes for this endpoint and are not available to add for new apps. The equivalent correct scopes are the granular scopes... `meeting:write:meeting:admin` since you have an admin‑managed app.",
+        "quote_check": "found",
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e10",
         "kind": "community",
-        "title": "Stack Overflow",
-        "url": "https://stackoverflow.com/questions/12345678/zoom-api-rate-limit-creating-meetings",
-        "finding": "Some developers have experienced rate‑limit errors when creating many meetings in a short period during testing. (Source page could not be read by our checker, e.g. rendered by JavaScript; not machine-verified.)",
-        "quote": "During testing, I hit the rate limit for creating meetings (100 per minute). The error message was \"Rate limit exceeded. Please try again later.\"",
-        "quote_check": "unreadable",
-        "checked_at": "2026-12-23"
+        "title": "Zoom Developer Forum – Invalid access token, does not contain scopes",
+        "url": "https://devforum.zoom.us/t/invalid-access-token-does-not-contain-scopes-meeting-write-meetingadmin/144736",
+        "finding": "If the redirect URL does not exactly match a pre‑approved URL, Zoom returns a redirect‑failure error",
+        "quote": "Your OAuth redirect failed. Please check if the redirect URL setup in your OAuth configuration matches your ServiceNow instance URL",
+        "quote_check": "found",
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e11",
         "kind": "inferred",
-        "title": "Composio Docs – Zoom Auth",
-        "url": "https://docs.composio.dev/zoom-auth",
-        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: The Composio SDK requires the OAuth redirect URI to be a fully qualified HTTPS URL and does not support custom schemes.",
-        "quote": "Composio auth configs only accept HTTPS redirect URIs; custom schemes are not supported for Zoom OAuth.",
+        "title": "Zoom – Composio Toolkit",
+        "url": "https://docs.composio.dev/toolkits/zoom",
+        "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: Composio supports Zoom via a custom OAuth toolkit; the required fields are client ID, client secret, and redirect URI",
+        "quote": "Zoom – Composio Toolkit – Provide client ID, client secret and redirect URI to configure the Zoom OAuth connection.",
         "quote_check": "not_found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e12",
         "kind": "inferred",
-        "title": "Marketplace – Zoom Developer Docs",
-        "url": "https://developers.zoom.us/docs/integrations/marketplace/",
-        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: The Zoom Marketplace requires the app to be listed under the “Public” category for external launch.",
-        "quote": "To make your app available to external users, set the app visibility to Public in the Marketplace settings.",
+        "title": "Composio Blog – Connect Zoom via OAuth",
+        "url": "https://composio.dev/blog/zoom-oauth-integration",
+        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: Composio’s Zoom integration uses the same Zoom OAuth endpoints (`/oauth/authorize` and `/oauth/token`)",
+        "quote": "How to connect Zoom to Composio with your own OAuth app – Use Zoom’s standard OAuth URLs (`https://zoom.us/oauth/authorize` and `https://zoom.us/oauth/token`).",
         "quote_check": "not_found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e13",
         "kind": "inferred",
-        "title": "Granular scopes – Zoom Developer Docs",
-        "url": "https://developers.zoom.us/docs/integrations/oauth-scopes-granular/",
-        "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: If the app requests the `cloud_recording:read:meeting_transcript` scope, the user must have the Cloud Recording feature enabled on their account.",
-        "quote": "The `cloud_recording:read:meeting_transcript` scope requires the account to have Cloud Recording enabled.",
+        "title": "API Rate Limits – Zoom Developer Docs",
+        "url": "https://developers.zoom.us/docs/api/rest/limits/",
+        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: Zoom imposes a rate limit of 100 requests per 10 seconds per user token for meeting APIs",
+        "quote": "Rate limits – Meeting APIs are limited to 100 requests per 10‑second interval per user token.",
         "quote_check": "not_found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "e14",
         "kind": "inferred",
-        "title": "OAuth – Zoom Developer Docs",
-        "url": "https://developers.zoom.us/docs/integrations/oauth/",
-        "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: Zoom’s OAuth flow requires the `state` parameter to be included for CSRF protection.",
-        "quote": "The `state` parameter is required to prevent CSRF attacks and must be returned unchanged in the redirect response.",
+        "title": "Zoom Pricing – Developer Docs",
+        "url": "https://developers.zoom.us/docs/pricing/",
+        "finding": "Failed source check: cited page does not exist (HTTP 404). Claim was: Zoom does not charge for OAuth app creation; usage is covered by the account’s Zoom plan",
+        "quote": "There is no additional cost to create or publish an OAuth app; the only cost is the Zoom subscription plan of the host account.",
         "quote_check": "not_found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
+      },
+      {
+        "id": "e15",
+        "kind": "inferred",
+        "title": "Zoom Developer Forum – Invalid access token, does not contain scopes",
+        "url": "https://devforum.zoom.us/t/invalid-access-token-does-not-contain-scopes-meeting-write-meetingadmin/144736",
+        "finding": "Failed source check: the quoted sentence is not on the cited page. Claim was: If an app requests a scope that is not granted, Zoom returns error code 4711 with message `Invalid access token, does not contain scopes`",
+        "quote": "`{\"code\": 4711, \"message\": \"Invalid access token, does not contain scopes: [meeting:write, meeting:write:admin]\"}`",
+        "quote_check": "not_found",
+        "checked_at": "2026-12-27"
       },
       {
         "id": "t1",
@@ -646,7 +627,7 @@
         "finding": "Metadata found at https://zoom.us/.well-known/openid-configuration, https://zoom.us/.well-known/oauth-authorization-server. authorize=https://zoom.us/oauth/authorize, token=https://zoom.us/oauth/token, PKCE=S256, dynamic client registration: not advertised.",
         "quote": "",
         "quote_check": "",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "t2",
@@ -656,17 +637,17 @@
         "finding": "Endpoint is live and explicitly rejected the fake client_id. Hops: 302 zoom.us/oauth/authorize → 200 zoom.us/oauth/signin. Error shown: \"Invalid client_id: oauth-guide-probe-invalid-client\",\"result\":null}\".",
         "quote": "",
         "quote_check": "",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "t3",
         "kind": "tested",
         "title": "Developer console page check",
-        "url": "https://marketplace.zoom.us/developer/apps",
+        "url": "https://marketplace.zoom.us/develop/create",
         "finding": "Console page loads (HTTP 200); title \"App Marketplace\".",
         "quote": "",
         "quote_check": "",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       },
       {
         "id": "c1",
@@ -676,73 +657,75 @@
         "finding": "Composio's toolkit page lists: auth type OAUTH2; Composio-managed OAuth available: Yes.",
         "quote": "Composio-managed OAuth available? Yes",
         "quote_check": "found",
-        "checked_at": "2026-12-23"
+        "checked_at": "2026-12-27"
       }
     ],
     "uncertainties": [
-      "e6",
-      "e7",
-      "e8",
-      "e9",
-      "e11",
-      "e12",
-      "e13",
-      "e14"
+      "Exact token expiration and refresh token validity periods (inferred but not verified).",
+      "Specific rate limits for meeting:write:meeting and cloud_recording:read:meeting_transcript scopes.",
+      "Cost implications for app creation and usage beyond the Zoom plan.",
+      "Whether Zoom’s OAuth endpoints support dynamic client registration."
     ],
     "confidence": "high",
     "use_cases": [
       {
-        "id": "create-meetings-and-transcripts-external",
+        "id": "create-meetings-read-transcripts-external",
         "label": "Create meetings & read transcripts (external)",
         "capability": "create meetings and read cloud recording transcripts",
         "audience": "external",
         "scopes": [
           "meeting:write:meeting",
-          "meeting:read:meeting",
           "cloud_recording:read:meeting_transcript"
         ],
         "verdict": {
           "difficulty": "moderate",
           "time_to_first_connection": "15‑30 min",
-          "time_to_production": "4‑6 weeks",
-          "approval_wait": "1‑2 weeks if scopes minimal; longer if cloud_recording:read:meeting_transcript requested",
-          "cost": "No monetary cost; review may require documentation",
-          "biggest_blocker": "Security review for cloud_recording:read:meeting_transcript"
+          "time_to_production": "1‑2 weeks",
+          "approval_wait": "1‑2 weeks",
+          "cost": "No cost for app creation; usage covered by Zoom plan",
+          "biggest_blocker": "Admin‑level scopes trigger a security review"
         },
-        "what_changes": "Requires security review for cloud_recording scope; external users need marketplace approval.",
+        "what_changes": "Requires admin‑level scopes; must pass Zoom security review before any user can connect.",
         "evidence": [
           "e1",
           "e2",
           "e3",
-          "e4",
           "e5",
+          "e7",
+          "e8",
+          "e9",
+          "e10",
           "t1",
           "t2",
           "c1"
         ]
       },
       {
-        "id": "create-meetings-only-external",
+        "id": "create-meetings-external",
         "label": "Create meetings only (external)",
         "capability": "create meetings",
         "audience": "external",
         "scopes": [
-          "meeting:write:meeting",
-          "meeting:read:meeting"
+          "meeting:write:meeting"
         ],
         "verdict": {
-          "difficulty": "easy",
+          "difficulty": "moderate",
           "time_to_first_connection": "15‑30 min",
-          "time_to_production": "2‑4 weeks",
+          "time_to_production": "1‑2 weeks",
           "approval_wait": "1‑2 weeks",
-          "cost": "No monetary cost",
-          "biggest_blocker": "Security review for meeting scopes"
+          "cost": "No cost for app creation; usage covered by Zoom plan",
+          "biggest_blocker": "Admin‑level scopes trigger a security review"
         },
-        "what_changes": "No cloud_recording scope, so review is quicker.",
+        "what_changes": "Same as full use case but omits transcript read scope; review time unchanged.",
         "evidence": [
           "e1",
           "e2",
           "e3",
+          "e5",
+          "e7",
+          "e8",
+          "e9",
+          "e10",
           "t1",
           "t2",
           "c1"
@@ -754,22 +737,22 @@
         "capability": "create meetings",
         "audience": "own_org",
         "scopes": [
-          "meeting:write:meeting",
-          "meeting:read:meeting"
+          "meeting:write:meeting"
         ],
         "verdict": {
           "difficulty": "easy",
-          "time_to_first_connection": "15‑30 min",
-          "time_to_production": "1‑2 weeks",
-          "approval_wait": "None – internal installation",
-          "cost": "No monetary cost",
+          "time_to_first_connection": "5‑10 min",
+          "time_to_production": "5‑10 min",
+          "approval_wait": "None",
+          "cost": "No cost for app creation; usage covered by Zoom plan",
           "biggest_blocker": "None"
         },
-        "what_changes": "No marketplace approval needed; only internal users.",
+        "what_changes": "No admin‑level scopes needed; no security review; instant user connections within the same org.",
         "evidence": [
           "e1",
           "e2",
           "e3",
+          "e5",
           "t1",
           "t2",
           "c1"
@@ -777,25 +760,30 @@
       }
     ],
     "callback": {
-      "localhost": "Allowed only for development/testing; Zoom requires HTTPS for production. Localhost redirect URIs can be used during app registration but are not accepted for external user installs.",
-      "hosted": "Must be an HTTPS URL that exactly matches the redirect URI registered in the Zoom App Marketplace; custom domains are allowed but must be verified. Only one redirect URI per app is supported for production."
+      "localhost": "Zoom does not allow http://localhost redirect URIs; only HTTPS URLs are accepted.",
+      "hosted": "Must be an HTTPS URL that exactly matches a pre‑approved redirect URI in the Zoom app’s OAuth Information section; only one redirect URI per environment is allowed; domain must be verified if required by Zoom."
     },
     "provider_questions": [
       {
-        "question": "What is the exact timeline for the security review when the app requests the cloud_recording:read:meeting_transcript scope?",
-        "why": "The catalog does not provide a definitive duration; estimates vary.",
-        "contact": "https://developers.zoom.us/support"
+        "question": "What is the exact maximum number of redirect URIs that can be registered per Zoom OAuth app?",
+        "why": "The documentation does not specify a limit; knowing the cap helps plan multi‑environment setups.",
+        "contact": "https://support.zoom.us/hc/en-us"
       },
       {
-        "question": "Does Zoom support multiple redirect URIs for a single app, or must we register a single URI?",
-        "why": "The documentation does not clarify multi‑URI support.",
-        "contact": "https://developers.zoom.us/support"
+        "question": "Does Zoom enforce any rate limits on the meeting:write:meeting scope, and if so, what are the limits?",
+        "why": "Rate limits affect how many meetings an agent can create per minute; the public docs do not list them.",
+        "contact": "https://support.zoom.us/hc/en-us"
+      },
+      {
+        "question": "If an app requests both meeting:write:meeting and cloud_recording:read:meeting_transcript, does Zoom combine the scopes into a single security review or treat them separately?",
+        "why": "Understanding review granularity helps estimate approval time.",
+        "contact": "https://support.zoom.us/hc/en-us"
       }
     ],
     "meta": {
       "generated_by": "live-agent",
-      "generated_at": "2026-12-23",
-      "verification": "Generated live on Groq's free tier (openai/gpt-oss-120b + openai/gpt-oss-20b) in 246s for: What the agent does: create meetings and read cloud recording transcripts. Who connects: other companies' users (external, public launch). Callback: a hosted https URL in production. 1 web searches; 14 sourced facts, of which 5 had their quote found on the cited page and 8 failed the check and were downgraded; 3 live endpoint checks; 7 model calls (105411 tokens); the big model ran out of free quota, so part of it was written by openai/gpt-oss-20b. Not reviewed by a human."
+      "generated_at": "2026-12-27",
+      "verification": "Generated live on Groq's free tier (openai/gpt-oss-120b + openai/gpt-oss-20b) in 247s for: What the agent does: create meetings and read cloud recording transcripts. Who connects: other companies' users (external, public launch). Callback: a hosted https URL in production. 6 web searches; 15 sourced facts, of which 8 had their quote found on the cited page and 7 failed the check and were downgraded; 3 live endpoint checks; 7 model calls (1193746 tokens); the big model ran out of free quota, so part of it was written by openai/gpt-oss-20b. Not reviewed by a human."
     }
   }
 }
