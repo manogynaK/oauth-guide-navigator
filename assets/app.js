@@ -808,7 +808,7 @@ async function renderBlocker(params) {
           <div class="nextbox" style="margin:0;border-radius:0"><div class="nb-lab">Next step</div><div class="nb-title">${esc(j.next_step)}</div>${j.then?.length ? `<ol class="clean">${j.then.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}</div>
           ${j.matched_guide_item ? `<div class="decided"><b>From our guide:</b> ${esc(j.matched_guide_item)}</div>` : ""}
         </div>
-        ${j.reply_draft ? `div class="artifact reply"><div class="bar"><span>Reply draft/span><button class="btn small" id="cpreply">Copy</button></div><pre><code>${esc(j.reply_draft)}</code></pre></div>` : ""}
+        ${j.reply_draft ? `<div class="artifact reply"><div class="bar"><span>Reply draft</span><button class="btn small" id="cpreply">Copy</button></div><pre><code>${esc(j.reply_draft)}</code></pre></div>` : ""}
         <p class="sub">Confidence: ${esc(j.confidence)}. ${esc(j.caveat || "")} ${libId ? `<a href="#/guide/${esc(libId)}">Open the full guide</a>.` : ""}</p>`;
       document.getElementById("cpreply")?.addEventListener("click", () => copy(j.reply_draft, "Reply copied"));
     } catch (err) {
