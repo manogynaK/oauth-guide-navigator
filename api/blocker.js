@@ -85,7 +85,10 @@ export default async function handler(req, res) {
     }
     if (!out) throw Object.assign(new Error("quota"), { status: 429 });
     res.statusCode = 200;
-    return res.end(JSON.stringify({ ...out, used_guide: Boolean(ctx) }));
+    // models sometimes double-escape newlines ("\\n" in the text): turn them back into line breaks
+    const unescape = (v) => (typeof v === "string" ? v.replace(/\\r?\\n/g, "\n") : Array.isArray(v) ? v.map(unescape) : v);
+    const clean = Object.fromEntries(Object.entries(out).map(([k, v]) => [k, unescape(v)]));
+    return res.end(JSON.stringify({ ...clean, used_guide: Boolean(ctx) }));
   } catch (err) {
     console.error("blocker failed:", err);
     res.statusCode = err?.status === 429 ? 429 : 500;
